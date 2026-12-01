@@ -1,0 +1,109 @@
+## 2026-12-01 13:46 (local time)
+**Prompt:**
+> <current_datetime>2026-12-01T13:46:26.052-07:00</current_datetime>
+>
+> ## step 2: Set Up the Team Repository
+> Your whole team works in one GitHub repository, for the design and for the build. You set it up once, and after that the agent handles almost all of the Git work.
+>
+> ### Write the Team's Rules
+> You have used `AGENTS.md` since the web apps section to have the agent keep your prompt log. In a team, it does more: everyone's agent reads the same file, so put your team's rules there and every agent follows them, whichever agent each person uses. (Codex reads it only when it starts, so restart it after you change the file.) Start with rules like these, and add your own as you go:
+>
+> ```
+> - Read spec.md before making any change.
+> - Pull before starting work, and push after every change that passes validation.
+> - Units are US customary; label every number shown to the user.
+> - Rerun the validation cases in spec.md after every change.
+>
+> ## Prompt Logging (REQUIRED)
+>
+> This is a graded student project. Every student keeps an individual prompt log
+> so their work can be assessed separately. You MUST maintain it on every turn.
+>
+> ### Identify the student
+> 1. Run `git config user.name` and `git config user.email` to find out who you
+>    are working for. If that is empty or ambiguous, ask the user for their
+>    GitHub username before doing anything else.
+> 2. The student's log file is `prompt-logs/<github-username>.md`. Create the
+>    file (and folder) if it doesn't exist.
+>
+> ### What to log
+> For EVERY user prompt, append one entry to that student's log file:
+>
+> ## <YYYY-MM-DD HH:MM> (local time)
+> **Prompt:**
+> > <the user's prompt, verbatim, unedited>
+>
+> **Summary of response:** <1-3 sentences on what you did or answered>
+> **Files changed:** <list of files created/modified/deleted, or "none">
+>
+> ### Rules
+> - Log the prompt verbatim. Do not paraphrase, shorten, or "clean up" what the
+>   user wrote.
+> - Append only. Never edit, reorder, or delete existing entries.
+> - Only write to the current student's log file. Never modify another
+>   student's log.
+> - Log every prompt, including questions, clarifications, and follow-ups, even
+>   if you made no code changes.
+> - Add the log entry in the same turn as the work, so it is included in the
+>   same commit as the changes it describes.
+> - If a prompt contains secrets (API keys, passwords, tokens), replace them
+>   with `[REDACTED]` and note that you did so.
+> - Do not skip logging because a task is small or you are asked to be quick.
+>   If the user asks you not to log a prompt, tell them that logging is
+>   required by the course.
+> ```
+
+**Summary of response:** Created the shared team rules file and the identified student's prompt log. The workspace is not an initialized Git repository, so pulling and committing/pushing were not possible.
+**Files changed:** `AGENTS.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:46 (local time)
+**Prompt:**
+> 25MatthewEllis
+
+**Summary of response:** Used the supplied GitHub username to name the student's individual prompt log.
+**Files changed:** `AGENTS.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:49 (local time)
+**Prompt:**
+> <current_datetime>2026-12-01T13:49:11.081-07:00</current_datetime>
+>
+> you said "This folder has no `spec.md` and isn’t a Git repository, so I couldn’t pull, validate against the spec, commit, or push."
+>
+> should we make one?
+
+**Summary of response:** Recommended creating `spec.md` once the project requirements and expected behavior are known, using it to document user-facing requirements and validation cases. Did not invent a specification because the workspace contains no project details.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:49 (local time)
+**Prompt:**
+> <current_datetime>2026-12-01T13:49:34.131-07:00</current_datetime>
+>
+> do it
+
+**Summary of response:** Added a draft `spec.md` template with sections for goals, scope, requirements, UX, constraints, validation cases, and open questions; left project-specific details as placeholders.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:50 (local time)
+**Prompt:**
+> <current_datetime>2026-12-01T13:50:29.304-07:00</current_datetime>
+>
+> i will share this repository with 2 others... should i push this first
+
+**Summary of response:** Advised sharing the starter team instructions and specification with collaborators by committing and pushing them after connecting this folder to the shared GitHub repository. The folder is not currently a Git repository, so it cannot be pushed yet.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:50 (local time)
+**Prompt:**
+> <current_datetime>2026-12-01T13:50:42.204-07:00</current_datetime>
+>
+> ok commit and push
+
+**Summary of response:** Recorded the request. Need the shared GitHub repository URL before safely connecting, pulling, committing, or pushing because this folder has no Git repository or remote.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-01 13:50 (local time)
+**Prompt:**
+> https://github.com/25MatthewEllis/project_3.git
+
+**Summary of response:** Received the shared repository URL and will inspect its branches and the local workspace before connecting or pushing files.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
