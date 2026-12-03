@@ -11,9 +11,9 @@
 - Parcel polygons, stable parcel identifiers, and searchable address data from Utah County GIS. Identify the address-search or geocoding source and how it handles multiple matches and no matches.
 - Zoning attributes and flood-zone boundaries from Utah County and participating city GIS sources, including each layer's classification scheme, coverage, effective date, and update frequency.
 - Basemap tiles and the Utah County boundary for geographic context.
-- Before implementation, inventory each dataset in `README.md`: provider, service and layer, fields and join keys used, field units and area definitions, geographic coverage, coordinate reference system, effective/update dates, attribution and license, and access constraints (including CORS or rate limits). The app's geographic scope is all of Utah County, including its cities. Identify which county and city datasets cover each area, define the authority rule for conflicting county and city records, and make areas without usable data apparent to users.
+- Before implementation, inventory each dataset in `README.md`: provider, service and layer, fields and join keys used, field units and area definitions, geographic coverage, coordinate reference system, effective/update dates, attribution and license, and access constraints (including CORS or rate limits). The app's geographic scope is all of Utah County, including its cities. Identify which county and city datasets cover each area, define the authority rule for conflicting county and city records, and make areas without usable data apparent to users. Verify that every selected service supports the required browser-based queries from GitHub Pages before implementation; revise the source or platform plan if it does not.
 - Record the basemap and address-search providers, their licenses, attribution requirements, and access constraints as well.
-- Map readability and controls are display requirements, not input data; define them in Screens and User experience.
+- Map readability and controls are display requirements, not input data; define them in Screens.
 
 ## Calculations
 - Treat zoning and flood-zone information as source lookups, not calculated classifications. Match records by stable parcel identifier where possible; otherwise use documented spatial matching rules. Report missing, conflicting, or ambiguous matches rather than inferring that a parcel has no zoning or flood risk. Show source dates per layer and do not imply that layers with different dates are synchronized.
@@ -24,9 +24,9 @@
 
 ### Outputs
 
-- interactive Utah County map with parcel boundaries and the selected parcel highlighted
-- For a selected parcel, show its address and parcel ID when available. If only one is available, show that one; if neither is available, label the identifier "Unavailable." Also show the zoning code, source-provided plain-language zoning description when available, and parcel area in acres. Label the area as informational, not a surveyed or legal measurement. If the source does not provide a zoning description, show the code and label the description "Unavailable."
-- Include a "Data sources" note that maps each displayed field to its provider and layer, with the source effective or update date when available. State when the source does not provide a date, and distinguish source dates from the app's retrieval date. Show the source-reported flood-zone designation; if it is unavailable, label it "Unavailable" and do not infer "no flood risk."
+- An interactive Utah County map with parcel boundaries and the selected parcel highlighted.
+- A selected-parcel summary showing its address and parcel ID when available. If only one is available, show that one; if neither is available, label the identifier "Unavailable." Also show the zoning code, source-provided plain-language zoning description when available, parcel area in acres, and the source-reported flood-zone designation. Label area as informational, not as a surveyed or legal measurement. When a value is unavailable, say so; do not infer "no flood risk."
+- A "Data sources" note mapping each displayed field to its provider and layer, with the source effective or update date when available. State when a source does not provide a date and distinguish source dates from the app's retrieval date.
 
 ### Out of scope
 
@@ -34,7 +34,7 @@
 - Providing legal or engineering advice, permit decisions, or definitive flood-risk or insurance determinations; factual explanations based on source data remain in scope.
 - User accounts and sign-in, saved parcel collections or bookmarks, saved searches, personalized alerts, and other user-specific saved features.
 - Geographic coverage outside Utah County is out of scope. Within the county, use county and participating city layers where available; show coverage gaps or unavailable fields rather than implying full coverage.
-- Advanced GIS analysis such as parcel-suitability or impact studies. Simple measurements and exports are in scope; editing custom data is not.
+- Advanced GIS analysis such as parcel-suitability or impact studies, interactive distance or area measuring tools, and exporting data are out of scope for the initial release. Showing parcel area as specified in Calculations remains in scope.
 
 ## Users
 - Land developers and site selectors screening candidate parcels before formal due diligence.
@@ -42,20 +42,21 @@
 - Civil engineering and land-use consultants comparing sites or preparing early feasibility reviews.
 - Users can search by address or parcel identifier and understand a basic map. They may not know GIS or which agency provides each layer, so the interface should explain zoning labels and data gaps.
 - The app supports early screening. Users should consult the relevant official records for decisions that require authoritative information.
-- The listed audience focuses on professionals. Decide whether property owners and general residents are also in scope.
+- The initial release is intended for the professional audiences listed above. Property owners and general residents are not in scope unless the team explicitly expands the audience.
 
 ## Screens
 - **First view:** Show a basemap centered on Utah County with parcel boundaries as thin dark outlines, zoning categories as distinct fill colors, and mapped flood zones as a translucent blue overlay with a pattern so it remains distinguishable from zoning. Highlight the selected parcel with a bold outline. Include address or parcel-ID search, controls to show or hide parcel, zoning, and flood layers, and a legend that explains each layer's symbols and colors. Keep labels and overlays legible at the current zoom.
 - **Find a property:** Users can search by address or parcel identifier, or pan and zoom to a parcel. Show matching search results for the user to choose from; if there are no matches, show a clear no-results message and let the user edit the search. Selecting a result zooms to and highlights its parcel. A point inside one parcel selects it; a point outside all parcels shows that no parcel was selected. If a point is on a shared boundary or matches overlapping parcels, let the user choose among the matching parcels.
 - **Parcel details:** Selecting a parcel opens a compact card that can be closed with a clearly labeled control. Show the address and parcel ID when available; zoning code and source-provided plain-language description when available; parcel area in acres, labeled as source-reported or geometry-calculated; and the flood-zone designation reported by the source. Identify the jurisdiction and show the provider and layer for each data item, with its effective or update date when available. Say when a source date is not provided. If a value or identifier is unavailable, label it "Unavailable."
 - **Missing data and layer errors:** Distinguish a field with no matching record from a layer that is unavailable, failed to load, or does not cover the selected area. Explain which condition applies in the card or map. Do not treat missing flood data as evidence of no flood risk; show only the designation reported by the source and identify when it is unavailable.
-- **Interaction and access:** Make search, layer controls, result selection, map zoom and pan, and parcel-card controls usable by keyboard with visible focus. Do not use color alone to distinguish layers or status; pair color with patterns, outlines, labels, or symbols. Adapt the map controls, legend, search results, and parcel card to narrow screens without obscuring the selected parcel.
+- **Interaction and access:** Make search, layer controls, result selection, map zoom and pan, and parcel-card controls usable by keyboard with visible focus. Do not use color alone to distinguish layers or status; pair color with patterns, outlines, labels, or symbols. Provide accessible names for controls, announce search results and errors to assistive technology, and make parcel results available without requiring direct map interaction. Meet WCAG 2.1 Level AA for applicable interface content. Adapt the map controls, legend, search results, and parcel card to narrow screens without obscuring the selected parcel.
 
 ## Platform and structure
 - Build a static web app with Leaflet.js and publish it on GitHub Pages. Document the GitHub Pages publishing source (branch and folder) and setup steps in `README.md`.
 - Keep the app in a single `index.html` file, with its HTML, CSS, and JavaScript together so there is no build step or application server.
 - Cover all of Utah County, including its cities. Use county and city GIS services as available, and make geographic or layer coverage gaps visible to users.
 - Use queryable parcel features for map selection and parcel attributes. Document which services provide the basemap, displayed layers, address search, and parcel queries; a rendered map layer alone may not provide the features and attributes needed for search and parcel details.
+- Load parcel features for the current map area or selected parcel rather than downloading all county parcel geometries at once. Request only the fields needed for display, respect service pagination and rate limits, and provide clear loading, retry, and unavailable states.
 - Because GitHub Pages is static, the app must access public data services directly from the browser. Use services that permit the required browser requests and document their CORS, rate-limit, licensing, and attribution requirements. Do not put secrets in the page. If a required source needs a server-side proxy or credentials, resolve that architecture constraint before implementation.
 - Pin the Leaflet.js version and document how its JavaScript and CSS are loaded, along with the service URLs and layer purposes, in `README.md`.
 - Project files: `index.html` for the app, `README.md` for setup and data-source notes, and `prompt-logs/<github-username>.md` for the required individual project log.
@@ -71,4 +72,7 @@ For each case, describe the starting conditions, action, and expected result.
 
 ## Open questions
 
-- TBD
+- Which exact county and city services cover each required layer, and which source is authoritative when records conflict?
+- Which address-search provider will be used, and what are its coverage, privacy, licensing, and browser-access requirements?
+- What accuracy tolerance should apply to geometry-calculated parcel area, and how should a computed value be handled when it materially differs from a provider-reported area?
+- What initial-load and search response targets, supported browsers, and narrow-screen sizes should the app meet?
