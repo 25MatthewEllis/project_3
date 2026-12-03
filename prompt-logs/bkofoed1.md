@@ -118,3 +118,10 @@ The removal of the User experience section was a local commit already on the bra
 
 **Summary of response:** Ran `git pull --ff-only`; the local branch was already up to date with `origin/main`. Recorded this prompt in the student log.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 14:09 (local time)
+**Prompt:**
+> keep all new lines except the one that just says - Ben
+
+**Summary of response:** Pulled the latest specification changes and removed only the standalone `- Ben` line from Team Workflow, preserving the other new content.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
