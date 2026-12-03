@@ -173,3 +173,10 @@
 
 **Summary of response:** Updated the Outputs section to use a plain-language zoning description only when the GIS source provides one; otherwise, the zoning code remains visible and the description is labeled “Unavailable.”
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> show-both
+
+**Summary of response:** Updated the Outputs section to show both the address and parcel ID when available, whichever one exists when only one is available, and “Unavailable” when neither is available.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
