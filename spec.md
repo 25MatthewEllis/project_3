@@ -24,10 +24,12 @@
 - TBD
 
 ## Users
-- Land developers and site selectors checking a parcel before further due diligence.
-- Municipal engineering, planning, and permitting staff reviewing property context.
-- Civil engineering and land-use consultants comparing parcels and preparing early project reviews.
-- Users already know how to read a map, recognize parcel boundaries, and work with common zoning codes. They should not need GIS software or detailed knowledge of which agency hosts each layer.
+- Land developers and site selectors screening candidate parcels before formal due diligence.
+- Municipal planning, engineering, and permitting staff checking parcel, zoning, and flood context.
+- Civil engineering and land-use consultants comparing sites or preparing early feasibility reviews.
+- Users can search by address or parcel identifier and understand a basic map. They may not know GIS or which agency provides each layer, so the interface should explain zoning labels and data gaps.
+- The app supports early screening. Users should consult the relevant official records for decisions that require authoritative information.
+- The listed audience focuses on professionals. Decide whether property owners and general residents are also in scope.
 
 ## Screens
 - **First view:** A clean map centered on Utah County, with parcel outlines, a simple address or parcel search, and a small legend. Keep the map easy to read and make the search and map the main controls.

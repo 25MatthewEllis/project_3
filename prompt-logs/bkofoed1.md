@@ -31,3 +31,10 @@
 
 **Summary of response:** Reviewed the Users section and identified opportunities to clarify the primary audience, define ambiguous terms such as “site selectors” and “common zoning codes,” and distinguish map familiarity from data interpretation expertise. Suggested tighter wording for user tasks and assumptions.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:29 (local time)
+**Prompt:**
+> add that all to Users
+
+**Summary of response:** Expanded the Users section with clearer professional user tasks, a more specific baseline for map and search knowledge, expectations for explaining zoning labels and data gaps, and the app’s early-screening scope. Added the question of whether property owners and general residents are also in scope.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
