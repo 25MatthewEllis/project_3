@@ -222,3 +222,10 @@
 
 **Summary of response:** Added a “Data sources” note requirement mapping displayed fields to their provider and layer, distinguishing source dates from the app retrieval date, and making unavailable source dates explicit.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> use-parcel-area
+
+**Summary of response:** Accepted the teammate's updated “parcel area” wording over the earlier “lot area” choice; integrated the teammate's specification change.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
