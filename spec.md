@@ -4,16 +4,20 @@
 > team before implementation. Do not treat placeholders as requirements.
 
 ## Purpose
-- To create a user friendly map of Utah County where a user can select any location to find out the zoning information, lot acreage, and flood-zone status
-
+- Provide a map-based early-screening tool for properties in Utah County. Users can search by address or parcel identifier, or select a mapped parcel, to view its available zoning designation, lot area in acres, and flood-zone status.
+- Treat results as informational, not as official land-use or flood determinations. Show each data provider and its update date when available; clearly say when the source does not provide an update date.
 
 ## Inputs
-- the Utah County GIS along with additional information from the cities within the county
-- A nice clean map of just Utah County that makes sense and is easily able to be read and interacted with
+- Parcel boundaries, stable parcel identifiers, and searchable addresses from Utah County GIS.
+- Zoning assignments and flood-zone boundaries from Utah County and participating city GIS sources, for the areas covered by each source.
+- Basemap tiles and the Utah County boundary for geographic context.
+- Before implementation, record each dataset's provider, service and layer, fields used, geographic coverage, coordinate reference system, update date or frequency, attribution and license, and access constraints (including CORS or rate limits) in `README.md`. Identify participating cities and which source takes precedence when county and city records conflict. The platform section currently names Utah County and Provo services; confirm whether those sources provide the intended coverage.
+- Map readability and controls are display requirements, not input data; define them in Screens and User experience.
 
 ## Calculations
-- Not a lot of calculations, mostly pulling the data from other sources and combining it together in a easy to interact with way
-- If calculations are needed to complete the app, allow them
+- Treat zoning and flood-zone information as source lookups, not calculated classifications. Match records by a stable parcel identifier where possible; otherwise use documented spatial matching rules. If a match is missing, conflicting, or ambiguous, report that state rather than inferring that a parcel has no zoning or flood risk.
+- A map click selects the parcel containing the clicked point. If the point is outside mapped parcels, report that no parcel was found. If it matches multiple parcels, let the user choose rather than selecting one arbitrarily.
+- Use a provider-reported parcel area when available. Otherwise, calculate area from parcel geometry using a suitable equal-area or geodesic method, then convert square feet to acres (1 acre = 43,560 square feet). Display area to two decimal places in acres and retain the unrounded value for calculations.
 
 ### Outputs
 

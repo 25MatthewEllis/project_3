@@ -53,3 +53,17 @@
 
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:29 (local time)
+**Prompt:**
+> Based off of the suggestions you have given me can you update the specs with your suggestions
+
+**Summary of response:** Updated only the Purpose, Inputs, and Calculations sections to clarify the app's early-screening purpose, data requirements, source handling, parcel selection, and acreage method.
+**Files changed:** `spec.md`, `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:29 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
+**Files changed:** `prompt-logs/mjoras1.md`
