@@ -52,3 +52,10 @@
 
 **Summary of response:** Expanded the Screens section to specify map layers and symbology, search outcomes, parcel-selection behavior, parcel-card fields and source attribution, missing-data and layer-error states, flood-risk wording, and keyboard and narrow-screen behavior. Updated the accessibility and responsive behavior line to point to the new screen-level requirements.
 **Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:38 (local time)
+**Prompt:**
+> Read spec.md and review the Platform and Structure section. Don't write any code. Point out any problems and suggest improvements.
+
+**Summary of response:** Reviewed the platform choices and identified ambiguities around static hosting, direct GIS service access, municipal source coverage, dependency and deployment details, and inconsistent parcel-area terminology. Suggested specifying browser-access requirements, source scope, and the project’s deployment and data-access constraints.
+**Files changed:** `prompt-logs/bkofoed1.md`
