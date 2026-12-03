@@ -97,10 +97,9 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 - What initial-load and search response targets, supported browsers, and narrow-screen sizes should the app meet?
 
 ## Team Workflow
-
 - Michael: I wrote and planned out the purpose, inputs, and calculations of the specs as well as ran the AI over any suggestions it had for those suggestions of the specs. I will physically tell the AI to make the code from the specs and make minor edits to it
 
-- **Matthew**
+- Matthew
   - Final Spec - make sure the ai updates the spec according the our changes and what we want
   - design touch ups and UI suggestions
 
