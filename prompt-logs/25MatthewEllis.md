@@ -187,3 +187,10 @@
 
 **Summary of response:** Kept the “lot area” label and clarified in Outputs that the displayed value is informational, not a surveyed or legal lot measurement.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> sources-note
+
+**Summary of response:** Added a “Data sources” note requirement mapping displayed fields to their provider and layer, distinguishing source dates from the app retrieval date, and making unavailable source dates explicit.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
