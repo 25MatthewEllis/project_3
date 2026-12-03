@@ -34,6 +34,7 @@
 - Providing legal or engineering advice, permit decisions, or definitive flood-risk or insurance determinations; factual explanations based on source data remain in scope.
 - User accounts and sign-in, saved parcel collections or bookmarks, saved searches, personalized alerts, and other user-specific saved features.
 - Geographic coverage outside Utah County is out of scope. Within the county, use county and participating city layers where available; show coverage gaps or unavailable fields rather than implying full coverage.
+- Advanced GIS analysis such as parcel-suitability or impact studies. Simple measurements and exports are in scope; editing custom data is not.
 
 ## Users
 - Land developers and site selectors screening candidate parcels before formal due diligence.

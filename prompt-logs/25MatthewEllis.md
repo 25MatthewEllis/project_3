@@ -229,3 +229,10 @@
 
 **Summary of response:** Accepted the teammate's updated “parcel area” wording over the earlier “lot area” choice; integrated the teammate's specification change.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> basic-tools
+
+**Summary of response:** Added an Out of scope boundary excluding advanced suitability or impact analysis and custom-data editing, while keeping simple measurements and exports in scope.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
