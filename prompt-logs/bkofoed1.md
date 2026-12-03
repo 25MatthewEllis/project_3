@@ -17,3 +17,10 @@
 
 **Summary of response:** Used `bkofoed1` as the GitHub username for the required individual prompt log and continued the requested spec update.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:22 (local time)
+**Prompt:**
+> where did spec.md and agents.md go
+
+**Summary of response:** Located `spec.md` at the repository root and found the instruction file as uppercase `AGENTS.md` at the repository root. Confirmed `spec.md` is tracked by Git and that neither file was missing.
+**Files changed:** `prompt-logs/bkofoed1.md`
