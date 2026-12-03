@@ -166,3 +166,10 @@
 
 **Summary of response:** Applied the approved wording to the Outputs section so flood information uses the source-reported designation and missing information is labeled “Unavailable,” without inferring “no flood risk.”
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> source-only
+
+**Summary of response:** Updated the Outputs section to use a plain-language zoning description only when the GIS source provides one; otherwise, the zoning code remains visible and the description is labeled “Unavailable.”
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
