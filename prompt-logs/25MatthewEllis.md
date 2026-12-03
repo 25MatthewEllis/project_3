@@ -284,3 +284,12 @@
 
 **Summary of response:** Included the previously pending prompt-log deletion in the requested commit and push.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:59 (local time)
+**Prompt:**
+> <current_datetime>2026-12-03T13:59:52.931-07:00</current_datetime>
+>
+> tell me what each VP does and why
+
+**Summary of response:** Explained the purpose of each validation-plan item, including what behavior it checks and why its normal, edge, or failure case matters.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
