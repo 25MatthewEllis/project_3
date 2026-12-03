@@ -21,7 +21,9 @@
 
 ### Outputs
 
-- TBD
+- interactive Utah County map with parcel boundaries and the selected parcel highlighted
+-a short summary for the selected plot, showing adress or parcel ID, zoning code and a short description in plain language, lot area in acres, and flod-zone status
+-source for each data item and clear label if the information is unavailable instead of saying "no flood risk" for example. Show the flood-zone designation reported by the source; if it is unavailable, label it "Unavailable" and do not infer "no flood risk."
 
 ### Out of scope
 

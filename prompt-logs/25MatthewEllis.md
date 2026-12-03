@@ -159,3 +159,10 @@
 
 **Summary of response:** Began the requested interactive review by identifying a first decision about flood-zone output wording and will wait for approval before editing the spec.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> source-value-unavailable
+
+**Summary of response:** Applied the approved wording to the Outputs section so flood information uses the source-reported designation and missing information is labeled “Unavailable,” without inferring “no flood risk.”
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
