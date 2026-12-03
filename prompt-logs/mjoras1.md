@@ -39,3 +39,17 @@
 
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:26 (local time)
+**Prompt:**
+> Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements. Only do this with the sections titled purpose, input, and claculations, read everything but past that only Point out any problems and suggest improvements. with Purpose, Inputs, and Calculations
+
+**Summary of response:** Read the full specification and reviewed only Purpose, Inputs, and Calculations, identifying ambiguities and offering requirements-level improvements without changing code.
+**Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:26 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
+**Files changed:** `prompt-logs/mjoras1.md`
