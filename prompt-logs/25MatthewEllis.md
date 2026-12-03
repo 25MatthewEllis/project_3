@@ -83,6 +83,13 @@
 **Summary of response:** Added a draft `spec.md` template with sections for goals, scope, requirements, UX, constraints, validation cases, and open questions; left project-specific details as placeholders.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
 
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> official-and-user-edits
+
+**Summary of response:** Clarified that out of scope are both edits to official parcel, zoning, or flood records and user-created parcel notes, annotations, or map layers.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
 ## 2026-12-01 13:50 (local time)
 **Prompt:**
 > <current_datetime>2026-12-01T13:50:29.304-07:00</current_datetime>

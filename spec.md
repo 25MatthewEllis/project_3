@@ -30,7 +30,7 @@
 
 ### Out of scope
 
-- TBD
+- Editing or correcting official parcel, zoning, or flood records, and adding user-created parcel notes, annotations, or map layers.
 
 ## Users
 - Land developers and site selectors screening candidate parcels before formal due diligence.
