@@ -180,3 +180,10 @@
 
 **Summary of response:** Updated the Outputs section to show both the address and parcel ID when available, whichever one exists when only one is available, and “Unavailable” when neither is available.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> lot-area
+
+**Summary of response:** Kept the “lot area” label and clarified in Outputs that the displayed value is informational, not a surveyed or legal lot measurement.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
