@@ -70,6 +70,25 @@ For each case, describe the starting conditions, action, and expected result.
 | --- | --- | --- | --- |
 | VAL-1 | REQ-1 | TBD | TBD |
 
+## Validation plan
+
+Run normal-flow checks against the public GIS sources using known parcels and record the source and date used. For missing-data and failure checks, use representative records or simulate unavailable and malformed service responses. For each run, record the test ID, browser and viewport, source/layer and date, action, actual result, pass/fail, and screenshot or network evidence. A check passes only when the visible behavior matches the expected result and data is traceable to the identified source. Once requirements are numbered, map these plan items to the formal validation cases above.
+
+| ID | What to test, including break attempts | Expected result | How to tell it passed |
+| --- | --- | --- | --- |
+| VP-1 | Load the app with public services available on desktop and a narrow viewport. | Utah County map, parcel boundaries, enabled layers, legend, search, and controls appear and remain legible. | Screenshot at each viewport; browser network panel shows required services loaded. |
+| VP-2 | Search for a known address and a known parcel ID; choose a result. | Matching results appear; selecting one zooms to and highlights the correct parcel and opens its details. | Compare the displayed address/ID and highlighted parcel to the source record. |
+| VP-3 | Search for a value with no matches and one with multiple matches. | No matches produce a clear no-results state; multiple matches are selectable and none is chosen arbitrarily. | Capture each result state and verify the user can revise the search or choose a result. |
+| VP-4 | Click inside a parcel, outside all parcels, on a shared boundary, and where parcels overlap. | One containing parcel is selected; outside clicks return no parcel; boundary or overlapping matches prompt a choice. | Compare selected IDs with parcel geometries; verify no arbitrary selection. |
+| VP-5 | Open details for parcels with complete and missing zoning fields. | Show available zoning codes and only source-provided plain-language descriptions; retain the code and label a missing description "Unavailable." | Compare each displayed field to the identified source record. |
+| VP-6 | Check source-reported and geometry-calculated area, including a very small parcel and invalid or missing geometry. | Identify the area method, convert documented units correctly, apply display rounding (including `<0.01 acres`), and show unavailable rather than zero for invalid/missing area. | Compare with a hand-checked calculation or provider value and verify displayed units/rounding. |
+| VP-7 | Select parcels in a mapped flood zone and parcels intersecting multiple zoning or flood categories. | Show source-reported categories and indicate partial/multiple coverage where applicable; do not infer a single category without a source rule. | Compare card values and coverage indications with source layers and parcel geometry. |
+| VP-8 | Test a field with no matching record and a parcel outside a layer's coverage. | Label the value unavailable and distinguish missing records from areas the source does not cover; never imply missing flood data means no risk. | Verify the displayed state against source query results and coverage metadata. |
+| VP-9 | Break a layer request by blocking it or simulating a timeout/server error; leave other services available. | Identify the failed/unavailable layer, avoid presenting failure as an empty result, and keep unaffected map data usable. | Browser network panel shows the induced failure and the UI reports the matching error state without fabricated values. |
+| VP-10 | Check provider/layer attribution and dates, including a source that supplies no effective/update date. | The data-sources note maps fields to providers/layers, distinguishes source dates from retrieval date, and states when a source date is not provided. | Compare the note with service metadata and the recorded retrieval date. |
+| VP-11 | Use the map, search, layer controls, results, and parcel card with keyboard only; then resize to a narrow screen. | Controls are keyboard-operable with visible focus; layers/status are not distinguished by color alone; the map and card remain usable without obscuring key content. | Complete the flow without a pointer and record keyboard/focus and narrow-viewport screenshots. |
+| VP-12 | Open the published GitHub Pages app with required public services; inspect requests and shipped page configuration. | The static page loads without an application server, required browser requests succeed, attribution is present, and no credentials/secrets are embedded. | Verify the deployed URL, browser network results, visible attribution, and page configuration. |
+
 ## Open questions
 
 - Which exact county and city services cover each required layer, and which source is authoritative when records conflict?

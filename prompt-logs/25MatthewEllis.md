@@ -261,3 +261,12 @@
 
 **Summary of response:** Pulled four commits from `origin/main`; summarized the teammate's removal of the User experience section and prompt-log updates. Preserved a pre-existing local edit in this log.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:51 (local time)
+**Prompt:**
+> <current_datetime>2026-12-03T13:51:49.612-07:00</current_datetime>
+>
+> Read spec.md. Don't write any code. Add a Validation plan section that lists how we will check that the app does what the spec says: what to test, what should happen, and how we will know it worked. Include tests that try to break it.
+
+**Summary of response:** Added a validation plan with expected results and pass evidence for normal flows, edge cases, simulated data/service failures, accessibility, and static deployment. No code was written.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
