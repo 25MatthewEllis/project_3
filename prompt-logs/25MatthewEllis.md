@@ -85,6 +85,13 @@
 
 ## 2026-12-03 13:32 (local time)
 **Prompt:**
+> county-participating
+
+**Summary of response:** Clarified that the app is limited to Utah County, uses county and participating city GIS layers where available, and makes data-coverage gaps explicit.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
 > accounts-and-saved-features
 
 **Summary of response:** Expanded the Out of scope account item to exclude sign-in, saved parcel collections or bookmarks, saved searches, personalized alerts, and other user-specific saved features.
