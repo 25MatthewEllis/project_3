@@ -4,20 +4,23 @@
 > team before implementation. Do not treat placeholders as requirements.
 
 ## Purpose
-- Provide a map-based early-screening tool for properties in Utah County. Users can search by address or parcel identifier, or select a mapped parcel, to view its available zoning designation, lot area in acres, and flood-zone status.
-- Treat results as informational, not as official land-use or flood determinations. Show each data provider and its update date when available; clearly say when the source does not provide an update date.
+- Provide a map-based early-screening tool for parcels in Utah County. Users can search by address or parcel identifier, or select a mapped parcel, to review its available zoning designation, parcel area in acres, and flood-zone information. Use "parcel area" to avoid implying a surveyed or legally defined lot area.
+- Treat results as informational, not as official land-use or flood determinations. Show the provider and effective or update date for each result when available, distinguish those source dates from the app's retrieval date, and say when a source date is not provided.
 
 ## Inputs
-- Parcel boundaries, stable parcel identifiers, and searchable addresses from Utah County GIS.
-- Zoning assignments and flood-zone boundaries from Utah County and participating city GIS sources, for the areas covered by each source.
+- Parcel polygons, stable parcel identifiers, and searchable address data from Utah County GIS. Identify the address-search or geocoding source and how it handles multiple matches and no matches.
+- Zoning attributes and flood-zone boundaries from Utah County and participating city GIS sources, including each layer's classification scheme, coverage, effective date, and update frequency.
 - Basemap tiles and the Utah County boundary for geographic context.
-- Before implementation, record each dataset's provider, service and layer, fields used, geographic coverage, coordinate reference system, update date or frequency, attribution and license, and access constraints (including CORS or rate limits) in `README.md`. Identify participating cities and which source takes precedence when county and city records conflict. The platform section currently names Utah County and Provo services; confirm whether those sources provide the intended coverage.
+- Before implementation, inventory each dataset in `README.md`: provider, service and layer, fields and join keys used, field units and area definitions, geographic coverage, coordinate reference system, effective/update dates, attribution and license, and access constraints (including CORS or rate limits). Identify participating cities and the authority rule for conflicting county and city records. The platform section names Utah County and Provo services; confirm the intended municipal coverage and make areas without usable data apparent to users.
+- Record the basemap and address-search providers, their licenses, attribution requirements, and access constraints as well.
 - Map readability and controls are display requirements, not input data; define them in Screens and User experience.
 
 ## Calculations
-- Treat zoning and flood-zone information as source lookups, not calculated classifications. Match records by a stable parcel identifier where possible; otherwise use documented spatial matching rules. If a match is missing, conflicting, or ambiguous, report that state rather than inferring that a parcel has no zoning or flood risk.
-- A map click selects the parcel containing the clicked point. If the point is outside mapped parcels, report that no parcel was found. If it matches multiple parcels, let the user choose rather than selecting one arbitrarily.
-- Use a provider-reported parcel area when available. Otherwise, calculate area from parcel geometry using a suitable equal-area or geodesic method, then convert square feet to acres (1 acre = 43,560 square feet). Display area to two decimal places in acres and retain the unrounded value for calculations.
+- Treat zoning and flood-zone information as source lookups, not calculated classifications. Match records by stable parcel identifier where possible; otherwise use documented spatial matching rules. Report missing, conflicting, or ambiguous matches rather than inferring that a parcel has no zoning or flood risk. Show source dates per layer and do not imply that layers with different dates are synchronized.
+- A point strictly inside one valid parcel selects that parcel. A point outside all parcels returns no parcel result. If a point lies on a shared boundary or matches overlapping parcels, let the user choose from the matching parcels; do not select one arbitrarily or use an undocumented proximity buffer.
+- If a parcel intersects multiple zoning or flood-zone categories, report all applicable categories and indicate partial coverage rather than implying one category applies to the whole parcel. Use a single parcel-level category only when the authoritative source defines that rule; otherwise retain the ambiguity.
+- Use a provider-reported parcel area when available, converting from its documented field units. Otherwise, calculate area from parcel geometry using a selected equal-area or geodesic method and convert to acres (1 acre = 43,560 square feet). Select the method and an acceptable accuracy tolerance before implementation, and verify it against sample source values. If the area or geometry is invalid or unavailable, report the area as unavailable rather than zero.
+- Identify whether the displayed area is source-reported or geometry-calculated. Round to two decimal places for display only; if a positive area would round to 0.00, display `<0.01 acres`. Do not imply survey-level accuracy beyond the source data.
 
 ### Outputs
 

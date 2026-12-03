@@ -81,3 +81,17 @@
 
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:33 (local time)
+**Prompt:**
+> With these suggestions can you update those sections of the specs
+
+**Summary of response:** Updated only Purpose, Inputs, and Calculations to clarify parcel terminology, data provenance and coverage, address lookup, mixed-zone handling, boundary selection, and parcel-area accuracy and display.
+**Files changed:** `spec.md`, `prompt-logs/mjoras1.md`
+
+## 2026-12-03 13:33 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
+**Files changed:** `prompt-logs/mjoras1.md`
