@@ -45,3 +45,10 @@
 
 **Summary of response:** Reviewed the Screens section and identified missing details for search results, map selection, parcel boundaries, layer legend, data sources, and loading, error, and no-result states. Suggested clarifying flood-status wording and the parcel-details interaction.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:36 (local time)
+**Prompt:**
+> make these changes to Screens: add layers, symbols and colors to the first view; add a no match message in search; clarify map selection; add sources for parcel details and clarify card info; distinguish missing data layers and flood risks; clarify interaction and access
+
+**Summary of response:** Expanded the Screens section to specify map layers and symbology, search outcomes, parcel-selection behavior, parcel-card fields and source attribution, missing-data and layer-error states, flood-risk wording, and keyboard and narrow-screen behavior. Updated the accessibility and responsive behavior line to point to the new screen-level requirements.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`

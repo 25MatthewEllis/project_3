@@ -41,15 +41,16 @@
 - The listed audience focuses on professionals. Decide whether property owners and general residents are also in scope.
 
 ## Screens
-- **First view:** A clean map centered on Utah County, with parcel outlines, a simple address or parcel search, and a small legend. Keep the map easy to read and make the search and map the main controls.
-- **Find a property:** The user searches by address or parcel identifier, or pans and zooms to a property on the map.
-- **Parcel details:** The user clicks a parcel. A compact popup card shows the zoning code, lot area in acres, and flood-zone status, using the available public GIS layers.
-- **Missing data:** If a selected parcel has no matching result for a field, the card says that the information is unavailable from the loaded sources instead of implying the parcel has no zoning or flood risk.
+- **First view:** Show a basemap centered on Utah County with parcel boundaries as thin dark outlines, zoning categories as distinct fill colors, and mapped flood zones as a translucent blue overlay with a pattern so it remains distinguishable from zoning. Highlight the selected parcel with a bold outline. Include address or parcel-ID search, controls to show or hide parcel, zoning, and flood layers, and a legend that explains each layer's symbols and colors. Keep labels and overlays legible at the current zoom.
+- **Find a property:** Users can search by address or parcel identifier, or pan and zoom to a parcel. Show matching search results for the user to choose from; if there are no matches, show a clear no-results message and let the user edit the search. Selecting a result zooms to and highlights its parcel. A point inside one parcel selects it; a point outside all parcels shows that no parcel was selected. If a point is on a shared boundary or matches overlapping parcels, let the user choose among the matching parcels.
+- **Parcel details:** Selecting a parcel opens a compact card that can be closed with a clearly labeled control. Show the address and parcel ID when available; zoning code and source-provided plain-language description when available; parcel area in acres, labeled as source-reported or geometry-calculated; and the flood-zone designation reported by the source. Identify the jurisdiction and show the provider and layer for each data item, with its effective or update date when available. Say when a source date is not provided. If a value or identifier is unavailable, label it "Unavailable."
+- **Missing data and layer errors:** Distinguish a field with no matching record from a layer that is unavailable, failed to load, or does not cover the selected area. Explain which condition applies in the card or map. Do not treat missing flood data as evidence of no flood risk; show only the designation reported by the source and identify when it is unavailable.
+- **Interaction and access:** Make search, layer controls, result selection, map zoom and pan, and parcel-card controls usable by keyboard with visible focus. Do not use color alone to distinguish layers or status; pair color with patterns, outlines, labels, or symbols. Adapt the map controls, legend, search results, and parcel card to narrow screens without obscuring the selected parcel.
 
 ## User experience
 
 - Key user flows: TBD
-- Accessibility and responsive behavior: TBD
+- Accessibility and responsive behavior: See Screens for screen-level requirements; detailed requirements: TBD.
 - Units: Use US customary units. Label every number shown to the user.
 
 ## Platform and structure
