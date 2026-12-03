@@ -270,3 +270,10 @@
 
 **Summary of response:** Added a validation plan with expected results and pass evidence for normal flows, edge cases, simulated data/service failures, accessibility, and static deployment. No code was written.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:51 (local time)
+**Prompt:**
+> exclude-tools
+
+**Summary of response:** Accepted the teammate's updated Out of scope boundary excluding interactive measuring and exports while retaining parcel-area display. Kept the new Validation plan.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
