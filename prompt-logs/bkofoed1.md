@@ -80,3 +80,6 @@
 
 **Summary of response:** Pulled the latest remote commits using rebase to preserve the local prompt-log commit. The pull included the latest specification update removing the User experience section.
 **Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
+
+## Correction to 2026-12-03 13:47 entry
+The removal of the User experience section was a local commit already on the branch, not a change fetched from the remote. Rebasing and pushing this branch also pushed that existing local commit to GitHub along with the prompt-log update.
