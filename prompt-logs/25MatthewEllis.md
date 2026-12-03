@@ -132,3 +132,12 @@
 
 **Summary of response:** Read `spec.md` and suggested a concise Outputs section covering zoning, parcel area, flood-zone status, location identification, and data-source context.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:27 (local time)
+**Prompt:**
+> <current_datetime>2026-12-03T13:27:10.561-07:00</current_datetime>
+>
+> what do you think would be out of scope
+
+**Summary of response:** Suggested keeping the initial app focused on viewing parcel information from public Utah County-area GIS sources, excluding authoritative decisions, data editing, advanced GIS tools, and unrelated account or collaboration features.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
