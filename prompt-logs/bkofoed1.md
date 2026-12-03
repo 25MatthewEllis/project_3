@@ -146,3 +146,10 @@ The removal of the User experience section was a local commit already on the bra
 
 **Summary of response:** Restored the deleted Michael and Matthew role descriptions in Team Workflow while retaining the new Ben role description, preserving both removed and added content.
 **Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 14:21 (local time)
+**Prompt:**
+> i dont see the matthew section
+
+**Summary of response:** Confirmed Matthew's role was present but formatted as indented plain text. Reformatted it as a clear Markdown list with two role bullets while keeping the wording.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
