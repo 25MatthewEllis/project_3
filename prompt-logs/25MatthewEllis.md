@@ -85,6 +85,13 @@
 
 ## 2026-12-03 13:32 (local time)
 **Prompt:**
+> accounts-and-saved-features
+
+**Summary of response:** Expanded the Out of scope account item to exclude sign-in, saved parcel collections or bookmarks, saved searches, personalized alerts, and other user-specific saved features.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
 > no_official_advice
 
 **Summary of response:** Clarified that legal or engineering advice and permit, flood-risk, or insurance determinations are out of scope while factual source-based explanations remain in scope.
