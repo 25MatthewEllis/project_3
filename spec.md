@@ -51,12 +51,6 @@
 - **Missing data and layer errors:** Distinguish a field with no matching record from a layer that is unavailable, failed to load, or does not cover the selected area. Explain which condition applies in the card or map. Do not treat missing flood data as evidence of no flood risk; show only the designation reported by the source and identify when it is unavailable.
 - **Interaction and access:** Make search, layer controls, result selection, map zoom and pan, and parcel-card controls usable by keyboard with visible focus. Do not use color alone to distinguish layers or status; pair color with patterns, outlines, labels, or symbols. Adapt the map controls, legend, search results, and parcel card to narrow screens without obscuring the selected parcel.
 
-## User experience
-
-- Key user flows: TBD
-- Accessibility and responsive behavior: See Screens for screen-level requirements; detailed requirements: TBD.
-- Units: Use US customary units. Label every number shown to the user.
-
 ## Platform and structure
 - Build a static web app with Leaflet.js and publish it on GitHub Pages. Document the GitHub Pages publishing source (branch and folder) and setup steps in `README.md`.
 - Keep the app in a single `index.html` file, with its HTML, CSS, and JavaScript together so there is no build step or application server.
