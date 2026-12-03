@@ -38,3 +38,10 @@
 
 **Summary of response:** Expanded the Users section with clearer professional user tasks, a more specific baseline for map and search knowledge, expectations for explaining zoning labels and data gaps, and the app’s early-screening scope. Added the question of whether property owners and general residents are also in scope.
 **Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:30 (local time)
+**Prompt:**
+> Read spec.md and review the Screens section. Don't write any code. Point out any problems and suggest improvements.
+
+**Summary of response:** Reviewed the Screens section and identified missing details for search results, map selection, parcel boundaries, layer legend, data sources, and loading, error, and no-result states. Suggested clarifying flood-status wording and the parcel-details interaction.
+**Files changed:** `prompt-logs/bkofoed1.md`
