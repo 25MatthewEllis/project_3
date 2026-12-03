@@ -95,3 +95,11 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 - Which address-search provider will be used, and what are its coverage, privacy, licensing, and browser-access requirements?
 - What accuracy tolerance should apply to geometry-calculated parcel area, and how should a computed value be handled when it materially differs from a provider-reported area?
 - What initial-load and search response targets, supported browsers, and narrow-screen sizes should the app meet?
+
+## Team Workflow
+
+- Michael
+
+- Matthew
+
+- Ben
