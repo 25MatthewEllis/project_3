@@ -31,6 +31,7 @@
 ### Out of scope
 
 - Editing or correcting official parcel, zoning, or flood records, and adding user-created parcel notes, annotations, or map layers.
+- Providing legal or engineering advice, permit decisions, or definitive flood-risk or insurance determinations; factual explanations based on source data remain in scope.
 
 ## Users
 - Land developers and site selectors screening candidate parcels before formal due diligence.

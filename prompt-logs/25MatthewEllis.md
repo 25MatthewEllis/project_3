@@ -85,6 +85,13 @@
 
 ## 2026-12-03 13:32 (local time)
 **Prompt:**
+> no_official_advice
+
+**Summary of response:** Clarified that legal or engineering advice and permit, flood-risk, or insurance determinations are out of scope while factual source-based explanations remain in scope.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
 > official-and-user-edits
 
 **Summary of response:** Clarified that out of scope are both edits to official parcel, zoning, or flood records and user-created parcel notes, annotations, or map layers.
