@@ -139,3 +139,10 @@ The removal of the User experience section was a local commit already on the bra
 
 **Summary of response:** Explained that accepting/applying the diff keeps green additions and applies red deletions. In the latest `spec.md` diff, the only red line was `- Ben`, with no green additions. Made no spec change.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 14:16 (local time)
+**Prompt:**
+> undo the last merge
+
+**Summary of response:** Restored the deleted Michael and Matthew role descriptions in Team Workflow while retaining the new Ben role description, preserving both removed and added content.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`

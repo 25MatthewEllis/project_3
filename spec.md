@@ -103,3 +103,5 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 - Matthew
     Final Spec - make sure the ai updates the spec according the our changes and what we want
     design touch ups and UI suggestions
+
+- Ben: I wrote the Users, Screens, and Platform and Structure sections of the spec. I'm going to do periodical reviews of the ongoing coding process to make small tweaks and assure the app runs well. I'm going to write the README at the end of the process.
