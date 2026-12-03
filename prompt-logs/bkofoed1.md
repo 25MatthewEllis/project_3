@@ -1,0 +1,19 @@
+## 2026-12-02 22:42 (local time)
+**Prompt:**
+> I'm building an app for local zoning and parcel lookup (GIS viewer). What it does: click any property on a map to see a clean popup card showing its zoning code (e.g., residential vs industrial), lot acreage, and flood-zone status. provo and utah county GIS already host free public map layers (ArcGIS REST services). This will act as a cleaner, faster interface on top of their existing data. I'm going to gear it toward land development and municipal engineering. I want to use leaflet.js. Write three sections of spec.md:
+>
+> - **Users:** Who will use the app, and what do they already know?
+> - **Screens:** What the user sees first, what they click, and what happens. A photo of a paper sketch is fine.
+> - **Platform and structure:** A web app (a single `index.html` file on GitHub Pages) or a desktop app (a Python app built with Tkinter, CustomTkinter, or PySide6 and started with `python app.py`), and the files the project will have.
+>
+> Each section can start as a rough list.
+
+**Summary of response:** Filled in the Users, Screens, and Platform and structure sections of `spec.md` for the proposed Leaflet parcel lookup app. Pulled the latest repository state and checked the requested details against the currently defined validation information.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-02 22:42 (local time)
+**Prompt:**
+> bkofoed1
+
+**Summary of response:** Used `bkofoed1` as the GitHub username for the required individual prompt log and continued the requested spec update.
+**Files changed:** `prompt-logs/bkofoed1.md`

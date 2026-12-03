@@ -24,8 +24,16 @@
 - TBD
 
 ## Users
+- Land developers and site selectors checking a parcel before further due diligence.
+- Municipal engineering, planning, and permitting staff reviewing property context.
+- Civil engineering and land-use consultants comparing parcels and preparing early project reviews.
+- Users already know how to read a map, recognize parcel boundaries, and work with common zoning codes. They should not need GIS software or detailed knowledge of which agency hosts each layer.
 
 ## Screens
+- **First view:** A clean map centered on Utah County, with parcel outlines, a simple address or parcel search, and a small legend. Keep the map easy to read and make the search and map the main controls.
+- **Find a property:** The user searches by address or parcel identifier, or pans and zooms to a property on the map.
+- **Parcel details:** The user clicks a parcel. A compact popup card shows the zoning code, lot area in acres, and flood-zone status, using the available public GIS layers.
+- **Missing data:** If a selected parcel has no matching result for a field, the card says that the information is unavailable from the loaded sources instead of implying the parcel has no zoning or flood risk.
 
 ## User experience
 
@@ -33,9 +41,12 @@
 - Accessibility and responsive behavior: TBD
 - Units: Use US customary units. Label every number shown to the user.
 
-## Platforms and Structure
-
-- TBD
+## Platform and structure
+- Build a web app with Leaflet.js and publish it on GitHub Pages.
+- Keep the app in a single `index.html` file, with its HTML, CSS, and JavaScript together so there is no build step.
+- Load public Provo and Utah County ArcGIS REST map layers in the browser and use their parcel, zoning, and flood information to populate the map and popup.
+- Project files: `index.html` for the app, `README.md` for setup and data-source notes, and `prompt-logs/<github-username>.md` for the required individual project log.
+- Show lot area in acres. Label every number shown to the user with its unit.
 
 ## Validation cases
 
