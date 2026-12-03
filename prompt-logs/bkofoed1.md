@@ -59,3 +59,10 @@
 
 **Summary of response:** Reviewed the platform choices and identified ambiguities around static hosting, direct GIS service access, municipal source coverage, dependency and deployment details, and inconsistent parcel-area terminology. Suggested specifying browser-access requirements, source scope, and the project’s deployment and data-access constraints.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-03 13:42 (local time)
+**Prompt:**
+> add all of this to that spec section; coverage includes all of utah county; use "parcel area"
+
+**Summary of response:** Expanded Platform and structure with static-hosting, GitHub Pages deployment, county-wide coverage, queryable GIS service, browser-access, dependency, and documentation requirements. Updated the related Inputs and Outputs wording to reflect all-county scope and use "parcel area" consistently.
+**Files changed:** `spec.md`, `prompt-logs/bkofoed1.md`

@@ -11,7 +11,7 @@
 - Parcel polygons, stable parcel identifiers, and searchable address data from Utah County GIS. Identify the address-search or geocoding source and how it handles multiple matches and no matches.
 - Zoning attributes and flood-zone boundaries from Utah County and participating city GIS sources, including each layer's classification scheme, coverage, effective date, and update frequency.
 - Basemap tiles and the Utah County boundary for geographic context.
-- Before implementation, inventory each dataset in `README.md`: provider, service and layer, fields and join keys used, field units and area definitions, geographic coverage, coordinate reference system, effective/update dates, attribution and license, and access constraints (including CORS or rate limits). Identify participating cities and the authority rule for conflicting county and city records. The platform section names Utah County and Provo services; confirm the intended municipal coverage and make areas without usable data apparent to users.
+- Before implementation, inventory each dataset in `README.md`: provider, service and layer, fields and join keys used, field units and area definitions, geographic coverage, coordinate reference system, effective/update dates, attribution and license, and access constraints (including CORS or rate limits). The app's geographic scope is all of Utah County, including its cities. Identify which county and city datasets cover each area, define the authority rule for conflicting county and city records, and make areas without usable data apparent to users.
 - Record the basemap and address-search providers, their licenses, attribution requirements, and access constraints as well.
 - Map readability and controls are display requirements, not input data; define them in Screens and User experience.
 
@@ -25,7 +25,7 @@
 ### Outputs
 
 - interactive Utah County map with parcel boundaries and the selected parcel highlighted
-- For a selected parcel, show its address and parcel ID when available. If only one is available, show that one; if neither is available, label the identifier "Unavailable." Also show the zoning code, source-provided plain-language zoning description when available, and lot area in acres. Label the area as informational, not a surveyed or legal lot measurement. If the source does not provide a zoning description, show the code and label the description "Unavailable."
+- For a selected parcel, show its address and parcel ID when available. If only one is available, show that one; if neither is available, label the identifier "Unavailable." Also show the zoning code, source-provided plain-language zoning description when available, and parcel area in acres. Label the area as informational, not a surveyed or legal measurement. If the source does not provide a zoning description, show the code and label the description "Unavailable."
 - Include a "Data sources" note that maps each displayed field to its provider and layer, with the source effective or update date when available. State when the source does not provide a date, and distinguish source dates from the app's retrieval date. Show the source-reported flood-zone designation; if it is unavailable, label it "Unavailable" and do not infer "no flood risk."
 
 ### Out of scope
@@ -56,11 +56,14 @@
 - Units: Use US customary units. Label every number shown to the user.
 
 ## Platform and structure
-- Build a web app with Leaflet.js and publish it on GitHub Pages.
-- Keep the app in a single `index.html` file, with its HTML, CSS, and JavaScript together so there is no build step.
-- Load public Provo and Utah County ArcGIS REST map layers in the browser and use their parcel, zoning, and flood information to populate the map and popup.
+- Build a static web app with Leaflet.js and publish it on GitHub Pages. Document the GitHub Pages publishing source (branch and folder) and setup steps in `README.md`.
+- Keep the app in a single `index.html` file, with its HTML, CSS, and JavaScript together so there is no build step or application server.
+- Cover all of Utah County, including its cities. Use county and city GIS services as available, and make geographic or layer coverage gaps visible to users.
+- Use queryable parcel features for map selection and parcel attributes. Document which services provide the basemap, displayed layers, address search, and parcel queries; a rendered map layer alone may not provide the features and attributes needed for search and parcel details.
+- Because GitHub Pages is static, the app must access public data services directly from the browser. Use services that permit the required browser requests and document their CORS, rate-limit, licensing, and attribution requirements. Do not put secrets in the page. If a required source needs a server-side proxy or credentials, resolve that architecture constraint before implementation.
+- Pin the Leaflet.js version and document how its JavaScript and CSS are loaded, along with the service URLs and layer purposes, in `README.md`.
 - Project files: `index.html` for the app, `README.md` for setup and data-source notes, and `prompt-logs/<github-username>.md` for the required individual project log.
-- Show lot area in acres. Label every number shown to the user with its unit.
+- Show parcel area in acres. Label every number shown to the user with its unit.
 
 ## Validation cases
 
