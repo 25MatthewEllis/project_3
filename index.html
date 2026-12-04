@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah County Parcel Lookup</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18324a;
+      --panel: #ffffff;
+      --border: #bcc7d1;
+      --blue: #1976a3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #14202b;
+      background: #edf2f5;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      min-height: 64px;
+      padding: 12px 18px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 24px);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      height: calc(100vh - 64px);
+      min-height: 420px;
+    }
+
+    .sidebar {
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+    }
+
+    .search-form {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .search-form label {
+      font-weight: 700;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-row input {
+      min-width: 0;
+      flex: 1;
+    }
+
+    input,
+    button {
+      min-height: 40px;
+      border: 1px solid #6d7f8f;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    input {
+      padding: 8px 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    :focus-visible {
+      outline: 3px solid #f2a900;
+      outline-offset: 2px;
+    }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 10px 12px 12px;
+      border: 1px solid var(--border);
+    }
+
+    legend {
+      padding: 0 6px;
+      font-weight: 700;
+    }
+
+    .layer-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .layer-option input {
+      min-height: auto;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      line-height: 1.35;
+    }
+
+    .parcel-symbol,
+    .flood-symbol,
+    .zoning-symbol {
+      display: inline-block;
+      width: 24px;
+      height: 16px;
+      flex: 0 0 24px;
+    }
+
+    .parcel-symbol {
+      border: 2px solid #273746;
+      background: transparent;
+    }
+
+    .zoning-symbol {
+      border: 1px dashed #6d7f8f;
+      background: #dbe8f2;
+    }
+
+    .flood-symbol {
+      border: 1px solid #1976a3;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(25, 118, 163, 0.25),
+        rgba(25, 118, 163, 0.25) 4px,
+        rgba(255, 255, 255, 0.75) 4px,
+        rgba(255, 255, 255, 0.75) 8px
+      );
+    }
+
+    #map {
+      min-height: 420px;
+    }
+
+    .status {
+      margin: 0 0 16px;
+      min-height: 20px;
+      color: #435260;
+      font-size: 14px;
+    }
+
+    .parcel-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      background: #f8fafb;
+    }
+
+    .parcel-card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .parcel-card p {
+      margin: 6px 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(360px, 58vh) auto;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        grid-row: 2;
+        border-right: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      #map {
+        grid-row: 1;
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Utah County Parcel Lookup</h1>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Map controls and parcel details">
+      <form class="search-form" id="search-form" role="search">
+        <label for="property-search">Address or parcel ID</label>
+        <div class="search-row">
+          <input id="property-search" name="property-search" type="search"
+            placeholder="Search is coming in Stage 3" disabled>
+          <button type="submit" disabled>Search</button>
+        </div>
+      </form>
+
+      <p class="status" id="map-status" role="status" aria-live="polite">
+        Loading Utah County map...
+      </p>
+
+      <fieldset>
+        <legend>Map layers</legend>
+        <label class="layer-option">
+          <input id="parcel-toggle" type="checkbox" disabled>
+          Parcel boundaries
+        </label>
+        <label class="layer-option">
+          <input id="zoning-toggle" type="checkbox" disabled>
+          Zoning
+        </label>
+        <label class="layer-option">
+          <input id="flood-toggle" type="checkbox" disabled>
+          FEMA flood zones
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Legend</legend>
+        <div class="legend-item">
+          <span class="parcel-symbol" aria-hidden="true"></span>
+          Parcel boundary
+        </div>
+        <div class="legend-item">
+          <span class="zoning-symbol" aria-hidden="true"></span>
+          Zoning data source, where verified
+        </div>
+        <div class="legend-item">
+          <span class="flood-symbol" aria-hidden="true"></span>
+          FEMA flood hazard area
+        </div>
+      </fieldset>
+
+      <section class="parcel-card" id="parcel-card" aria-labelledby="parcel-card-title">
+        <h2 id="parcel-card-title">Selected parcel</h2>
+        <p>Select a parcel in Stage 3.</p>
+      </section>
+    </aside>
+
+    <div id="map" role="region" aria-label="Interactive map of Utah County"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("map", {
+      center: [40.1, -111.66],
+      zoom: 9,
+      minZoom: 7,
+      maxZoom: 18
+    });
+
+    const basemap = L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+      }
+    ).addTo(map);
+
+    const parcelToggle = document.getElementById("parcel-toggle");
+    const zoningToggle = document.getElementById("zoning-toggle");
+    const floodToggle = document.getElementById("flood-toggle");
+    const status = document.getElementById("map-status");
+
+    parcelToggle.addEventListener("change", () => {
+      status.textContent = parcelToggle.checked
+        ? "Parcel boundaries enabled. Queryable parcel data is not loaded until Stage 3."
+        : "Parcel boundaries hidden.";
+    });
+
+    zoningToggle.addEventListener("change", () => {
+      status.textContent = zoningToggle.checked
+        ? "Zoning enabled. A verified countywide or local zoning source is required."
+        : "Zoning hidden.";
+      if (zoningToggle.checked) {
+        zoningToggle.checked = false;
+        status.textContent = "Zoning unavailable: no verified countywide zoning source is configured.";
+      }
+    });
+
+    floodToggle.addEventListener("change", () => {
+      if (floodToggle.checked) {
+        status.textContent = "FEMA flood hazard overlay enabled.";
+      } else {
+        status.textContent = "FEMA flood hazard overlay hidden.";
+      }
+    });
+
+    basemap.on("load", () => {
+      status.textContent = "Utah County map ready.";
+    });
+
+    basemap.on("tileerror", () => {
+      status.textContent = "Basemap tiles unavailable. Check the network and OpenStreetMap tile service.";
+    });
+  </script>
+</body>
+</html>

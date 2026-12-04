@@ -104,7 +104,11 @@ The app must not display a zoning code outside a verified jurisdiction.
 - Leaflet: version 1.9.4
 - Basemap: OpenStreetMap Standard tile layer
 - Leaflet attribution includes OpenStreetMap; additional service attributions will include UGRC, FEMA, and Provo City where applicable
-- Pinned CDN URLs will be added during Stage 2 after the team verifies integrity and licensing
+- Leaflet JavaScript and CSS are pinned to Leaflet 1.9.4 through unpkg.com.
+## Stage 2 status
+
+- A static `index.html` page includes the pinned Leaflet map shell, Utah County center and zoom, OpenStreetMap basemap, responsive sidebar, legend, status messaging, and accessible control structure.
+- Parcel, zoning, and FEMA flood controls remain disabled until their queryable data behavior is implemented in later stages.
 
 ## Initial source check summary
 

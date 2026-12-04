@@ -236,6 +236,20 @@
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
 
+## 2026-12-04 16:09 (local time)
+**Prompt:**
+> Execute stage 2
+
+**Summary of response:** Added the static Leaflet index page with a Utah County map shell, basemap, FEMA flood overlay, map controls, legend, status messages, and responsive accessible layout.
+**Files changed:** `index.html`, `README.md`, `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:09 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
+**Files changed:** `prompt-logs/mjoras1.md`
+
 ## 2026-12-03 14:06 (local time)
 **Prompt:**
 > Commit these changes and push them to GitHub
