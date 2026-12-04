@@ -8,7 +8,7 @@ Research status: completed for the initial source candidates on December 4, 2026
 
 | Provider | Use | URL or service | Spatial reference | Attribution and licensing | Browser status |
 | --- | --- | --- | --- | --- | --- |
-| OpenStreetMap contributors | Initial general-purpose basemap | `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png` | Web Mercator; Leaflet tile grid | Attribution: `&copy; OpenStreetMap contributors`; use the OpenStreetMap tile usage policy and terms | Tile endpoint returned HTTP 200 and `Access-Control-Allow-Origin: *` for a tile request |
+| OpenStreetMap contributors | Initial general-purpose basemap | `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png` | Web Mercator; Leaflet tile grid | Attribution: `&copy; OpenStreetMap contributors`; use the OpenStreetMap tile usage policy and terms | Tiles rendered in the local browser check on December 4, 2026; continuing availability remains subject to the tile usage policy |
 
 Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be loaded from a pinned CDN during Stage 2.
 
@@ -49,7 +49,7 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 - Flood Hazard Zones layer: `.../28`
 - Purpose: source-reported flood hazard designation
 - Geometry: polygon; source spatial reference `4269`/EPSG:4269
-- Important fields: `FLD_ZONE`, `ZONE_SUBTY`
+- Important fields: `FLD_ZONE`, `ZONE_SUBTY`, `SFHA_TF`
 - Browser status: the metadata and layer endpoints returned HTTP 200 and an origin echo in `Access-Control-Allow-Origin`; the service reports `Map, Query, Data` capabilities
 - License and disclaimer: FEMA provides the data as-is and disclaims warranties and accuracy guarantees. The app must show the source and state that it is informational, not an insurance or life-safety determination.
 - Update information: no reliable general effective date was available in the service metadata. The app must say the source date is unavailable until a map-panel or study-specific date field is verified.
@@ -64,7 +64,7 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 - Verified zoning layer: `.../4`
 - Purpose: Provo zoning polygons and zone codes
 - Geometry: polygon; spatial reference `102743`/EPSG:3566
-- Important field: `ZONE`
+- Important fields: `ZONE`, `DESCRIPTION`
 - Browser status: HTTPS and metadata returned HTTP 200; a request with a GitHub Pages-style origin returned `Access-Control-Allow-Origin` for that origin
 - License/attribution: no item-level license or attribution text was available in the ArcGIS metadata. Add a visible "Provo City" attribution and keep the source URL; confirm any official terms before publication.
 - Coverage: Provo only. It is not an authority for zoning outside Provo.
@@ -74,7 +74,7 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 
 A countywide Utah County zoning polygon service was not found in the initial public ArcGIS catalog search. The discovered `Zoning Service` result was confirmed to cover Summit County and is not eligible for this app. No Utah County zoning authority should be inferred from the parcel or FEMA services.
 
-Before Stage 2, one of the following is required:
+Before implementation relies on zoning beyond Provo, one of the following is required:
 
 1. Obtain official Utah County or Utah County participating-municipality zoning Feature/Map Server URLs.
 2. Document that parcel-area zoning is outside the implementation scope and mark zoning unavailable.
@@ -108,7 +108,17 @@ The app must not display a zoning code outside a verified jurisdiction.
 ## Stage 2 status
 
 - A static `index.html` page includes the pinned Leaflet map shell, Utah County center and zoom, OpenStreetMap basemap, responsive sidebar, legend, status messaging, and accessible control structure.
-- Parcel, zoning, and FEMA flood controls remain disabled until their queryable data behavior is implemented in later stages.
+- At the end of Stage 2, parcel, zoning, and FEMA flood controls were disabled pending later implementation.
+
+## Stage 3 parcel lookup and details
+
+- Address search queries UGRC Utah Address Points within county FIPS `49049`; exact parcel-ID searches use the UGRC Utah County Parcels LIR. Address search returns up to 25 choices and asks the user to refine broader matches.
+- The initial map opens at zoom level 16 so parcel boundaries are visible at a useful local scale. Parcel boundaries are queried for the current map extent only at zoom level 14 or closer. The app checks the feature count first; if more than 2,000 parcel features intersect the view, it asks the user to zoom in rather than loading an incomplete set. Requests are paginated and limited to the required parcel fields.
+- Map clicks query parcel polygons at the clicked point. One match is selected directly; multiple matches are presented for user choice. Repeated source features with the same parcel ID are grouped into a multipart parcel before detail display.
+- Parcel details use UGRC parcel address, ID, city, area, and `CURRENT_ASOF` where available. If the parcel address is missing, a selected UGRC address-point match can supply it and its `LoadDate` is identified separately. Provider dates and app retrieval dates are shown distinctly.
+- Parcel area uses a positive provider-reported `PARCEL_ACRES` value when present. Otherwise, the app calculates spherical geodesic area from the parcel geometry in WGS 84, using a mean Earth radius of 6,371,008.8 meters, then converts square meters to square feet and acres (43,560 square feet per acre). Display values are rounded to two decimal places; positive values that round to zero display as `<0.01 acres`. Geometry-derived area is labeled as such and remains informational, not survey-grade.
+- Area-method check: 20 sampled Utah County parcel IDs were compared with source-reported acreage after grouping multipart records by parcel ID. All 20 were within the selected maximum 1% relative error; the largest observed difference was 0.817%.
+- Zoning details query Provo City Zoning layer 4 only for parcels identified as Provo. Other jurisdictions are labeled as lacking a verified zoning source. FEMA flood details query NFHL layer 28. Intersecting categories are listed with a partial-coverage caveat; missing matches are not presented as evidence of no flood risk. Zoning and flood map overlays remain disabled for Stage 4.
 
 ## Initial source check summary
 

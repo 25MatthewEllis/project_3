@@ -263,3 +263,17 @@
 
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:15 (local time)
+**Prompt:**
+> Execuet stage 3
+
+**Summary of response:** Pulled the latest main branch, verified the public parcel and address query shapes, and began implementing Stage 3 property search, map selection, and sourced parcel details. Paused before completing geometry-derived acreage because the specification requires the team to choose an area method and acceptable accuracy tolerance first.
+**Files changed:** `index.html`, `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:20 (local time)
+**Prompt:**
+> Spherical geodesic; maximum 1% relative error
+
+**Summary of response:** Used the selected spherical geodesic area method and maximum 1% relative-error tolerance to complete the parcel-area fallback and its focused validation.
+**Files changed:** `index.html`, `README.md`, `prompt-logs/mjoras1.md`

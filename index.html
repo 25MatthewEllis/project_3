@@ -71,6 +71,28 @@
       flex: 1;
     }
 
+    .search-results {
+      margin: -4px 0 16px;
+    }
+
+    .search-results:empty {
+      display: none;
+    }
+
+    .search-results ul {
+      display: grid;
+      gap: 6px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .search-results button {
+      width: 100%;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
     input,
     button {
       min-height: 40px;
@@ -231,10 +253,15 @@
         <label for="property-search">Address or parcel ID</label>
         <div class="search-row">
           <input id="property-search" name="property-search" type="search"
-            placeholder="Search is coming in Stage 3" disabled>
-          <button type="submit" disabled>Search</button>
+            placeholder="Enter an address or parcel ID" autocomplete="off">
+          <button type="submit">Search</button>
         </div>
       </form>
+
+      <section class="search-results" id="search-results" aria-label="Search results">
+        <p class="status" id="search-status" role="status" aria-live="polite"></p>
+        <ul id="search-result-list"></ul>
+      </section>
 
       <p class="status" id="map-status" role="status" aria-live="polite">
         Loading Utah County map...
@@ -243,16 +270,16 @@
       <fieldset>
         <legend>Map layers</legend>
         <label class="layer-option">
-          <input id="parcel-toggle" type="checkbox" disabled>
+          <input id="parcel-toggle" type="checkbox" checked>
           Parcel boundaries
         </label>
         <label class="layer-option">
           <input id="zoning-toggle" type="checkbox" disabled>
-          Zoning
+          Zoning overlay (coming in Stage 4)
         </label>
         <label class="layer-option">
           <input id="flood-toggle" type="checkbox" disabled>
-          FEMA flood zones
+          Flood overlay (coming in Stage 4)
         </label>
       </fieldset>
 
@@ -264,17 +291,17 @@
         </div>
         <div class="legend-item">
           <span class="zoning-symbol" aria-hidden="true"></span>
-          Zoning data source, where verified
+          Zoning overlay (not yet displayed)
         </div>
         <div class="legend-item">
           <span class="flood-symbol" aria-hidden="true"></span>
-          FEMA flood hazard area
+          Flood overlay (not yet displayed)
         </div>
       </fieldset>
 
-      <section class="parcel-card" id="parcel-card" aria-labelledby="parcel-card-title">
+      <section class="parcel-card" id="parcel-card" aria-labelledby="parcel-card-title" aria-live="polite">
         <h2 id="parcel-card-title">Selected parcel</h2>
-        <p>Select a parcel in Stage 3.</p>
+        <p id="parcel-card-empty">Search for a property or select a location on the map.</p>
       </section>
     </aside>
 
@@ -283,9 +310,31 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    const PARCEL_SERVICE =
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0";
+    const ADDRESS_SERVICE =
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahAddressPoints/FeatureServer/0";
+    const FLOOD_SERVICE =
+      "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28";
+    const PROVO_ZONING_SERVICE =
+      "https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer/4";
+    const PARCEL_FIELDS =
+      "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF";
+    const COUNTY_WHERE = "COUNTY_NAME='Utah County'";
+    const mapStatus = document.getElementById("map-status");
+    const searchStatus = document.getElementById("search-status");
+    const searchResultList = document.getElementById("search-result-list");
+    const parcelCard = document.getElementById("parcel-card");
+    const parcelToggle = document.getElementById("parcel-toggle");
+    let extentController;
+    let extentRequestId = 0;
+    let extentTimer;
+    let searchRequestId = 0;
+    let selectedRequestId = 0;
+
     const map = L.map("map", {
       center: [40.1, -111.66],
-      zoom: 9,
+      zoom: 16,
       minZoom: 7,
       maxZoom: 18
     });
@@ -298,42 +347,814 @@
       }
     ).addTo(map);
 
-    const parcelToggle = document.getElementById("parcel-toggle");
-    const zoningToggle = document.getElementById("zoning-toggle");
-    const floodToggle = document.getElementById("flood-toggle");
-    const status = document.getElementById("map-status");
-
-    parcelToggle.addEventListener("change", () => {
-      status.textContent = parcelToggle.checked
-        ? "Parcel boundaries enabled. Queryable parcel data is not loaded until Stage 3."
-        : "Parcel boundaries hidden.";
-    });
-
-    zoningToggle.addEventListener("change", () => {
-      status.textContent = zoningToggle.checked
-        ? "Zoning enabled. A verified countywide or local zoning source is required."
-        : "Zoning hidden.";
-      if (zoningToggle.checked) {
-        zoningToggle.checked = false;
-        status.textContent = "Zoning unavailable: no verified countywide zoning source is configured.";
+    const parcelLayer = L.geoJSON(null, {
+      interactive: false,
+      style: {
+        color: "#273746",
+        weight: 1,
+        fillOpacity: 0
       }
-    });
+    }).addTo(map);
+    const selectedLayer = L.geoJSON(null, {
+      interactive: false,
+      style: {
+        color: "#f07800",
+        weight: 4,
+        fillColor: "#f2a900",
+        fillOpacity: 0.18
+      }
+    }).addTo(map);
 
-    floodToggle.addEventListener("change", () => {
-      if (floodToggle.checked) {
-        status.textContent = "FEMA flood hazard overlay enabled.";
+    function makeUrl(base, params) {
+      const url = new URL(base + "/query");
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          url.searchParams.set(key, String(value));
+        }
+      });
+      return url;
+    }
+
+    async function requestFeatures(base, params, signal) {
+      const url = makeUrl(base, { f: "geojson", ...params });
+      const controller = new AbortController();
+      let timedOut = false;
+      const timeout = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 20000);
+      const abortRequest = () => controller.abort();
+      if (signal) {
+        if (signal.aborted) {
+          controller.abort();
+        } else {
+          signal.addEventListener("abort", abortRequest, { once: true });
+        }
+      }
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`Request failed with HTTP ${response.status}.`);
+        }
+        const data = await response.json();
+        if (data.error) {
+          throw new Error(data.error.message || "The GIS service returned an error.");
+        }
+        return data;
+      } catch (error) {
+        if (timedOut) {
+          throw new Error("The GIS service did not respond within 20 seconds.");
+        }
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+        if (signal) {
+          signal.removeEventListener("abort", abortRequest);
+        }
+      }
+    }
+
+    async function requestPagedFeatures(base, params, signal, pageSize, maxFeatures) {
+      const allFeatures = [];
+      let offset = 0;
+      while (offset < maxFeatures) {
+        const requested = Math.min(pageSize, maxFeatures - offset);
+        const data = await requestFeatures(base, {
+          ...params,
+          resultOffset: offset,
+          resultRecordCount: requested
+        }, signal);
+        const features = data.features || [];
+        allFeatures.push(...features);
+        if (features.length < requested) {
+          break;
+        }
+        offset += features.length;
+        if (offset >= maxFeatures) {
+          const probe = await requestFeatures(base, {
+            ...params,
+            resultOffset: offset,
+            resultRecordCount: 1
+          }, signal);
+          if ((probe.features || []).length) {
+            throw new Error(`The GIS service returned more than ${maxFeatures} matching features.`);
+          }
+        }
+      }
+      return allFeatures;
+    }
+
+    function makeExtentParams() {
+      const bounds = map.getBounds();
+      return {
+        where: COUNTY_WHERE,
+        geometry: JSON.stringify({
+          xmin: bounds.getWest(),
+          ymin: bounds.getSouth(),
+          xmax: bounds.getEast(),
+          ymax: bounds.getNorth(),
+          spatialReference: { wkid: 4326 }
+        }),
+        geometryType: "esriGeometryEnvelope",
+        inSR: 4326,
+        outSR: 4326,
+        spatialRel: "esriSpatialRelIntersects",
+        outFields: PARCEL_FIELDS,
+        returnGeometry: true
+      };
+    }
+
+    async function loadParcelsInView() {
+      if (!parcelToggle.checked) {
+        return;
+      }
+      if (extentController) {
+        extentController.abort();
+      }
+      const requestId = ++extentRequestId;
+      if (map.getZoom() < 14) {
+        parcelLayer.clearLayers();
+        mapStatus.textContent =
+          "Zoom in to level 14 or closer to load parcel boundaries. Property search works at any zoom.";
+        return;
+      }
+      extentController = new AbortController();
+      const { signal } = extentController;
+      const params = makeExtentParams();
+      mapStatus.textContent = "Loading parcel boundaries for the current map area...";
+      try {
+        const countData = await requestFeatures(PARCEL_SERVICE, {
+          ...params,
+          f: "json",
+          returnGeometry: false,
+          returnCountOnly: true,
+          outFields: ""
+        }, signal);
+        const count = countData.count;
+        if (!Number.isFinite(count)) {
+          throw new Error("The parcel service did not return a feature count.");
+        }
+        if (requestId !== extentRequestId) {
+          return;
+        }
+        if (count > 2000) {
+          parcelLayer.clearLayers();
+          mapStatus.textContent =
+            `${count.toLocaleString()} parcels intersect this map area. Zoom in to load parcel boundaries.`;
+          return;
+        }
+        const features = await requestPagedFeatures(
+          PARCEL_SERVICE, params, signal, 500, 2000
+        );
+        if (requestId !== extentRequestId) {
+          return;
+        }
+        parcelLayer.clearLayers();
+        parcelLayer.addData({
+          type: "FeatureCollection",
+          features
+        });
+        mapStatus.textContent = features.length
+          ? `${features.length.toLocaleString()} parcel boundaries loaded for the current map area.`
+          : "No parcel boundaries were found in this map area.";
+      } catch (error) {
+        if (error.name === "AbortError" || requestId !== extentRequestId) {
+          return;
+        }
+        console.error("Parcel extent query failed:", error);
+        parcelLayer.clearLayers();
+        mapStatus.textContent =
+          `Parcel boundaries are unavailable: ${error.message} You can still search for a property.`;
+      }
+    }
+
+    function clearSearchResults(message) {
+      searchStatus.textContent = message || "";
+      searchResultList.replaceChildren();
+    }
+
+    function scheduleParcelLoad() {
+      clearTimeout(extentTimer);
+      extentTimer = setTimeout(loadParcelsInView, 250);
+    }
+
+    function addSearchResult(label, onSelect) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", onSelect);
+      item.appendChild(button);
+      searchResultList.appendChild(item);
+    }
+
+    function escapeSql(value) {
+      return value.replace(/'/g, "''");
+    }
+
+    function groupParcelFeatures(features) {
+      const groups = new Map();
+      features.forEach((feature) => {
+        const properties = feature.properties || {};
+        const parcelId = properties.PARCEL_ID;
+        const key = parcelId
+          ? `parcel:${parcelId}`
+          : `record:${properties.OBJECTID || groups.size}`;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            type: "Feature",
+            properties: { ...properties },
+            geometries: [],
+            conflicts: new Set(properties._conflicts || [])
+          });
+        }
+        const group = groups.get(key);
+        Object.entries(properties).forEach(([name, value]) => {
+          if (name === "_conflicts" || name === "OBJECTID" ||
+              value === null || value === undefined || value === "") {
+            return;
+          }
+          const currentValue = group.properties[name];
+          if (currentValue !== null && currentValue !== undefined && currentValue !== "" &&
+              String(currentValue) !== String(value)) {
+            group.conflicts.add(name);
+            return;
+          }
+          if ((group.properties[name] === null || group.properties[name] === undefined || group.properties[name] === "") &&
+              value !== null && value !== undefined && value !== "") {
+            group.properties[name] = value;
+          }
+        });
+        if (feature.geometry && feature.geometry.type === "Polygon") {
+          group.geometries.push(feature.geometry.coordinates);
+        } else if (feature.geometry && feature.geometry.type === "MultiPolygon") {
+          group.geometries.push(...feature.geometry.coordinates);
+        }
+      });
+      return [...groups.values()].map((group) => ({
+        type: group.type,
+        properties: {
+          ...group.properties,
+          _conflicts: [...group.conflicts]
+        },
+        geometry: group.geometries.length === 1
+          ? { type: "Polygon", coordinates: group.geometries[0] }
+          : group.geometries.length
+            ? { type: "MultiPolygon", coordinates: group.geometries }
+            : null
+      }));
+    }
+
+    async function searchProperty(event) {
+      event.preventDefault();
+      const requestId = ++searchRequestId;
+      const rawTerm = document.getElementById("property-search").value.trim();
+      const term = rawTerm.replace(/[%_]/g, " ").trim();
+      if (!term) {
+        clearSearchResults("Enter an address or parcel ID.");
+        document.getElementById("property-search").focus();
+        return;
+      }
+      clearSearchResults("Searching public parcel and address records...");
+      const quotedTerm = escapeSql(term);
+      try {
+        const parcelMatches = await requestPagedFeatures(PARCEL_SERVICE, {
+          where: `${COUNTY_WHERE} AND PARCEL_ID='${quotedTerm}'`,
+          outFields: PARCEL_FIELDS,
+          returnGeometry: true,
+          outSR: 4326
+        }, undefined, 500, 5000);
+        if (requestId !== searchRequestId) {
+          return;
+        }
+        const exactParcels = parcelMatches;
+        if (exactParcels.length) {
+          showParcelCandidates(exactParcels);
+          return;
+        }
+        if (term.length < 3) {
+          clearSearchResults(
+            "No matching parcel ID. Enter the full parcel ID or at least 3 characters for address search."
+          );
+          return;
+        }
+
+        const addressMatches = await requestFeatures(ADDRESS_SERVICE, {
+          where: `CountyID='49049' AND (FullAdd LIKE '%${quotedTerm}%' OR ParcelID LIKE '%${quotedTerm}%')`,
+          outFields: "FullAdd,ParcelID,City,LoadDate",
+          returnGeometry: false,
+          orderByFields: "FullAdd ASC",
+          resultRecordCount: 25
+        });
+        if (requestId !== searchRequestId) {
+          return;
+        }
+        const matches = addressMatches.features || [];
+        if (!matches.length) {
+          clearSearchResults("No matching address or parcel was found. Check the entry and try again.");
+          return;
+        }
+        clearSearchResults(matches.length === 25
+          ? "Showing the first 25 address or parcel matches. Refine the search to narrow results."
+          : `Found ${matches.length} address or parcel matches. Select a result to load its parcel.`);
+        matches.forEach(({ properties = {} }) => {
+          const label = [
+            properties.FullAdd || "Address unavailable",
+            properties.ParcelID ? `Parcel ID ${properties.ParcelID}` : ""
+          ].filter(Boolean).join(" — ");
+          addSearchResult(
+            label,
+            () => loadParcelById(properties.ParcelID, properties.FullAdd, properties.LoadDate)
+          );
+        });
+      } catch (error) {
+        console.error("Property search failed:", error);
+        clearSearchResults(`Search is unavailable: ${error.message} Please try again later.`);
+      }
+    }
+
+    function showParcelCandidates(
+      features, addressFallback, addressSourceDate, loadByIdOnSelect
+    ) {
+      const candidates = groupParcelFeatures(features);
+      clearSearchResults(
+        candidates.length === 1
+          ? "One parcel match. Select it to view details."
+          : `${candidates.length} parcel matches. Choose the correct parcel; none is selected automatically.`
+      );
+      candidates.forEach((feature, index) => {
+        const properties = feature.properties || {};
+        const conflicts = properties._conflicts || [];
+        const address = conflicts.includes("PARCEL_ADD")
+          ? "Conflicting source records"
+          : properties.PARCEL_ADD || "Address unavailable";
+        const parcelId = properties.PARCEL_ID || "Unavailable";
+        const suffix = candidates.length > 1
+          ? ` — match ${index + 1} of ${candidates.length}`
+          : "";
+        addSearchResult(
+          `${address} — Parcel ID ${parcelId}${suffix}`,
+          () => {
+            if (loadByIdOnSelect && properties.PARCEL_ID) {
+              loadParcelById(properties.PARCEL_ID, addressFallback, addressSourceDate);
+            } else {
+              selectParcel(feature, addressFallback, addressSourceDate);
+            }
+          }
+        );
+      });
+    }
+
+    async function loadParcelById(parcelId, addressFallback, addressSourceDate) {
+      const requestId = ++searchRequestId;
+      if (!parcelId) {
+        clearSearchResults("This address has no parcel ID to use for parcel lookup.");
+        return;
+      }
+      clearSearchResults("Loading matching parcel geometry and details...");
+      try {
+        const matches = await requestPagedFeatures(PARCEL_SERVICE, {
+          where: `${COUNTY_WHERE} AND PARCEL_ID='${escapeSql(String(parcelId))}'`,
+          outFields: PARCEL_FIELDS,
+          returnGeometry: true,
+          outSR: 4326
+        }, undefined, 500, 5000);
+        if (requestId !== searchRequestId) {
+          return;
+        }
+        const features = matches;
+        if (!features.length) {
+          clearSearchResults("The address matched, but no parcel geometry was returned.");
+          return;
+        }
+        const candidates = groupParcelFeatures(features);
+        if (candidates.length === 1) {
+          selectParcel(candidates[0], addressFallback, addressSourceDate);
+          return;
+        }
+        showParcelCandidates(candidates, addressFallback, addressSourceDate);
+      } catch (error) {
+        console.error("Parcel lookup failed:", error);
+        clearSearchResults(`Parcel details are unavailable: ${error.message} Please try again.`);
+      }
+    }
+
+    async function identifyParcelsAt(point) {
+      const requestId = ++searchRequestId;
+      clearSearchResults("Checking parcel boundaries at the selected map location...");
+      try {
+        const matches = await requestFeatures(PARCEL_SERVICE, {
+          where: COUNTY_WHERE,
+          geometry: JSON.stringify({
+            x: point.lng,
+            y: point.lat,
+            spatialReference: { wkid: 4326 }
+          }),
+          geometryType: "esriGeometryPoint",
+          inSR: 4326,
+          outSR: 4326,
+          spatialRel: "esriSpatialRelIntersects",
+          outFields: PARCEL_FIELDS,
+          returnGeometry: true,
+          resultRecordCount: 100
+        });
+        if (requestId !== searchRequestId) {
+          return;
+        }
+        const features = matches.features || [];
+        if (!features.length) {
+          clearSearchResults("No parcel was found at this location.");
+          return;
+        }
+        if (matches.exceededTransferLimit || features.length === 100) {
+          clearSearchResults("Many parcel matches were found here. Zoom in and select a more precise location.");
+          return;
+        }
+        const candidates = groupParcelFeatures(features);
+        if (candidates.length === 1 && candidates[0].properties.PARCEL_ID) {
+          loadParcelById(candidates[0].properties.PARCEL_ID);
+          return;
+        }
+        showParcelCandidates(candidates, undefined, undefined, true);
+      } catch (error) {
+        console.error("Map parcel identification failed:", error);
+        clearSearchResults(`Could not identify a parcel here: ${error.message}`);
+      }
+    }
+
+    function formatDate(value, conflict) {
+      if (conflict) {
+        return "Conflicting source dates";
+      }
+      if (value === null || value === undefined || value === "" || !Number.isFinite(Number(value))) {
+        return "Not provided by source";
+      }
+      return new Date(Number(value)).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function formatAcres(value, geometry, sourceConflict) {
+      const reported = Number(value);
+      if (!sourceConflict && value !== null && value !== "" &&
+          Number.isFinite(reported) && reported > 0) {
+        return {
+          value: Number(reported.toFixed(2)) === 0
+            ? "<0.01 acres"
+            : `${reported.toFixed(2)} acres`,
+          method: "Source-reported by UGRC"
+        };
+      }
+      const computed = geometryAreaAcres(geometry);
+      if (computed === null) {
+        return {
+          value: "Unavailable",
+          method: sourceConflict
+            ? "Source area values conflict and parcel geometry is unavailable"
+            : "Area or parcel geometry is unavailable"
+        };
+      }
+      return {
+        value: Number(computed.toFixed(2)) === 0
+          ? "<0.01 acres"
+          : `${computed.toFixed(2)} acres`,
+        method: sourceConflict
+          ? "Geometry-calculated using a spherical geodesic method; source area values conflict"
+          : "Geometry-calculated using a spherical geodesic method"
+      };
+    }
+
+    function ringAreaSquareMeters(ring) {
+      if (!Array.isArray(ring) || ring.length < 4) {
+        return null;
+      }
+      const first = ring[0];
+      const last = ring[ring.length - 1];
+      if (!Array.isArray(first) || !Array.isArray(last) ||
+          first[0] !== last[0] || first[1] !== last[1]) {
+        return null;
+      }
+      let sum = 0;
+      for (let index = 0; index < ring.length - 1; index += 1) {
+        const current = ring[index];
+        const next = ring[index + 1];
+        if (!Array.isArray(current) || !Array.isArray(next) ||
+            !Number.isFinite(current[0]) || !Number.isFinite(current[1]) ||
+            !Number.isFinite(next[0]) || !Number.isFinite(next[1]) ||
+            Math.abs(current[0]) > 180 || Math.abs(next[0]) > 180 ||
+            Math.abs(current[1]) > 90 || Math.abs(next[1]) > 90) {
+          return null;
+        }
+        const lon1 = current[0] * Math.PI / 180;
+        const lon2 = next[0] * Math.PI / 180;
+        const lat1 = current[1] * Math.PI / 180;
+        const lat2 = next[1] * Math.PI / 180;
+        sum += (lon2 - lon1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+      }
+      return Math.abs(sum * 6371008.8 * 6371008.8 / 2);
+    }
+
+    function geometryAreaAcres(geometry) {
+      if (!geometry || !Array.isArray(geometry.coordinates)) {
+        return null;
+      }
+      const polygons = geometry.type === "Polygon"
+        ? [geometry.coordinates]
+        : geometry.type === "MultiPolygon"
+          ? geometry.coordinates
+          : [];
+      if (!polygons.length) {
+        return null;
+      }
+      let squareMeters = 0;
+      for (const polygon of polygons) {
+        let polygonArea = 0;
+        for (let index = 0; index < polygon.length; index += 1) {
+          const area = ringAreaSquareMeters(polygon[index]);
+          if (area === null) {
+            return null;
+          }
+          polygonArea += index === 0 ? area : -area;
+        }
+        if (polygonArea <= 0) {
+          return null;
+        }
+        squareMeters += polygonArea;
+      }
+      const acres = squareMeters * 10.76391041671 / 43560;
+      return Number.isFinite(acres) && acres > 0 ? acres : null;
+    }
+
+    function toEsriPolygon(geometry) {
+      if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
+        throw new Error("The selected parcel has an unsupported geometry.");
+      }
+      const polygons = geometry.type === "Polygon"
+        ? [geometry.coordinates]
+        : geometry.coordinates;
+      return {
+        rings: polygons.flat(),
+        spatialReference: { wkid: 4326 }
+      };
+    }
+
+    function appendDetail(parent, label, value) {
+      const paragraph = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = `${label}: `;
+      paragraph.append(strong, document.createTextNode(value));
+      parent.appendChild(paragraph);
+    }
+
+    function addSourceSection(card, title, source, sourceDate) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      section.appendChild(heading);
+      const sourceInfo = document.createElement("p");
+      sourceInfo.textContent =
+        `${source}. Source date: ${sourceDate}. Retrieval date: ${new Date().toLocaleDateString("en-US")}.`;
+      section.appendChild(sourceInfo);
+      card.appendChild(section);
+      return section;
+    }
+
+    function renderParcelCard(feature, addressFallback, addressSourceDate) {
+      const properties = feature.properties || {};
+      const conflicts = properties._conflicts || [];
+      const addressConflict = conflicts.includes("PARCEL_ADD");
+      const jurisdictionConflict = conflicts.includes("PARCEL_CITY");
+      parcelCard.replaceChildren();
+      const title = document.createElement("h2");
+      title.id = "parcel-card-title";
+      title.textContent = "Selected parcel";
+      parcelCard.appendChild(title);
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.textContent = "Close parcel details";
+      closeButton.addEventListener("click", clearSelectedParcel);
+      parcelCard.appendChild(closeButton);
+
+      const parcelSection = addSourceSection(
+        parcelCard,
+        "Parcel details",
+        "UGRC Utah County Parcels LIR (parcel attributes and geometry)",
+        formatDate(properties.CURRENT_ASOF, conflicts.includes("CURRENT_ASOF"))
+      );
+      appendDetail(
+        parcelSection,
+        "Address",
+        addressConflict
+          ? addressFallback || "Conflicting source records"
+          : properties.PARCEL_ADD || addressFallback || "Unavailable"
+      );
+      appendDetail(
+        parcelSection,
+        "Address source",
+        !addressConflict && properties.PARCEL_ADD
+          ? "UGRC Utah County Parcels LIR"
+          : addressFallback
+            ? `UGRC Utah Address Points; source date ${formatDate(addressSourceDate)}`
+            : addressConflict
+              ? "Conflicting source records"
+              : "Unavailable"
+      );
+      appendDetail(parcelSection, "Parcel ID", properties.PARCEL_ID || "Unavailable");
+      appendDetail(
+        parcelSection,
+        "Jurisdiction",
+        jurisdictionConflict
+          ? "Conflicting source records"
+          : properties.PARCEL_CITY || "Unavailable"
+      );
+      const area = formatAcres(
+        properties.PARCEL_ACRES,
+        feature.geometry,
+        conflicts.includes("PARCEL_ACRES")
+      );
+      appendDetail(parcelSection, "Parcel area", `${area.value} (${area.method})`);
+      const areaNote = document.createElement("p");
+      areaNote.textContent =
+        "Area is informational, not a surveyed or legal measurement; source-reported values may be rounded.";
+      parcelSection.appendChild(areaNote);
+
+      const zoningSection = addSourceSection(
+        parcelCard,
+        "Zoning",
+        "Provo City Zoning, layer 4 (Provo only)",
+        "Not provided by source"
+      );
+      zoningSection.setAttribute("data-layer", "zoning");
+      appendDetail(zoningSection, "Result", "Loading zoning information...");
+
+      const floodSection = addSourceSection(
+        parcelCard,
+        "Flood zone",
+        "FEMA National Flood Hazard Layer, layer 28",
+        "Not provided by source"
+      );
+      floodSection.setAttribute("data-layer", "flood");
+      appendDetail(floodSection, "Result", "Loading flood-zone information...");
+      const note = document.createElement("p");
+      note.textContent =
+        "Data are informational screening results, not official land-use or flood determinations.";
+      parcelCard.appendChild(note);
+    }
+
+    function updateLayerResult(layerName, message) {
+      const section = parcelCard.querySelector(`[data-layer="${layerName}"]`);
+      if (!section) {
+        return;
+      }
+      const result = section.querySelector("p:last-child");
+      if (result) {
+        result.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = "Result: ";
+        result.append(strong, document.createTextNode(message));
+      }
+    }
+
+    function summarizeIntersectingCategories(categories) {
+      const text = categories.join("; ");
+      const punctuation = /[.!?]$/.test(text) ? "" : ".";
+      return `${text}${punctuation} Intersecting zones may cover only part of the parcel.`;
+    }
+
+    function clearSelectedParcel() {
+      searchRequestId += 1;
+      selectedRequestId += 1;
+      selectedLayer.clearLayers();
+      parcelCard.replaceChildren();
+      const title = document.createElement("h2");
+      title.id = "parcel-card-title";
+      title.textContent = "Selected parcel";
+      const empty = document.createElement("p");
+      empty.textContent = "Search for a property or select a location on the map.";
+      parcelCard.append(title, empty);
+    }
+
+    async function loadParcelLayers(feature, requestId) {
+      const properties = feature.properties || {};
+      const conflicts = properties._conflicts || [];
+      const city = String(properties.PARCEL_CITY || "").trim().toUpperCase();
+      if (conflicts.includes("PARCEL_CITY")) {
+        updateLayerResult(
+          "zoning",
+          "Conflicting jurisdiction attributes; zoning authority cannot be confirmed."
+        );
+      } else if (city !== "PROVO") {
+        updateLayerResult(
+          "zoning",
+          city
+            ? "No verified zoning source is configured for this jurisdiction."
+            : "Jurisdiction is unavailable, so zoning coverage cannot be verified."
+        );
       } else {
-        status.textContent = "FEMA flood hazard overlay hidden.";
+        try {
+          const zoning = await requestPagedFeatures(PROVO_ZONING_SERVICE, {
+            where: "1=1",
+            geometry: JSON.stringify(toEsriPolygon(feature.geometry)),
+            geometryType: "esriGeometryPolygon",
+            inSR: 4326,
+            spatialRel: "esriSpatialRelIntersects",
+            outFields: "ZONE,DESCRIPTION",
+            returnGeometry: false
+          }, undefined, 500, 5000);
+          if (requestId === selectedRequestId) {
+            const categories = [...new Map(zoning.map(({ properties = {} }) => {
+              const label = properties.ZONE || "Unavailable";
+              return [label, properties.DESCRIPTION
+                ? `${label} — ${properties.DESCRIPTION}`
+                : label];
+            })).values()];
+            updateLayerResult(
+              "zoning",
+              categories.length
+                ? summarizeIntersectingCategories(categories)
+                : zoning.length
+                  ? "Zoning features intersect this parcel, but the zoning designation is unavailable."
+                  : "No matching zoning record was returned for this Provo parcel."
+            );
+          }
+        } catch (error) {
+          console.error("Provo zoning query failed:", error);
+          if (requestId === selectedRequestId) {
+            updateLayerResult("zoning", `Zoning layer unavailable: ${error.message}`);
+          }
+        }
+      }
+
+      try {
+        const flood = await requestPagedFeatures(FLOOD_SERVICE, {
+          where: "1=1",
+          geometry: JSON.stringify(toEsriPolygon(feature.geometry)),
+          geometryType: "esriGeometryPolygon",
+          inSR: 4326,
+          spatialRel: "esriSpatialRelIntersects",
+          outFields: "FLD_ZONE,ZONE_SUBTY,SFHA_TF",
+          returnGeometry: false
+        }, undefined, 500, 5000);
+        if (requestId === selectedRequestId) {
+          const categories = [...new Set(flood.map(({ properties = {} }) => {
+            return [properties.FLD_ZONE, properties.ZONE_SUBTY].filter(Boolean).join(" — ");
+          }).filter(Boolean))];
+          updateLayerResult(
+            "flood",
+            categories.length
+              ? summarizeIntersectingCategories(categories)
+              : flood.length
+                ? "FEMA features intersect this parcel, but the designation is unavailable."
+                : "No intersecting FEMA feature was returned. This does not mean there is no flood risk."
+          );
+        }
+      } catch (error) {
+        console.error("FEMA flood-zone query failed:", error);
+        if (requestId === selectedRequestId) {
+          updateLayerResult("flood", `Flood-zone layer unavailable: ${error.message}`);
+        }
+      }
+    }
+
+    function selectParcel(feature, addressFallback, addressSourceDate) {
+      searchRequestId += 1;
+      const requestId = ++selectedRequestId;
+      selectedLayer.clearLayers();
+      selectedLayer.addData(feature);
+      const bounds = selectedLayer.getBounds();
+      if (bounds.isValid()) {
+        map.fitBounds(bounds.pad(0.15), { maxZoom: 17 });
+      }
+      renderParcelCard(feature, addressFallback, addressSourceDate);
+      clearSearchResults("Parcel selected. Details and source-layer lookups are shown below.");
+      loadParcelLayers(feature, requestId);
+    }
+
+    document.getElementById("search-form").addEventListener("submit", searchProperty);
+    parcelToggle.addEventListener("change", () => {
+      if (parcelToggle.checked) {
+        parcelLayer.addTo(map);
+        loadParcelsInView();
+      } else {
+        if (extentController) {
+          extentController.abort();
+        }
+        parcelLayer.remove();
+        mapStatus.textContent = "Parcel boundaries hidden.";
       }
     });
-
-    basemap.on("load", () => {
-      status.textContent = "Utah County map ready.";
+    map.on("moveend", scheduleParcelLoad);
+    map.on("click", (event) => {
+      clearSelectedParcel();
+      identifyParcelsAt(event.latlng);
     });
-
     basemap.on("tileerror", () => {
-      status.textContent = "Basemap tiles unavailable. Check the network and OpenStreetMap tile service.";
+      mapStatus.textContent =
+        "Basemap tiles unavailable. Parcel search and boundary queries may still work.";
     });
+    loadParcelsInView();
   </script>
 </body>
 </html>
