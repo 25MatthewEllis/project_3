@@ -208,6 +208,20 @@
 **Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
 **Files changed:** `prompt-logs/mjoras1.md`
 
+## 2026-12-04 16:02 (local time)
+**Prompt:**
+> I will ask you to build my code soon , based off of the specs can you split this proccess into 5 stages
+
+**Summary of response:** Reviewed the specification and split implementation into five staged phases covering source discovery, the static app shell and map, parcel lookup and details, data-state handling and accessibility, and validation/deployment.
+**Files changed:** `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:02 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Used the supplied GitHub username to identify the individual prompt log.
+**Files changed:** `prompt-logs/mjoras1.md`
+
 ## 2026-12-03 14:06 (local time)
 **Prompt:**
 > Commit these changes and push them to GitHub
