@@ -144,12 +144,38 @@
       min-height: auto;
     }
 
+    .layer-status {
+      margin: 4px 0 8px 26px;
+      color: #435260;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .layer-retry {
+      min-height: 36px;
+      margin: 0 0 8px 26px;
+    }
+
+    #parcel-retry {
+      margin-left: 0;
+    }
+
     .legend-item {
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 8px 0;
       line-height: 1.35;
+    }
+
+    .legend-category {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 6px 32px;
+      font-size: 13px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .parcel-symbol,
@@ -180,6 +206,17 @@
         rgba(255, 255, 255, 0.75) 4px,
         rgba(255, 255, 255, 0.75) 8px
       );
+    }
+
+    .pattern-definitions {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    #map .flood-feature {
+      fill: url("#flood-hatch");
     }
 
     #map {
@@ -243,6 +280,15 @@
   </style>
 </head>
 <body>
+  <svg class="pattern-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="flood-hatch" patternUnits="userSpaceOnUse" width="8" height="8"
+        patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#38a9d6" fill-opacity="0.35"></rect>
+        <path d="M0 0V8" stroke="#075985" stroke-opacity="0.7" stroke-width="2"></path>
+      </pattern>
+    </defs>
+  </svg>
   <header class="app-header">
     <h1>Utah County Parcel Lookup</h1>
   </header>
@@ -266,6 +312,9 @@
       <p class="status" id="map-status" role="status" aria-live="polite">
         Loading Utah County map...
       </p>
+      <button class="layer-retry" id="parcel-retry" type="button" hidden>
+        Retry parcel boundaries
+      </button>
 
       <fieldset>
         <legend>Map layers</legend>
@@ -274,13 +323,25 @@
           Parcel boundaries
         </label>
         <label class="layer-option">
-          <input id="zoning-toggle" type="checkbox" disabled>
-          Zoning overlay (coming in Stage 4)
+          <input id="zoning-toggle" type="checkbox" checked aria-describedby="zoning-status">
+          Provo zoning overlay
         </label>
+        <p class="layer-status" id="zoning-status" role="status" aria-live="polite">
+          Loading verified Provo zoning features for the map area.
+        </p>
+        <button class="layer-retry" id="zoning-retry" type="button" hidden>
+          Retry zoning overlay
+        </button>
         <label class="layer-option">
-          <input id="flood-toggle" type="checkbox" disabled>
-          Flood overlay (coming in Stage 4)
+          <input id="flood-toggle" type="checkbox" checked aria-describedby="flood-status">
+          FEMA flood-zone overlay
         </label>
+        <p class="layer-status" id="flood-status" role="status" aria-live="polite">
+          Loading FEMA flood-zone features for the map area.
+        </p>
+        <button class="layer-retry" id="flood-retry" type="button" hidden>
+          Retry flood overlay
+        </button>
       </fieldset>
 
       <fieldset>
@@ -291,11 +352,12 @@
         </div>
         <div class="legend-item">
           <span class="zoning-symbol" aria-hidden="true"></span>
-          Zoning overlay (not yet displayed)
+          Zoning categories (colors vary by code; verified coverage is Provo only)
         </div>
+        <div id="zoning-legend-items"></div>
         <div class="legend-item">
           <span class="flood-symbol" aria-hidden="true"></span>
-          Flood overlay (not yet displayed)
+          Flood zones (translucent blue with dashed boundaries)
         </div>
       </fieldset>
 
@@ -321,14 +383,38 @@
     const PARCEL_FIELDS =
       "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF";
     const COUNTY_WHERE = "COUNTY_NAME='Utah County'";
+    const OVERLAY_FEATURE_LIMIT = 1500;
+    const OVERLAY_MIN_ZOOM = 10;
+    const ZONING_CATEGORY_LIMIT = 32;
+    const ZONING_COLORS = [
+      "#a6cee3", "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99",
+      "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6", "#6a3d9a",
+      "#ffff99", "#b15928", "#8dd3c7", "#ffffb3", "#bebada",
+      "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5",
+      "#e6ab02", "#a6761d", "#666666", "#e7298a", "#66a61e",
+      "#1b9e77", "#d95f02", "#7570b3", "#e78ac3", "#a6d854",
+      "#ffd92f", "#e5c494"
+    ];
     const mapStatus = document.getElementById("map-status");
     const searchStatus = document.getElementById("search-status");
     const searchResultList = document.getElementById("search-result-list");
     const parcelCard = document.getElementById("parcel-card");
     const parcelToggle = document.getElementById("parcel-toggle");
+    const parcelRetry = document.getElementById("parcel-retry");
+    const zoningToggle = document.getElementById("zoning-toggle");
+    const floodToggle = document.getElementById("flood-toggle");
+    const zoningStatus = document.getElementById("zoning-status");
+    const floodStatus = document.getElementById("flood-status");
+    const zoningRetry = document.getElementById("zoning-retry");
+    const floodRetry = document.getElementById("flood-retry");
+    const zoningLegendItems = document.getElementById("zoning-legend-items");
     let extentController;
     let extentRequestId = 0;
     let extentTimer;
+    let overlayTimer;
+    const overlayControllers = { zoning: null, flood: null };
+    const overlayRequestIds = { zoning: 0, flood: 0 };
+    const zoningColors = new Map();
     let searchRequestId = 0;
     let selectedRequestId = 0;
 
@@ -346,8 +432,21 @@
         maxZoom: 19
       }
     ).addTo(map);
+    map.attributionControl.addAttribution(
+      "UGRC UtahAGRC; FEMA; Provo City"
+    );
+
+    map.createPane("floodPane");
+    map.getPane("floodPane").style.zIndex = "410";
+    map.createPane("zoningPane");
+    map.getPane("zoningPane").style.zIndex = "420";
+    map.createPane("parcelPane");
+    map.getPane("parcelPane").style.zIndex = "430";
+    map.createPane("selectedPane");
+    map.getPane("selectedPane").style.zIndex = "440";
 
     const parcelLayer = L.geoJSON(null, {
+      pane: "parcelPane",
       interactive: false,
       style: {
         color: "#273746",
@@ -355,7 +454,34 @@
         fillOpacity: 0
       }
     }).addTo(map);
+    const zoningLayer = L.geoJSON(null, {
+      pane: "zoningPane",
+      className: "zoning-feature",
+      interactive: false,
+      style: (feature) => {
+        const zone = String((feature.properties || {}).ZONE || "Unavailable");
+        return {
+          color: "#34495e",
+          weight: 1,
+          fillColor: zoningColors.get(zone) || "#dbe8f2",
+          fillOpacity: 0.45
+        };
+      }
+    });
+    const floodLayer = L.geoJSON(null, {
+      pane: "floodPane",
+      className: "flood-feature",
+      interactive: false,
+      style: {
+        color: "#075985",
+        weight: 1.5,
+        dashArray: "5 4",
+        fillColor: "#38a9d6",
+        fillOpacity: 0.3
+      }
+    });
     const selectedLayer = L.geoJSON(null, {
+      pane: "selectedPane",
       interactive: false,
       style: {
         color: "#f07800",
@@ -444,6 +570,44 @@
       return allFeatures;
     }
 
+    async function requestLayerFeatures(base, params, signal, maxFeatures) {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const countData = await requestFeatures(base, {
+            ...params,
+            f: "json",
+            returnGeometry: false,
+            returnCountOnly: true,
+            outFields: ""
+          }, signal);
+          if (!Number.isFinite(countData.count)) {
+            throw new Error("The GIS service did not return a feature count.");
+          }
+          if (countData.count > maxFeatures) {
+            return { count: countData.count, features: null };
+          }
+          const features = await requestPagedFeatures(
+            base, params, signal, 500, maxFeatures
+          );
+          return { count: countData.count, features };
+        } catch (error) {
+          if (signal && signal.aborted) {
+            throw error;
+          }
+          if (attempt === 1) {
+            throw new Error(`The GIS service failed after retry: ${error.message}`);
+          }
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          if (signal && signal.aborted) {
+            const abortError = new Error("The GIS request was cancelled.");
+            abortError.name = "AbortError";
+            throw abortError;
+          }
+        }
+      }
+      throw new Error("The GIS service could not be queried.");
+    }
+
     function makeExtentParams() {
       const bounds = map.getBounds();
       return {
@@ -464,6 +628,190 @@
       };
     }
 
+    function makeOverlayParams(outFields) {
+      const bounds = map.getBounds();
+      return {
+        where: "1=1",
+        geometry: JSON.stringify({
+          xmin: bounds.getWest(),
+          ymin: bounds.getSouth(),
+          xmax: bounds.getEast(),
+          ymax: bounds.getNorth(),
+          spatialReference: { wkid: 4326 }
+        }),
+        geometryType: "esriGeometryEnvelope",
+        inSR: 4326,
+        outSR: 4326,
+        spatialRel: "esriSpatialRelIntersects",
+        outFields,
+        returnGeometry: true
+      };
+    }
+
+    function setOverlayStatus(name, message, showRetry) {
+      const status = name === "zoning" ? zoningStatus : floodStatus;
+      const retryButton = name === "zoning" ? zoningRetry : floodRetry;
+      status.textContent = message;
+      retryButton.hidden = !showRetry;
+    }
+
+    function setMapStatus(message, showRetry) {
+      mapStatus.textContent = message;
+      parcelRetry.hidden = !showRetry;
+    }
+
+    function updateZoningLegend(features) {
+      zoningColors.clear();
+      zoningLegendItems.replaceChildren();
+      const categories = new Set();
+      features.forEach((feature) => {
+        const properties = feature.properties || {};
+        const code = String(properties.ZONE || "Unavailable");
+        categories.add(code);
+      });
+      [...categories].sort((left, right) => left.localeCompare(right))
+        .forEach((code, index) => {
+          const color = ZONING_COLORS[index];
+          zoningColors.set(code, color);
+          const item = document.createElement("div");
+          item.className = "legend-category";
+          const swatch = document.createElement("span");
+          swatch.className = "zoning-symbol";
+          swatch.setAttribute("aria-hidden", "true");
+          swatch.style.backgroundColor = color;
+          swatch.style.borderStyle = "solid";
+          const label = document.createElement("span");
+          label.textContent = code;
+          item.append(swatch, label);
+          zoningLegendItems.appendChild(item);
+        });
+    }
+
+    async function loadOverlay(name) {
+      const isZoning = name === "zoning";
+      const toggle = isZoning ? zoningToggle : floodToggle;
+      const layer = isZoning ? zoningLayer : floodLayer;
+      const service = isZoning ? PROVO_ZONING_SERVICE : FLOOD_SERVICE;
+      const fields = isZoning ? "ZONE,DESCRIPTION" : "FLD_ZONE,ZONE_SUBTY,SFHA_TF";
+      const label = isZoning ? "zoning" : "FEMA flood-zone";
+      if (overlayControllers[name]) {
+        overlayControllers[name].abort();
+      }
+      const requestId = ++overlayRequestIds[name];
+      if (!toggle.checked) {
+        layer.clearLayers();
+        layer.remove();
+        if (isZoning) {
+          updateZoningLegend([]);
+        }
+        setOverlayStatus(name, "Hidden. Turn on to load this overlay.", false);
+        return;
+      }
+      layer.addTo(map);
+      layer.clearLayers();
+      if (isZoning) {
+        updateZoningLegend([]);
+      }
+      if (map.getZoom() < OVERLAY_MIN_ZOOM) {
+        setOverlayStatus(
+          name,
+          `Zoom in to display the ${label} overlay at this map scale.`,
+          false
+        );
+        return;
+      }
+
+      const controller = new AbortController();
+      overlayControllers[name] = controller;
+      setOverlayStatus(
+        name,
+        `Loading ${label} overlay. A failed service request is retried once.`,
+        false
+      );
+      try {
+        const result = await requestLayerFeatures(
+          service,
+          makeOverlayParams(fields),
+          controller.signal,
+          OVERLAY_FEATURE_LIMIT
+        );
+        if (requestId !== overlayRequestIds[name]) {
+          return;
+        }
+        if (!result.features) {
+          setOverlayStatus(
+            name,
+            `${result.count.toLocaleString()} ${label} features intersect this map area. Zoom in to display a smaller area.`,
+            false
+          );
+          return;
+        }
+        if (isZoning) {
+          const categoryCount = new Set(result.features.map((feature) => {
+            return String((feature.properties || {}).ZONE || "Unavailable");
+          })).size;
+          if (categoryCount > ZONING_CATEGORY_LIMIT) {
+            setOverlayStatus(
+              name,
+              `${categoryCount.toLocaleString()} zoning categories intersect this map area. Zoom in to display a clearer map and legend.`,
+              false
+            );
+            return;
+          }
+        }
+        if (isZoning) {
+          updateZoningLegend(result.features);
+        }
+        layer.addData({
+          type: "FeatureCollection",
+          features: result.features
+        });
+        if (isZoning) {
+          setOverlayStatus(
+            name,
+            result.features.length
+              ? `${result.features.length.toLocaleString()} zoning features displayed. Verified zoning coverage is limited to Provo.`
+              : "No zoning features were returned for this map area. Verified zoning coverage is limited to Provo.",
+            false
+          );
+        } else {
+          setOverlayStatus(
+            name,
+            result.features.length
+              ? `${result.features.length.toLocaleString()} FEMA flood-zone features displayed.`
+              : "No FEMA flood-zone features were returned for this map area; this does not establish that the area has no flood risk.",
+            false
+          );
+        }
+      } catch (error) {
+        if (error.name === "AbortError" || requestId !== overlayRequestIds[name]) {
+          return;
+        }
+        console.error(`${label} overlay query failed:`, error);
+        layer.clearLayers();
+        if (isZoning) {
+          updateZoningLegend([]);
+        }
+        setOverlayStatus(
+          name,
+          `${label} overlay unavailable after retry: ${error.message}`,
+          true
+        );
+      }
+    }
+
+    function scheduleOverlayLoad() {
+      clearTimeout(overlayTimer);
+      overlayTimer = setTimeout(() => {
+        if (zoningToggle.checked) {
+          loadOverlay("zoning");
+        }
+        if (floodToggle.checked) {
+          loadOverlay("flood");
+        }
+      }, 300);
+    }
+
     async function loadParcelsInView() {
       if (!parcelToggle.checked) {
         return;
@@ -474,14 +822,16 @@
       const requestId = ++extentRequestId;
       if (map.getZoom() < 14) {
         parcelLayer.clearLayers();
-        mapStatus.textContent =
-          "Zoom in to level 14 or closer to load parcel boundaries. Property search works at any zoom.";
+        setMapStatus(
+          "Zoom in to load parcel boundaries. Property search works at any zoom.",
+          false
+        );
         return;
       }
       extentController = new AbortController();
       const { signal } = extentController;
       const params = makeExtentParams();
-      mapStatus.textContent = "Loading parcel boundaries for the current map area...";
+      setMapStatus("Loading parcel boundaries for the current map area...", false);
       try {
         const countData = await requestFeatures(PARCEL_SERVICE, {
           ...params,
@@ -499,8 +849,10 @@
         }
         if (count > 2000) {
           parcelLayer.clearLayers();
-          mapStatus.textContent =
-            `${count.toLocaleString()} parcels intersect this map area. Zoom in to load parcel boundaries.`;
+          setMapStatus(
+            `${count.toLocaleString()} parcels intersect this map area. Zoom in to load parcel boundaries.`,
+            false
+          );
           return;
         }
         const features = await requestPagedFeatures(
@@ -514,17 +866,22 @@
           type: "FeatureCollection",
           features
         });
-        mapStatus.textContent = features.length
-          ? `${features.length.toLocaleString()} parcel boundaries loaded for the current map area.`
-          : "No parcel boundaries were found in this map area.";
+        setMapStatus(
+          features.length
+            ? `${features.length.toLocaleString()} parcel boundaries loaded for the current map area.`
+            : "No parcel boundaries were found in this map area.",
+          false
+        );
       } catch (error) {
         if (error.name === "AbortError" || requestId !== extentRequestId) {
           return;
         }
         console.error("Parcel extent query failed:", error);
         parcelLayer.clearLayers();
-        mapStatus.textContent =
-          `Parcel boundaries are unavailable: ${error.message} You can still search for a property.`;
+        setMapStatus(
+          `Parcel boundaries are unavailable: ${error.message} You can still search for a property.`,
+          true
+        );
       }
     }
 
@@ -1003,17 +1360,30 @@
       parcelCard.appendChild(note);
     }
 
-    function updateLayerResult(layerName, message) {
+    function updateLayerResult(layerName, message, retryLabel, retryAction) {
       const section = parcelCard.querySelector(`[data-layer="${layerName}"]`);
       if (!section) {
         return;
       }
-      const result = section.querySelector("p:last-child");
+      const paragraphs = section.querySelectorAll("p");
+      const result = paragraphs[paragraphs.length - 1];
       if (result) {
         result.replaceChildren();
         const strong = document.createElement("strong");
         strong.textContent = "Result: ";
         result.append(strong, document.createTextNode(message));
+      }
+      const existingRetry = section.querySelector(".layer-result-retry");
+      if (existingRetry) {
+        existingRetry.remove();
+      }
+      if (retryLabel && retryAction) {
+        const retryButton = document.createElement("button");
+        retryButton.type = "button";
+        retryButton.className = "layer-result-retry";
+        retryButton.textContent = retryLabel;
+        retryButton.addEventListener("click", retryAction);
+        section.appendChild(retryButton);
       }
     }
 
@@ -1036,84 +1406,106 @@
       parcelCard.append(title, empty);
     }
 
-    async function loadParcelLayers(feature, requestId) {
+    async function loadParcelLayers(feature, requestId, retryLayer) {
       const properties = feature.properties || {};
       const conflicts = properties._conflicts || [];
       const city = String(properties.PARCEL_CITY || "").trim().toUpperCase();
-      if (conflicts.includes("PARCEL_CITY")) {
-        updateLayerResult(
-          "zoning",
-          "Conflicting jurisdiction attributes; zoning authority cannot be confirmed."
-        );
-      } else if (city !== "PROVO") {
-        updateLayerResult(
-          "zoning",
-          city
-            ? "No verified zoning source is configured for this jurisdiction."
-            : "Jurisdiction is unavailable, so zoning coverage cannot be verified."
-        );
-      } else {
+      if (!retryLayer || retryLayer === "zoning") {
+        if (conflicts.includes("PARCEL_CITY")) {
+          updateLayerResult(
+            "zoning",
+            "Conflicting jurisdiction attributes; zoning authority cannot be confirmed."
+          );
+        } else if (city !== "PROVO") {
+          updateLayerResult(
+            "zoning",
+            city
+              ? "No verified zoning source is configured for this jurisdiction."
+              : "Jurisdiction is unavailable, so zoning coverage cannot be verified."
+          );
+        } else {
+          updateLayerResult("zoning", "Loading zoning information...");
+          try {
+            const result = await requestLayerFeatures(PROVO_ZONING_SERVICE, {
+              where: "1=1",
+              geometry: JSON.stringify(toEsriPolygon(feature.geometry)),
+              geometryType: "esriGeometryPolygon",
+              inSR: 4326,
+              spatialRel: "esriSpatialRelIntersects",
+              outFields: "ZONE,DESCRIPTION",
+              returnGeometry: false
+            }, undefined, 5000);
+            if (requestId === selectedRequestId) {
+              const zoning = result.features || [];
+              const categories = [...new Map(zoning.map(({ properties = {} }) => {
+                const label = properties.ZONE || "Unavailable";
+                return [label, properties.DESCRIPTION
+                  ? `${label} — ${properties.DESCRIPTION}`
+                  : label];
+              })).values()];
+              updateLayerResult(
+                "zoning",
+                !result.features
+                  ? "More than 5,000 zoning records intersect this parcel; the result is too large to display."
+                  : categories.length
+                    ? summarizeIntersectingCategories(categories)
+                    : zoning.length
+                      ? "Zoning features intersect this parcel, but the zoning designation is unavailable."
+                      : "No matching zoning record was returned for this Provo parcel."
+              );
+            }
+          } catch (error) {
+            console.error("Provo zoning query failed:", error);
+            if (requestId === selectedRequestId) {
+              updateLayerResult(
+                "zoning",
+                `Zoning layer unavailable after retry: ${error.message}`,
+                "Retry zoning lookup",
+                () => loadParcelLayers(feature, requestId, "zoning")
+              );
+            }
+          }
+        }
+      }
+
+      if (!retryLayer || retryLayer === "flood") {
+        updateLayerResult("flood", "Loading flood-zone information...");
         try {
-          const zoning = await requestPagedFeatures(PROVO_ZONING_SERVICE, {
+          const result = await requestLayerFeatures(FLOOD_SERVICE, {
             where: "1=1",
             geometry: JSON.stringify(toEsriPolygon(feature.geometry)),
             geometryType: "esriGeometryPolygon",
             inSR: 4326,
             spatialRel: "esriSpatialRelIntersects",
-            outFields: "ZONE,DESCRIPTION",
+            outFields: "FLD_ZONE,ZONE_SUBTY,SFHA_TF",
             returnGeometry: false
-          }, undefined, 500, 5000);
+          }, undefined, 5000);
           if (requestId === selectedRequestId) {
-            const categories = [...new Map(zoning.map(({ properties = {} }) => {
-              const label = properties.ZONE || "Unavailable";
-              return [label, properties.DESCRIPTION
-                ? `${label} — ${properties.DESCRIPTION}`
-                : label];
-            })).values()];
+            const flood = result.features || [];
+            const categories = [...new Set(flood.map(({ properties = {} }) => {
+              return [properties.FLD_ZONE, properties.ZONE_SUBTY].filter(Boolean).join(" — ");
+            }).filter(Boolean))];
             updateLayerResult(
-              "zoning",
-              categories.length
-                ? summarizeIntersectingCategories(categories)
-                : zoning.length
-                  ? "Zoning features intersect this parcel, but the zoning designation is unavailable."
-                  : "No matching zoning record was returned for this Provo parcel."
+              "flood",
+              !result.features
+                ? "More than 5,000 FEMA features intersect this parcel; the result is too large to display."
+                : categories.length
+                  ? summarizeIntersectingCategories(categories)
+                  : flood.length
+                    ? "FEMA features intersect this parcel, but the designation is unavailable."
+                    : "No intersecting FEMA feature was returned. This does not mean there is no flood risk."
             );
           }
         } catch (error) {
-          console.error("Provo zoning query failed:", error);
+          console.error("FEMA flood-zone query failed:", error);
           if (requestId === selectedRequestId) {
-            updateLayerResult("zoning", `Zoning layer unavailable: ${error.message}`);
+            updateLayerResult(
+              "flood",
+              `Flood-zone layer unavailable after retry: ${error.message}`,
+              "Retry flood-zone lookup",
+              () => loadParcelLayers(feature, requestId, "flood")
+            );
           }
-        }
-      }
-
-      try {
-        const flood = await requestPagedFeatures(FLOOD_SERVICE, {
-          where: "1=1",
-          geometry: JSON.stringify(toEsriPolygon(feature.geometry)),
-          geometryType: "esriGeometryPolygon",
-          inSR: 4326,
-          spatialRel: "esriSpatialRelIntersects",
-          outFields: "FLD_ZONE,ZONE_SUBTY,SFHA_TF",
-          returnGeometry: false
-        }, undefined, 500, 5000);
-        if (requestId === selectedRequestId) {
-          const categories = [...new Set(flood.map(({ properties = {} }) => {
-            return [properties.FLD_ZONE, properties.ZONE_SUBTY].filter(Boolean).join(" — ");
-          }).filter(Boolean))];
-          updateLayerResult(
-            "flood",
-            categories.length
-              ? summarizeIntersectingCategories(categories)
-              : flood.length
-                ? "FEMA features intersect this parcel, but the designation is unavailable."
-                : "No intersecting FEMA feature was returned. This does not mean there is no flood risk."
-          );
-        }
-      } catch (error) {
-        console.error("FEMA flood-zone query failed:", error);
-        if (requestId === selectedRequestId) {
-          updateLayerResult("flood", `Flood-zone layer unavailable: ${error.message}`);
         }
       }
     }
@@ -1133,6 +1525,10 @@
     }
 
     document.getElementById("search-form").addEventListener("submit", searchProperty);
+    zoningToggle.addEventListener("change", () => loadOverlay("zoning"));
+    floodToggle.addEventListener("change", () => loadOverlay("flood"));
+    zoningRetry.addEventListener("click", () => loadOverlay("zoning"));
+    floodRetry.addEventListener("click", () => loadOverlay("flood"));
     parcelToggle.addEventListener("change", () => {
       if (parcelToggle.checked) {
         parcelLayer.addTo(map);
@@ -1142,19 +1538,29 @@
           extentController.abort();
         }
         parcelLayer.remove();
-        mapStatus.textContent = "Parcel boundaries hidden.";
+        setMapStatus("Parcel boundaries hidden.", false);
       }
     });
+    parcelRetry.addEventListener("click", loadParcelsInView);
     map.on("moveend", scheduleParcelLoad);
+    map.on("moveend", scheduleOverlayLoad);
     map.on("click", (event) => {
       clearSelectedParcel();
       identifyParcelsAt(event.latlng);
     });
     basemap.on("tileerror", () => {
-      mapStatus.textContent =
-        "Basemap tiles unavailable. Parcel search and boundary queries may still work.";
+      setMapStatus(
+        "Basemap tiles unavailable. Parcel search and boundary queries may still work.",
+        false
+      );
     });
     loadParcelsInView();
+    if (zoningToggle.checked) {
+      loadOverlay("zoning");
+    }
+    if (floodToggle.checked) {
+      loadOverlay("flood");
+    }
   </script>
 </body>
 </html>

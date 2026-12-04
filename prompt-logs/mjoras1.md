@@ -277,3 +277,17 @@
 
 **Summary of response:** Used the selected spherical geodesic area method and maximum 1% relative-error tolerance to complete the parcel-area fallback and its focused validation.
 **Files changed:** `index.html`, `README.md`, `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:36 (local time)
+**Prompt:**
+> Execute stage 4
+
+**Summary of response:** Enabled the Provo zoning and FEMA flood overlays with viewport-limited queries, distinct legends, explicit coverage states, automatic and manual retries, and accessible status feedback. Validated desktop and narrow layouts, layer toggling, known searches, and simulated service failures and retries.
+**Files changed:** `index.html`, `README.md`, `prompt-logs/mjoras1.md`
+
+## 2026-12-04 16:36 (local time)
+**Prompt:**
+> mjoras1
+
+**Summary of response:** Confirmed the GitHub username for the required individual prompt log because Git author configuration was empty.
+**Files changed:** `prompt-logs/mjoras1.md`

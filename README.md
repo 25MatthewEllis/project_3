@@ -118,7 +118,33 @@ The app must not display a zoning code outside a verified jurisdiction.
 - Parcel details use UGRC parcel address, ID, city, area, and `CURRENT_ASOF` where available. If the parcel address is missing, a selected UGRC address-point match can supply it and its `LoadDate` is identified separately. Provider dates and app retrieval dates are shown distinctly.
 - Parcel area uses a positive provider-reported `PARCEL_ACRES` value when present. Otherwise, the app calculates spherical geodesic area from the parcel geometry in WGS 84, using a mean Earth radius of 6,371,008.8 meters, then converts square meters to square feet and acres (43,560 square feet per acre). Display values are rounded to two decimal places; positive values that round to zero display as `<0.01 acres`. Geometry-derived area is labeled as such and remains informational, not survey-grade.
 - Area-method check: 20 sampled Utah County parcel IDs were compared with source-reported acreage after grouping multipart records by parcel ID. All 20 were within the selected maximum 1% relative error; the largest observed difference was 0.817%.
-- Zoning details query Provo City Zoning layer 4 only for parcels identified as Provo. Other jurisdictions are labeled as lacking a verified zoning source. FEMA flood details query NFHL layer 28. Intersecting categories are listed with a partial-coverage caveat; missing matches are not presented as evidence of no flood risk. Zoning and flood map overlays remain disabled for Stage 4.
+- Zoning details query Provo City Zoning layer 4 only for parcels identified as Provo. Other jurisdictions are labeled as lacking a verified zoning source. FEMA flood details query NFHL layer 28. Intersecting categories are listed with a partial-coverage caveat; missing matches are not presented as evidence of no flood risk. Visual zoning and flood overlays were deferred to Stage 4.
+
+## Stage 4 overlays, retry, and access states
+
+- Parcel boundaries, Provo zoning, and FEMA flood overlays are enabled initially and can be toggled independently. Zoning and flood queries use the current map extent; overlays require a closer map view and are capped at 1,500 features per layer. When the result would exceed that cap, the app asks the user to zoom in rather than showing a partial overlay.
+- Provo zoning features use distinct category colors and a legend populated from the current extent. If more than 32 zoning categories intersect the extent, the app asks the user to zoom in instead of drawing an unreadable color map. Zoning is verified only for Provo; an extent with no returned zoning features says so and identifies the coverage gap. No countywide zoning authority is inferred.
+- FEMA flood features use a translucent blue hatch and dashed outlines. No returned features are not presented as proof of no flood risk.
+- Zoning and flood service requests retry once after a request failure or timeout, then show an explicit unavailable state and a manual retry control. Parcel-boundary request failures also show a retry control. Each layer has its own status, so one unavailable service does not hide other successful data.
+- Layer states use live announcements for assistive technology. Checkboxes, result buttons, and retry buttons remain keyboard-operable with visible focus. The legend labels zoning codes as well as colors and uses a patterned flood symbol.
+
+### Stage 4 validation records
+
+Browser checks used a local Playwright session on December 4, 2026. The narrow viewport was 390 × 844 CSS pixels; page content had no horizontal overflow. FEMA NFHL layer 28 and Provo zoning layer 4 do not provide a verified effective date in their current metadata, so those results showed that the source date was not provided. The browser requests and forced-failure states were observed during the checks.
+
+| Test | Source and action | Result | Outcome |
+| --- | --- | --- | --- |
+| VP-1 | Initial map at desktop and narrow viewports; UGRC parcel layer, Provo zoning layer 4, and FEMA NFHL layer 28. | At 1280 × 900 CSS pixels, the initial extent loaded 1,957 parcel features and 21 FEMA features; at 390 × 844 CSS pixels, it loaded 356 parcel features and 10 FEMA features. No zoning features were returned in the initial extent, and the UI identified Provo-only verified coverage. Both layouts had no horizontal overflow. | Pass |
+| VP-1 (Provo view) | Pan to Provo with zoning and flood overlays enabled. | The map displayed 46 zoning features across 22 uniquely colored categories and 2 FEMA flood-zone features with the blue hatch. | Pass |
+| VP-2 / VP-5 | Search `1411 W ARTHUR DR` and select the match; then search parcel ID `020110081`. | Parcel `361430003` showed Provo zoning `LDR` and FEMA zone `X`. Parcel `020110081` showed geometry-calculated area with an unavailable zoning source for Alpine. | Pass |
+| VP-3 | Search an unmatched address and `MAIN ST`. | The unmatched search showed a no-results message; the broad search offered 25 selectable results and asked the user to refine the search. | Pass |
+| VP-6 | Select parcel `020110081`. | Displayed `0.30 acres`, labeled as spherical-geodesic geometry-calculated area. | Pass for this area case |
+| VP-9 | Simulate failed FEMA overlay/detail requests and a failed parcel-boundary request, then remove the failure and retry. | Each failure was identified with a retry control; successful retries restored the corresponding layer. Provo zoning details remained available during the FEMA failure. | Pass |
+| VP-10 | Inspect map attribution and source dates. | The map displayed UGRC UtahAGRC, FEMA, and Provo City attribution; source dates not provided by FEMA and Provo were stated as unavailable in parcel details. | Pass |
+| VP-11 | Use the zoning checkbox with the keyboard and resize to the narrow viewport. | Space toggled the focused checkbox; focus remained visible, and the document had no horizontal overflow. | Pass |
+| VP-1 (wide extent) | Pan to a county-scale view with Provo zoning and FEMA overlays enabled. | An extent with 96 zoning categories and 3,848 FEMA features prompted zooming in; neither layer drew a partial result. | Pass |
+
+The shared-boundary, overlap, invalid-geometry, multiple-zone-coverage, and published GitHub Pages checks remain part of the validation plan; VP-12 is deferred to Stage 5. Formal `VAL-1` remains `TBD` in `spec.md`.
 
 ## Initial source check summary
 
