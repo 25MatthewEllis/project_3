@@ -144,7 +144,7 @@ Browser checks used a local Playwright session on December 4, 2026. The narrow v
 | VP-11 | Use the zoning checkbox with the keyboard and resize to the narrow viewport. | Space toggled the focused checkbox; focus remained visible, and the document had no horizontal overflow. | Pass |
 | VP-1 (wide extent) | Pan to a county-scale view with Provo zoning and FEMA overlays enabled. | An extent with 96 zoning categories and 3,848 FEMA features prompted zooming in; neither layer drew a partial result. | Pass |
 
-The shared-boundary, overlap, invalid-geometry, multiple-zone-coverage, and published GitHub Pages checks remain part of the validation plan; VP-12 is deferred to Stage 5. Formal `VAL-1` remains `TBD` in `spec.md`.
+The shared-boundary, overlap, invalid-geometry, and multiple-zone-coverage checks remain part of the validation plan. VP-12 is pending Stage 5 publication. Formal `VAL-1` remains `TBD` in `spec.md`.
 
 ## Initial source check summary
 
@@ -156,3 +156,18 @@ The shared-boundary, overlap, invalid-geometry, multiple-zone-coverage, and publ
 | Utah County zoning | No verified countywide source found | Blocked | Continue only after local/county source is documented |
 | Provo zoning | Provo Zoning layer 4 | Verified public endpoint and CORS; coverage limited to Provo | Use only for Provo until coverage/authority is expanded |
 | Basemap | OpenStreetMap | Verified tile access and CORS | Use in initial app |
+
+## Stage 5 GitHub Pages publication
+
+### Publishing setup
+
+- Publishing source: the `main` branch, repository root (`/(root)`). The static site entry point is `index.html`.
+- Expected project site: `https://25matthewellis.github.io/project_3/`.
+- To enable publishing, open the repository's **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages publishes updates when commits reach that source.
+- No build step or application server is required. Keep the public service requests, attribution, and app configuration in `index.html`; do not add credentials.
+
+### VP-12 status
+
+VP-12 is not passed yet. On December 7, 2026, the GitHub Pages API returned HTTP 404 for this repository's Pages resource, and the expected project site returned GitHub Pages' “Site not found” page. A repository maintainer must enable the publishing source above before the live browser check can run.
+
+After Pages is enabled, open the expected project site in a browser and verify that `index.html` loads, required public service requests succeed, visible attribution is present, and the shipped page contains no credentials. Record the browser, viewport, source requests, result, and screenshot or network evidence here before marking VP-12 passed.

@@ -174,3 +174,10 @@ The removal of the User experience section was a local commit already on the bra
 
 **Summary of response:** Checked the updated spec and README. The README marks VP-12, the published GitHub Pages validation, as deferred to Stage 5 and contains no Stage 5 completion record, so completion is not documented.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-07 14:09 (local time)
+**Prompt:**
+> build stage 5 only
+
+**Summary of response:** Added Stage 5 GitHub Pages setup instructions for publishing `main` from the repository root and recorded the VP-12 verification steps. The Pages API and expected site return not found, so a repository maintainer must enable Pages before live publication and browser validation can complete.
+**Files changed:** `README.md`, `prompt-logs/bkofoed1.md`
