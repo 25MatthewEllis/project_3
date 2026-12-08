@@ -199,3 +199,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — side-panel parcel details placement** _(Ben Kofoed)_
   - Placed parcel details directly below search results when the side-panel layout
     is selected, and preserved that position across selection changes.
+- **2026-12-08 — Utah County map limits** _(Ben Kofoed)_
+  - Constrained map panning to the Utah County extent and recalculated the minimum
+    zoom to fit the county within the available map viewport.

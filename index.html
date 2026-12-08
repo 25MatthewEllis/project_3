@@ -652,6 +652,17 @@
       Math.min(520, Number(savedPreference("sidebar-width", "280")) || 280)
     );
 
+    // Utah County's WGS84 envelope from UGRC's county boundary layer (COUNTYNBR 25).
+    const utahCountyBounds = L.latLngBounds(
+      [39.7762521856199, -112.214189234818],
+      [40.5779194460073, -110.85765798208]
+    );
+
+    function updateCountyZoomLimit() {
+      const fitZoom = map.getBoundsZoom(utahCountyBounds, false, L.point(24, 24));
+      map.setMinZoom(fitZoom);
+    }
+
     function setSidebarWidth(width) {
       const boundedWidth = window.innerWidth <= 760
         ? sidebarWidth
@@ -661,7 +672,10 @@
       sidebarResizer.setAttribute("aria-valuenow", String(boundedWidth));
       savePreference("sidebar-width", String(boundedWidth));
       if (typeof map !== "undefined") {
-        window.requestAnimationFrame(() => map.invalidateSize());
+        window.requestAnimationFrame(() => {
+          map.invalidateSize();
+          updateCountyZoomLimit();
+        });
       }
     }
 
@@ -742,8 +756,11 @@
       center: [40.2338, -111.6585],
       zoom: 16,
       minZoom: 7,
-      maxZoom: 18
+      maxZoom: 18,
+      maxBounds: utahCountyBounds,
+      maxBoundsViscosity: 1
     });
+    updateCountyZoomLimit();
 
     const basemap = L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -753,7 +770,7 @@
       }
     ).addTo(map);
     map.attributionControl.addAttribution(
-      "UGRC UtahAGRC; FEMA; Provo City"
+      "State of Utah, SGID; UGRC UtahAGRC; FEMA; Provo City"
     );
 
     map.createPane("floodPane");
@@ -2094,6 +2111,11 @@
     window.addEventListener("resize", () => {
       if (window.innerWidth <= 760) {
         setSidebarWidth(sidebarWidth);
+      } else {
+        window.requestAnimationFrame(() => {
+          map.invalidateSize();
+          updateCountyZoomLimit();
+        });
       }
     });
 

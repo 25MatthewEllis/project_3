@@ -12,6 +12,15 @@ Research status: completed for the initial source candidates on December 4, 2026
 
 Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be loaded from a pinned CDN during Stage 2.
 
+### Utah County map limits
+
+- Provider: Utah Geospatial Resource Center (UGRC) and the Lieutenant Governor's Office.
+- Service and layer: [Utah County Boundaries](https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahCountyBoundaries/FeatureServer/0), filtered to `COUNTYNBR = '25'` for Utah County. The service provides county polygons; its source spatial reference is NAD83 / UTM Zone 12N. The app uses the county's WGS84 (EPSG:4326) extent below as fixed map-navigation bounds and does not request this layer at runtime.
+- Utah County extent in WGS84: south `39.776252`, west `-112.214189`, north `40.577919`, east `-110.857658` (latitude and longitude in decimal degrees).
+- Update and access: UGRC maintains the administrative boundary layer; the service is public ArcGIS REST. The app does not depend on a runtime boundary request, so map bounds update only when the embedded extent is revised.
+- Attribution: State of Utah, SGID. UGRC cautions that administrative boundaries are not exact legal boundaries and provides the data as-is.
+- Display behavior: map panning is constrained to the county's rectangular extent. The smallest allowed zoom level is recalculated from the map viewport so the extent fits with a small margin, including after the viewport resizes.
+
 ## Verified public GIS sources
 
 ### Utah County parcel boundaries and tax-year attributes

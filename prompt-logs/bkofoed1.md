@@ -226,6 +226,7 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 **Summary of response:** Changed zoning colors to derive deterministically from each zone code so map and legend colors stay the same across map extents. Compared recent app changes against the spec and recorded the missing zoning-description, local timeout, and local area-test additions as well as this color behavior.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
 
+
 ## 2026-12-08 09:30 (local time)
 **Prompt:**
 > pull all recent changes. allow a popup box option for selected parcel details. make it the default. have it appear next to the selected parcel.
@@ -274,3 +275,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Moved side-panel parcel details directly below search results, above the map status and layer controls, and kept that placement when selections change. Checked placement paths and inline JavaScript syntax.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 11:51 (local time)
+**Prompt:**
+> since this map is for utah county, have the boundaries only reach the county. The biggest zoom out emcompasses the county
+
+**Summary of response:** Constrained map navigation to the Utah County boundary extent and made the minimum zoom fit the county in the current map viewport, including after resizing. Added the county boundary attribution and documented the UGRC source.
+**Files changed:** `index.html`, `README.md`, `spec.md`, `prompt-logs/bkofoed1.md`
