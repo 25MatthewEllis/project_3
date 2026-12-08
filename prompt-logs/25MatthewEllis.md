@@ -336,3 +336,10 @@
 
 **Summary of response:** Pulled the latest `main` branch and reviewed the incoming commits and changed files. Summarized Michael's source inventory and app implementation stages, and Ben's Stage 5 GitHub Pages publication documentation and validation status.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 17:46 (local time)
+**Prompt:**
+> i want you to edit the agents.md and make the agent add in the spec document the chages each of us three have specifically made to the app (that aren;t originally in the spec) i want a log of everything thats added. if theyve already added some things to the app thats not in the spec add that to the section in spec title t something like "fial spec" or "additional changes" etc
+
+**Summary of response:** Updated `AGENTS.md` with an append-only final-spec maintenance rule and added a dated `Final Spec / Additional Changes` section to `spec.md` covering Ben, Matthew, and Michael's specification, app, documentation, validation, and deployment contributions.
+**Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`

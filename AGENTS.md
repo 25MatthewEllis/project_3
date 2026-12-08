@@ -2,6 +2,16 @@
 - Pull before starting work, and push after every change that passes validation.
 - Units are US customary; label every number shown to the user.
 - Rerun the validation cases in `spec.md` after every change.
+- Maintain the `Final Spec / Additional Changes` section in `spec.md` as an append-only
+  record of implemented behavior or project decisions that were not present in the
+  original specification.
+- For every teammate, identify whether the change was made to the app, documentation,
+  specification, validation, deployment, or team workflow. Attribute changes to the
+  teammate who made or requested them and add a dated entry instead of replacing an
+  older entry.
+- Before implementation or handoff, compare `index.html`, `README.md`, prompt logs,
+  and committed changes against `spec.md`; add missing team contributions to
+  `Final Spec / Additional Changes` and do not rewrite or delete existing entries.
 
 ## Prompt Logging (REQUIRED)
 
