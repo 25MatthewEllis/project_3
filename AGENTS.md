@@ -6,8 +6,10 @@
   record of specific app changes that are not already covered by the original
   specification. Keep entries concise and implementation-focused.
 - Attribute each app change to the teammate who made or requested it, and add a dated
-  entry rather than replacing an older entry. Do not use this section for documentation,
-  team workflow, validation, deployment, or specification-only work.
+  entry rather than replacing an older entry. Use the teammate name only as a small
+  parenthetical at the end of the entry, not as a section heading or a team-member
+  profile. Do not use this section for documentation, team workflow, validation,
+  deployment, or specification-only work.
 - Before implementation or handoff, compare `index.html`, prompt logs, and committed
   changes against `spec.md`; add missing app additions to
   `Final Spec / Additional Changes` and do not rewrite or delete existing entries.

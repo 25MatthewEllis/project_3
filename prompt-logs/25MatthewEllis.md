@@ -378,3 +378,10 @@
 
 **Summary of response:** Updated the Provo zoning legend to include source-provided `DESCRIPTION` values alongside each zoning code in `CG - XXXX` form.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:20 (local time)
+**Prompt:**
+> also why didnt my settings, the expanding panel, the owner, and now the labels get added to the "final spec / additional changes... also now we have that get rid of the persons name who did it because its a group thing (do a small mention in parenthesis but not big headings)
+
+**Summary of response:** Confirmed that the settings, panel resizing, property summary, owner availability, assessor link, and zoning descriptions were missing or split across the final-spec section. Added a team-neutral dated app-changes log with small parenthetical attribution and updated `AGENTS.md` so future entries follow that format.
+**Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`

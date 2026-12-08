@@ -124,6 +124,25 @@ This section records specific app changes that are not already covered by the
 original specification. It is append-only: add a dated, concise implementation entry
 without removing or rewriting earlier entries.
 
+### App Changes
+
+- **2026-12-07 — panel layout settings**
+  - Added a draggable left-panel divider with a 220-pixel to 520-pixel width range
+    and keyboard resizing. _(Matthew Ellis)_
+  - Added a top-right Settings button and an option to place parcel information in
+    a fixed upper-right box instead of the left panel. _(Matthew Ellis)_
+  - Saved panel width and parcel-information position in local browser storage.
+    _(Matthew Ellis)_
+- **2026-12-07 — parcel property summary**
+  - Added property class, subdivision, building area, year built, and housing-unit
+    fields near the top of parcel details. _(Matthew Ellis)_
+  - Added a direct Utah County Assessor link when the parcel source provides one.
+    Owner names remain labeled unavailable because the verified UGRC parcel feed
+    does not expose owner names. _(Matthew Ellis)_
+- **2026-12-07 — zoning legend descriptions**
+  - Appended each zoning color code's source-provided plain-language description,
+    formatted as `ZONE CODE - DESCRIPTION`. _(Matthew Ellis)_
+
 ### Ben Kofoed (`bkofoed1`)
 
 - No app-specific changes were identified in the implemented app beyond the
