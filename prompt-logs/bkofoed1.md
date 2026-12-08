@@ -267,3 +267,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Enlarged the X and placed the close control at the right side of the parcel-card header, with the text before the X and wrapping for narrow panels. Checked the right alignment rules and inline JavaScript syntax.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 10:36 (local time)
+**Prompt:**
+> when the parcel detail box is in the side panel, put it higher, right below the search bar
+
+**Summary of response:** Moved side-panel parcel details directly below search results, above the map status and layer controls, and kept that placement when selections change. Checked placement paths and inline JavaScript syntax.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`

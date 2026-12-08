@@ -696,6 +696,16 @@
       parcelPopup.setLatLng(location).setContent(parcelCard).openOn(map);
     }
 
+    function placeParcelCardInSidebar() {
+      const sidebar = document.querySelector(".sidebar");
+      const searchResults = document.getElementById("search-results");
+      if (searchResults && searchResults.parentElement === sidebar) {
+        searchResults.after(parcelCard);
+      } else {
+        sidebar.appendChild(parcelCard);
+      }
+    }
+
     function applyParcelPosition(position) {
       parcelPosition = ["popup", "left", "right"].includes(position)
         ? position
@@ -704,7 +714,6 @@
       parcelPositionInputs.forEach((input) => {
         input.checked = input.value === parcelPosition;
       });
-      const sidebar = document.querySelector(".sidebar");
       if (parcelPosition === "right") {
         if (parcelPopup) {
           map.closePopup(parcelPopup);
@@ -716,13 +725,13 @@
           map.closePopup(parcelPopup);
         }
         rightCardHost.hidden = true;
-        sidebar.appendChild(parcelCard);
+        placeParcelCardInSidebar();
       } else if (selectedParcelFeature) {
         rightCardHost.hidden = true;
         showParcelPopup(selectedParcelFeature);
       } else {
         rightCardHost.hidden = true;
-        sidebar.appendChild(parcelCard);
+        placeParcelCardInSidebar();
       }
       if (typeof map !== "undefined") {
         window.requestAnimationFrame(() => map.invalidateSize());
@@ -1775,7 +1784,7 @@
         rightCardHost.hidden = false;
       } else {
         rightCardHost.hidden = true;
-        document.querySelector(".sidebar").appendChild(parcelCard);
+        placeParcelCardInSidebar();
       }
     }
 
@@ -1832,7 +1841,7 @@
       if (parcelPosition === "right") {
         rightCardHost.appendChild(parcelCard);
       } else {
-        document.querySelector(".sidebar").appendChild(parcelCard);
+        placeParcelCardInSidebar();
       }
     }
 

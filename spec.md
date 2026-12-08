@@ -196,3 +196,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — right-aligned parcel close control** _(Ben Kofoed)_
   - Placed the close label and enlarged X at the right edge of the parcel-card
     header, with wrapping for narrow panels.
+- **2026-12-08 — side-panel parcel details placement** _(Ben Kofoed)_
+  - Placed parcel details directly below search results when the side-panel layout
+    is selected, and preserved that position across selection changes.
