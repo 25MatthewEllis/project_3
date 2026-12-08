@@ -1,7 +1,26 @@
 # Validation Log
 
-Updated December 7, 2026. This log distinguishes browser checks from local code
-simulations. No screenshots were captured during this closeout.
+Updated December 8, 2026. This log distinguishes browser checks from local code
+simulations. Selected browser screenshots are retained in
+[`validation-screenshots/`](./validation-screenshots/) as evidence for the mapped
+cases below.
+
+## Retained validation screenshots
+
+The following screenshots are retained in the repository because they document
+visible outcomes more clearly than text alone:
+
+| Formal case | Screenshot | Observed evidence |
+| --- | --- | --- |
+| VAL-3 | [No-match result](./validation-screenshots/val-3-no-match.jpg) | The app displayed "No matching address or parcel ID was found." |
+| VAL-3 | [Multiple-match result](./validation-screenshots/val-3-multiple-match.jpg) | The app listed selectable address matches and selected none automatically. |
+| VAL-4 | [Inside-parcel click](./validation-screenshots/val-4-inside.jpg) | The map click loaded parcel details for parcel `020310018`. |
+| VAL-4 | [Outside-parcel click](./validation-screenshots/val-4-outside.jpg) | The app displayed "No parcel was found at this location." |
+| VAL-7 | [Small source-reported area](./validation-screenshots/val-7-small-area.jpg) | Parcel `526300003` showed a positive area below 0.01 acres as `<0.01 acres`. |
+| VAL-7 | [Invalid-area simulation](./validation-screenshots/val-7-invalid-area.jpg) | The synthetic invalid-area case showed `Unavailable`, not zero. |
+| VAL-8 | [Multiple zoning categories](./validation-screenshots/val-8-multiple-zoning.jpg) | Parcel `381690004` showed `R16`, `PF`, and `R18PD` with a partial-coverage note. |
+| VAL-10 | [Zoning timeout retry](./validation-screenshots/val-10-zoning-timeout.jpg) | The zoning lookup showed unavailable after retry and provided "Retry zoning lookup." |
+| VAL-11 | [Parcel details and source fields](./validation-screenshots/val-11-parcel-details.jpg) | Parcel details showed source and retrieval dates and field-level source attribution. |
 
 ## Area tolerance
 

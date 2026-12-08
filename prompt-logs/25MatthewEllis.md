@@ -517,3 +517,26 @@
 
 **Summary of response:** Synced with origin and confirmed there were no pending app changes. Logged this request, then committed and pushed the prompt-log update.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-08 12:39 (local time)
+**Prompt:**
+> [validation-screenshots-jpg](file:///Users/rental/Desktop/validation-screenshots-jpg) this is screenshots of the validation working/ not working - use them as you see fit in the validation log.
+>
+> do you think we need it?
+
+**Summary of response:** Pulled the latest teammate changes and recommended retaining only a focused set of screenshots as durable validation evidence. Copied selected images for VAL-3, VAL-4, VAL-7, VAL-8, VAL-10, and VAL-11 into the repository and mapped them in `validation-log.md`.
+**Files changed:** `validation-log.md`, `validation-screenshots/`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-08 12:27 (local time)
+**Prompt:**
+> pull all changes by teammates and summarize
+
+**Summary of response:** Identified the student, read the project specification, and checked and pulled the repository state. The latest teammate changes were left ready for follow-up comparison and pull completion.
+**Files changed:** none
+
+## 2026-12-08 12:30 (local time)
+**Prompt:**
+> ben made changes to to the labels and a popup make sure to add those to the spec when he does that
+
+**Summary of response:** Confirmed Ben's app changes had been pulled and that the final specification already records stable zoning colors, the selected-parcel popup, panel placement and controls, and the Utah County map limits and opening view. No spec rewrite was needed.
+**Files changed:** `spec.md`
