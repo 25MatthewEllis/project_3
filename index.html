@@ -522,6 +522,15 @@
       (location.protocol === "file:" ||
         ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) &&
       new URLSearchParams(location.search).get("simulateZoningTimeout") === "1";
+    const LOCAL_AREA_TEST_REQUEST =
+      (location.protocol === "file:" ||
+        ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))
+        ? new URLSearchParams(location.search).get("simulateArea")
+        : null;
+    const LOCAL_AREA_TEST_MODE =
+      ["missing", "invalid"].includes(LOCAL_AREA_TEST_REQUEST)
+        ? LOCAL_AREA_TEST_REQUEST
+        : null;
     const PARCEL_FIELDS =
       "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF," +
       "ASSESSOR_SRC,PROP_CLASS,SUBDIV_NAME,TAXEXEMPT_TYPE,TOTAL_MKT_VALUE," +
@@ -1818,6 +1827,34 @@
       loadParcelLayers(feature, requestId);
     }
 
+    function showLocalAreaTest(mode) {
+      const feature = {
+        type: "Feature",
+        properties: {
+          PARCEL_ID: `LOCAL-AREA-TEST-${mode.toUpperCase()}`,
+          PARCEL_ADD: `Synthetic area test parcel (${mode})`,
+          PARCEL_ACRES: null
+        },
+        geometry: mode === "missing"
+          ? null
+          : {
+              type: "Polygon",
+              coordinates: [[
+                [-111.65, 40.25],
+                [-111.64, 40.25],
+                [-111.64, 91],
+                [-111.65, 40.25]
+              ]]
+            }
+      };
+      renderParcelCard(feature);
+      updateLayerResult("zoning", "Not queried during the local area test.");
+      updateLayerResult("flood", "Not queried during the local area test.");
+      clearSearchResults(
+        `Local area test "${mode}" is active; no parcel service data were requested.`
+      );
+    }
+
     document.getElementById("search-form").addEventListener("submit", searchProperty);
     zoningToggle.addEventListener("change", () => loadOverlay("zoning"));
     floodToggle.addEventListener("change", () => loadOverlay("flood"));
@@ -1931,12 +1968,19 @@
         false
       );
     });
-    loadParcelsInView();
-    if (zoningToggle.checked) {
-      loadOverlay("zoning");
-    }
-    if (floodToggle.checked) {
-      loadOverlay("flood");
+    if (LOCAL_AREA_TEST_MODE) {
+      setMapStatus("Local area test active; map data requests are disabled.", false);
+      setOverlayStatus("zoning", "Not queried during the local area test.", false);
+      setOverlayStatus("flood", "Not queried during the local area test.", false);
+      showLocalAreaTest(LOCAL_AREA_TEST_MODE);
+    } else {
+      loadParcelsInView();
+      if (zoningToggle.checked) {
+        loadOverlay("zoning");
+      }
+      if (floodToggle.checked) {
+        loadOverlay("flood");
+      }
     }
   </script>
 </body>

@@ -19,7 +19,7 @@
 - Treat zoning and flood-zone information as source lookups, not calculated classifications. Match records by stable parcel identifier where possible; otherwise use documented spatial matching rules. Report missing, conflicting, or ambiguous matches rather than inferring that a parcel has no zoning or flood risk. Show source dates per layer and do not imply that layers with different dates are synchronized.
 - A point strictly inside one valid parcel selects that parcel. A point outside all parcels returns no parcel result. If a point lies on a shared boundary or matches overlapping parcels, let the user choose from the matching parcels; do not select one arbitrarily or use an undocumented proximity buffer.
 - If a parcel intersects multiple zoning or flood-zone categories, report all applicable categories and indicate partial coverage rather than implying one category applies to the whole parcel. Use a single parcel-level category only when the authoritative source defines that rule; otherwise retain the ambiguity.
-- Use a provider-reported parcel area when available, converting from its documented field units. Otherwise, calculate area from parcel geometry using a selected equal-area or geodesic method and convert to acres (1 acre = 43,560 square feet). Select the method and an acceptable accuracy tolerance before implementation, and verify it against sample source values. If the area or geometry is invalid or unavailable, report the area as unavailable rather than zero.
+- Use a provider-reported parcel area when available, converting from its documented field units. Otherwise, calculate area from parcel geometry using a selected equal-area or geodesic method and convert to acres (1 acre = 43,560 square feet). For geometry-calculated area compared with provider-reported acreage, use a maximum relative error of 1%, matching the documented 20-parcel comparison (largest observed difference: 0.817%). If the area or geometry is invalid or unavailable, report the area as unavailable rather than zero.
 - Identify whether the displayed area is source-reported or geometry-calculated. Round to two decimal places for display only; if a positive area would round to 0.00, display `<0.01 acres`. Do not imply survey-level accuracy beyond the source data.
 
 ### Outputs
@@ -66,21 +66,21 @@
 
 For each case, describe the starting conditions, action, and expected result.
 
-| ID | Requirement | Starting conditions and action | Expected result |
+| ID | Requirement | Mapped plan item(s) | Starting conditions and action | Expected result |
 |---|---|---|---|
-| VAL-1 | Map and controls | Open the app with public services available at desktop width, then at a narrow-screen width. | The Utah County map, parcel boundaries, zoning and flood layers, legend, search, and controls appear and remain usable. Any unavailable layer shows a clear status. |
-| VAL-2 | Search by address and parcel ID | With the parcel and address services available, search for a known address and select its result. Repeat with a known parcel ID. | Each search returns the matching parcel. Selecting it highlights the correct parcel and shows its address and parcel ID when available. |
-| VAL-3 | No-match and multiple-match searches | Search for a value known to have no matches, then one known to return multiple results. | The no-match search shows a clear message and lets the user edit the search. Multiple results are listed for the user to choose; none is selected automatically. |
-| VAL-4 | Map point selection | Click a known point strictly inside one parcel, then click a point outside all parcels. | The inside point selects the containing parcel. The outside point reports that no parcel was found and does not show parcel details. |
-| VAL-5 | Boundary and overlapping parcels | Click a known shared parcel boundary, then a location where parcel geometries overlap. | The app presents the matching parcels for the user to choose; it does not arbitrarily select one. |
-| VAL-6 | Zoning details and coverage | Select a Provo parcel with a zoning record, a Provo parcel with a missing zoning value or description, and a parcel outside verified Provo coverage. | Available zoning codes and source-provided descriptions appear. Missing values are identified as unavailable. Outside verified coverage is reported as unconfigured or unavailable, not as “no zoning.” |
-| VAL-7 | Parcel area | Select a parcel with a source-reported area and one that requires geometry calculation. Also check a small parcel and a parcel with invalid or missing area/geometry, using a simulated response if needed. | The displayed area identifies its method, uses acres, and is rounded as specified. A positive value rounding below 0.01 acres displays as `<0.01 acres`. Invalid or unavailable area displays as unavailable, not zero. The calculated result is within the team’s agreed tolerance. |
-| VAL-8 | Flood zones and partial coverage | Select a parcel in a mapped flood zone and a parcel that intersects multiple flood or zoning categories. | The app reports the categories returned by the sources and indicates that intersecting zones may cover only part of the parcel. It does not imply one category applies to the entire parcel unless the source defines that rule. |
-| VAL-9 | Missing records and coverage gaps | Select a parcel for which a layer returns no matching record, and a parcel outside that layer’s coverage. | The app distinguishes a missing record from an area the source does not cover. Missing flood data is not presented as evidence of no flood risk. |
-| VAL-10 | Layer failure and retry | Block or simulate a timeout/server error for one layer while leaving the other services available. | The app identifies the failed layer as unavailable and offers a retry where applicable. It does not treat the failure as an empty result, and unaffected map data remain usable. |
-| VAL-11 | Source names and dates | Open parcel details and compare the displayed providers, layers, and source dates with the service metadata. Include a source that provides no date. | Each displayed field is linked to its provider and layer. Source dates are distinguished from retrieval dates, and missing source dates are identified as not provided. |
-| VAL-12 | Keyboard access and narrow screens | Complete a search, choose a result, use the layer controls, and close parcel details using only the keyboard. Repeat at a narrow-screen width. | Controls work with the keyboard and show visible focus. Layer meaning or status is not conveyed by color alone. The layout remains usable without obscuring important content. |
-| VAL-13 | Published static app | Open the deployed GitHub Pages app and inspect its page configuration and browser network requests. | The app runs without an application server, required public service requests succeed, attribution is present, and no credentials or secrets are embedded in the page. |
+| VAL-1 | Map and controls | VP-1 | Open the app with public services available at desktop width, then at a narrow-screen width. | The Utah County map, parcel boundaries, zoning and flood layers, legend, search, and controls appear and remain usable. Any unavailable layer shows a clear status. |
+| VAL-2 | Search by address and parcel ID | VP-2 | With the parcel and address services available, search for a known address and select its result. Repeat with a known parcel ID. | Each search returns the matching parcel. Selecting it highlights the correct parcel and shows its address and parcel ID when available. |
+| VAL-3 | No-match and multiple-match searches | VP-3 | Search for a value known to have no matches, then one known to return multiple results. | The no-match search shows a clear message and lets the user edit the search. Multiple results are listed for the user to choose; none is selected automatically. |
+| VAL-4 | Map point selection | VP-4 | Click a known point strictly inside one parcel, then click a point outside all parcels. | The inside point selects the containing parcel. The outside point reports that no parcel was found and does not show parcel details. |
+| VAL-5 | Boundary and overlapping parcels | VP-4 | Click a known shared parcel boundary, then a location where parcel geometries overlap. | The app presents the matching parcels for the user to choose; it does not arbitrarily select one. |
+| VAL-6 | Zoning details and coverage | VP-5 | Select a Provo parcel with a zoning record, a Provo parcel with a missing zoning value or description, and a parcel outside verified Provo coverage. | Available zoning codes and source-provided descriptions appear. Missing values are identified as unavailable. Outside verified coverage is reported as unconfigured or unavailable, not as “no zoning.” |
+| VAL-7 | Parcel area | VP-6 | Select a parcel with a source-reported area and one that requires geometry calculation. Also check a small parcel and a parcel with invalid or missing area/geometry, using a simulated response if needed. | The displayed area identifies its method, uses acres, and is rounded as specified. A positive value rounding below 0.01 acres displays as `<0.01 acres`. Invalid or unavailable area displays as unavailable, not zero. The calculated result is within the 1% maximum relative error. |
+| VAL-8 | Flood zones and partial coverage | VP-7 | Select a parcel in a mapped flood zone and a parcel that intersects multiple flood or zoning categories. | The app reports the categories returned by the sources and indicates that intersecting zones may cover only part of the parcel. It does not imply one category applies to the entire parcel unless the source defines that rule. |
+| VAL-9 | Missing records and coverage gaps | VP-8 | Select a parcel for which a layer returns no matching record, and a parcel outside that layer’s coverage. | The app distinguishes a missing record from an area the source does not cover. Missing flood data is not presented as evidence of no flood risk. |
+| VAL-10 | Layer failure and retry | VP-9 | Block or simulate a timeout/server error for one layer while leaving the other services available. | The app identifies the failed layer as unavailable and offers a retry where applicable. It does not treat the failure as an empty result, and unaffected map data remain usable. |
+| VAL-11 | Source names and dates | VP-10 | Open parcel details and compare the displayed providers, layers, and source dates with the service metadata. Include a source that provides no date. | Each displayed field is linked to its provider and layer. Source dates are distinguished from retrieval dates, and missing source dates are identified as not provided. |
+| VAL-12 | Keyboard access and narrow screens | VP-11 | Complete a search, choose a result, use the layer controls, and close parcel details using only the keyboard. Repeat at a narrow-screen width. | Controls work with the keyboard and show visible focus. Layer meaning or status is not conveyed by color alone. The layout remains usable without obscuring important content. |
+| VAL-13 | Published static app | VP-12 | Open the deployed GitHub Pages app and inspect its page configuration and browser network requests. | The app runs without an application server, required public service requests succeed, attribution is present, and no credentials or secrets are embedded in the page. |
 
 ## Validation plan
 
@@ -105,7 +105,7 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 
 - Which exact county and city services cover each required layer, and which source is authoritative when records conflict?
 - Which address-search provider will be used, and what are its coverage, privacy, licensing, and browser-access requirements?
-- What accuracy tolerance should apply to geometry-calculated parcel area, and how should a computed value be handled when it materially differs from a provider-reported area?
+- What should the app do when a geometry-calculated area differs by more than the agreed 1% maximum relative error from a provider-reported area?
 - What initial-load and search response targets, supported browsers, and narrow-screen sizes should the app meet?
 
 ## Team Workflow
@@ -163,3 +163,11 @@ without removing or rewriting earlier entries.
 - **2026-12-07 — concise zoning legend labels** _(Matthew Ellis)_
   - Changed visible legend labels to show the zoning code and short zone name;
     the full source description remains available on hover.
+- **2026-12-07 — local zoning timeout test** _(Matthew Ellis)_
+  - Added an opt-in `?simulateZoningTimeout=1` test for selected-parcel zoning
+    lookups on local files and localhost only. It uses the existing unavailable
+    and retry UI while leaving FEMA lookups unaffected.
+- **2026-12-07 — local area display tests** _(Matthew Ellis)_
+  - Added local-only `?simulateArea=missing` and `?simulateArea=invalid` URLs that
+    render a synthetic parcel with no reported acreage and missing or invalid
+    geometry, without querying or changing parcel records.

@@ -440,3 +440,66 @@
 
 **Summary of response:** Added a local-only `simulateZoningTimeout=1` URL flag for selected-parcel zoning lookups. The existing zoning retry/error state is used while FEMA lookup remains independent; the flag is ignored on non-local hosts.
 **Files changed:** `index.html`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 22:45 (local time)
+**Prompt:**
+> Help me close out the validation for project_3. Inspect the current index.html, spec.md, README.md, prompt-logs/25MatthewEllis.md, and validation-log.md.
+>
+> Work through these items in order:
+>
+> 1. Sync the area tolerance: README.md records a selected maximum error of 1% and says 20 parcel comparisons passed. Update spec.md so its area-tolerance question matches that documented 1% limit. Don’t change the area calculation unless a check fails.
+>
+> 2. Complete the formal Validation cases table in spec.md by mapping the existing VP-1 through VP-12 plan items to cases. Keep existing IDs where possible. Do not invent requirement IDs; flag any mapping that needs a team decision.
+>
+> 3. Check the shared-boundary and overlapping-parcel behavior. Add a local-only test using known test points or fixtures if needed. Confirm that boundary/overlap matches offer the user a choice. Change the selection code only if a test reproduces a failure. Keep any test mode off by default and restricted to local-file or localhost use.
+>
+> 4. Check the missing-record cases with simulated empty zoning and FEMA responses. Confirm the app distinguishes a missing record from outside coverage and does not imply that missing flood data means no risk. Keep these simulations local-only and off by default.
+>
+> 5. Update validation-log.md with only checks that were actually run. Clearly label code simulations versus browser tests, preserve the initial failures and retests, and leave any unrun browser checks marked pending. Do not create or claim screenshots that were not captured.
+>
+> 6. Check VP-12 deployment status. The site and service HTTP checks are documented, but don’t mark VP-12 passed until the published app has been opened in a browser and its map, service requests, and attribution have been checked. If you can’t do that, leave it pending and tell me exactly what I need to do.
+>
+> Run the relevant safe checks. Do not commit or push. When finished, summarize changed files, test results, and the remaining manual browser steps.
+
+**Summary of response:** Updated the area tolerance and VP-to-VAL mapping, recorded the current app additions, and created a validation log preserving the deployment failures and retests. Browser checks verified boundary/overlap choice behavior, missing-record distinctions, the local zoning-timeout retry state, and the published app; remaining unrun checks are listed as pending.
+**Files changed:** `spec.md`, `validation-log.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 22:58 (local time)
+**Prompt:**
+> Add a temporary area test mode to index.html, enabled only for local-file or localhost use and off by default.
+>
+> Support these two test URLs:
+> - ?simulateArea=missing: show a fake parcel with PARCEL_ACRES set to null and geometry set to null.
+> - ?simulateArea=invalid: show a fake parcel with PARCEL_ACRES set to null and invalid polygon geometry.
+>
+> For both cases, the parcel card should show “Unavailable,” never zero. Don’t change real parcel data or normal app behavior. Don’t commit or push. Tell me the exact URLs to open for each test.
+
+**Summary of response:** Added the local-only, opt-in `simulateArea` mode and verified both missing and invalid geometry cases display “Unavailable” without requesting parcel, zoning, or FEMA data. Verified that the no-parameter startup still follows the normal app flow.
+**Files changed:** `index.html`, `spec.md`, `validation-log.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 23:09 (local time)
+**Prompt:**
+> Please update `validation-log.md` using the validation results and screenshots I collected. Keep the existing log and add to it; don’t replace it. Include the map-click inside/outside results, the `<0.01 acres` example, and the `simulateArea=missing` and `simulateArea=invalid` screenshots. Record what passed, what is still pending, and any issue honestly—don’t mark a test passed unless we have evidence. Check that the test IDs match the current `spec.md` and that the prompt log reflects the work. Do not change app code, commit, or push.
+
+**Summary of response:** Inspected the existing validation log, spec, prompt log, and workspace for screenshot evidence. The screenshots were not available here; the follow-up observations were used and checked against browser results where possible.
+**Files changed:** `validation-log.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 23:13 (local time)
+**Prompt:**
+> ou can’t access the screenshots I shared in ChatGPT, so use these descriptions as my browser observations. The screenshots are not saved in the repository:
+>
+> - **VAL-4:** Clicking inside a parcel selected it and showed its parcel details. Clicking outside all parcels showed “No parcel was found at this location.” The search box kept its old text after the map click; note that as a usability observation.
+> - **VAL-7:** Parcel `526300003` displayed `<0.01 acres`. In both `simulateArea=missing` and `simulateArea=invalid`, the parcel card displayed “Unavailable,” not zero.
+> - **VAL-8:** Parcel `381690004` showed multiple zoning categories (`R16`, `PF`, and `R18PD`) and the note that intersecting zones may cover only part of the parcel.
+>
+> Update the existing `validation-log.md` with these observations. Don’t claim screenshot files are stored in the repository. Keep any other checks without evidence marked pending, and summarize what remains unfinished. Do not change app code, commit, or push.
+
+**Summary of response:** Added the supplied browser observations to the existing log, independently rechecked the area display for parcel `526300003` and the multi-category zoning result for `381690004`, and verified inside/outside map clicks. Marked VAL-5 pending for real shared-boundary and overlap map clicks; no screenshot files are retained.
+**Files changed:** `validation-log.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 23:21 (local time)
+**Prompt:**
+> commit and push all changes
+
+**Summary of response:** Confirmed the branch was up to date with origin, validated the pending changes, and committed and pushed the complete worktree.
+**Files changed:** `index.html`, `spec.md`, `validation-log.md`, `prompt-logs/25MatthewEllis.md`
