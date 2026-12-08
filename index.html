@@ -892,10 +892,10 @@
         hash = Math.imul(hash ^ normalizedCode.charCodeAt(index), 16777619);
       }
       const unsignedHash = hash >>> 0;
-      const hue = unsignedHash % 360;
-      const saturation = 66 + ((unsignedHash >>> 8) % 13);
-      const lightness = 44 + ((unsignedHash >>> 16) % 10);
-      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      const hue = (unsignedHash / 0x100000000) * 360;
+      const saturation = 66 + ((unsignedHash >>> 8) / 0x1000000) * 13;
+      const lightness = 44 + ((unsignedHash >>> 16) / 0x10000) * 10;
+      return `hsl(${hue.toFixed(2)}, ${saturation.toFixed(2)}%, ${lightness.toFixed(2)}%)`;
     }
 
     function updateZoningLegend(features) {
