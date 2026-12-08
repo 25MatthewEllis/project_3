@@ -1714,12 +1714,20 @@
             }, undefined, 5000);
             if (requestId === selectedRequestId) {
               const zoning = result.features || [];
-              const categories = [...new Map(zoning.map(({ properties = {} }) => {
-                const label = properties.ZONE || "Unavailable";
-                return [label, properties.DESCRIPTION
-                  ? `${label} — ${properties.DESCRIPTION}`
-                  : label];
-              })).values()];
+              const categoriesByCode = new Map();
+              zoning.forEach(({ properties = {} }) => {
+                const code = String(properties.ZONE || "").trim() || "Unavailable";
+                const description = String(properties.DESCRIPTION || "").trim();
+                const existing = categoriesByCode.get(code);
+                if (!existing || (!existing.description && description)) {
+                  categoriesByCode.set(code, { description });
+                }
+              });
+              const categories = [...categoriesByCode.entries()].map(
+                ([code, { description }]) => description
+                  ? `${code} — ${description}`
+                  : `${code} — Description: Unavailable`
+              );
               updateLayerResult(
                 "zoning",
                 !result.features

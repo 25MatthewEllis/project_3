@@ -413,3 +413,16 @@
 
 **Summary of response:** Shortened visible zoning legend entries to the zoning code and concise zone-name heading, removing chapter citations and long explanations. Preserved the full source description in the label tooltip and added this app change to the spec.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 19:23 (local time)
+**Prompt:**
+> val 6 isnt passing: In index.html, fix the Provo zoning results so missing descriptions are clearly labeled.
+>
+> When a zoning feature has a code and a nonblank DESCRIPTION, keep displaying the code with its source description. When DESCRIPTION is null, empty, or only whitespace, display the code followed by “Description: Unavailable.” If the zoning code itself is missing, display “Unavailable” for the code.
+>
+> Keep the existing handling for multiple intersecting zoning categories and partial parcel coverage. Don’t change other app behavior.
+>
+> Use parcel ID 381690004 to check the change. The zoning result should show PF and R18PD with “Description: Unavailable,” while keeping the source description for R16. Show me what you changed.
+
+**Summary of response:** Updated zoning result formatting so blank descriptions are labeled unavailable, blank zoning codes display as unavailable, and a valid description is retained if duplicate records for a code include one. Queried parcel `381690004`; verified `R16` has a source description and `PF`/`R18PD` do not.
+**Files changed:** `index.html`, `prompt-logs/25MatthewEllis.md`
