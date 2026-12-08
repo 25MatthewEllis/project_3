@@ -503,3 +503,10 @@
 
 **Summary of response:** Confirmed the branch was up to date with origin, validated the pending changes, and committed and pushed the complete worktree.
 **Files changed:** `index.html`, `spec.md`, `validation-log.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 23:32 (local time)
+**Prompt:**
+> in validation/md add a summary of all the checks and that theyve all passed (besides number 5)
+
+**Summary of response:** Added a current-status summary of the formal validation cases based on the recorded evidence. VAL-1 through VAL-4 and VAL-6 through VAL-13 are marked passed; VAL-5 remains pending for real shared-boundary and overlap map clicks.
+**Files changed:** `validation-log.md`, `prompt-logs/25MatthewEllis.md`

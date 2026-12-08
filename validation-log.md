@@ -119,3 +119,31 @@ These mappings match the current [spec.md](./spec.md): VAL-4 and VAL-5 map to
 VP-4, VAL-7 maps to VP-6, and VAL-8 maps to VP-7. The only remaining formal
 validation case without the required real-map evidence is VAL-5; its simulated
 choice behavior is recorded separately above.
+
+## Current validation summary — December 7, 2026
+
+This status summary reflects all evidence recorded in this log and
+[README.md](./README.md). It supersedes the earlier “Remaining checks” list for
+VAL-4, VAL-7, and VAL-8, which were completed in the follow-up observations.
+Browser checks, user-reported browser observations, and local simulations are
+identified in their evidence entries above; no screenshot files are retained.
+
+| Formal case | Status | Evidence summary |
+| --- | --- | --- |
+| VAL-1 | Pass | Desktop, narrow-screen, county-wide, and Provo map/layer checks are recorded under VP-1 in README.md. |
+| VAL-2 | Pass | Address and parcel-ID searches selected the expected parcels; see VP-2 in README.md. |
+| VAL-3 | Pass | No-result and selectable multiple-result search behavior passed; see VP-3 in README.md. |
+| VAL-4 | Pass | A real inside-parcel click selected parcel `020110081`; an outside click returned no parcel. The retained search text is noted as a usability observation above. |
+| VAL-5 | Pending | Synthetic shared-boundary and overlap fixtures offered a choice, but known real shared-boundary and overlapping-parcel map clicks are not verified. |
+| VAL-6 | Pass | Provo zoning details, unavailable descriptions, and outside-coverage handling are recorded in README.md and the local-browser observations above. |
+| VAL-7 | Pass | Source-reported and geometry-calculated area checks, the 20-parcel comparison, `<0.01 acres`, and missing/invalid local simulations are recorded above and in README.md. |
+| VAL-8 | Pass | Parcel `381690004` showed `R16`, `PF`, and `R18PD` with the partial-coverage note; the published parcel check also returned FEMA zone `X`. |
+| VAL-9 | Pass | Local simulations distinguished empty zoning/FEMA results from outside verified zoning coverage and retained the flood-risk caveat. |
+| VAL-10 | Pass | Failed-layer retries and a zoning-timeout simulation with FEMA still available are recorded above and in README.md. |
+| VAL-11 | Pass | Attribution, source providers, and unavailable source dates were checked; see VP-10 in README.md. |
+| VAL-12 | Pass | Keyboard interaction, visible focus, and narrow-screen layout were checked; see VP-11 in README.md. |
+| VAL-13 | Pass | The published app, map, service requests, and visible attribution were checked in a browser; see the VP-12 closeout above. |
+
+The documented area comparison passed its selected 1% maximum relative-error
+tolerance: all 20 sampled parcels were within the limit, with a maximum
+difference of 0.817%. No other formal validation case is currently pending.
