@@ -181,3 +181,15 @@ VP-12 is not passed yet. On December 7, 2026, after a report that the Pages prob
 | Outcome and evidence | Fail: VP-12 remains unpassed because no app page is published at the expected URL. HTTP responses and the empty deployments response are the network evidence. |
 
 After Pages is enabled, open the expected project site in a browser and verify that `index.html` loads, required public service requests succeed, visible attribution is present, and the shipped page contains no credentials. Record the browser, viewport, source requests, result, and screenshot or network evidence here before marking VP-12 passed.
+
+### Recheck after publishing source was set
+
+| Field | Result |
+| --- | --- |
+| Date and time | December 7, 2026, 18:44 MST |
+| Browser and viewport | Browser check not run because the expected URL still returned an HTTP error. |
+| Pages build | The `pages build and deployment` run for commit `0177b35` remained queued with no runner assigned. [Run details](https://github.com/25MatthewEllis/project_3/actions/runs/47962793936). |
+| Published URL | `https://25matthewellis.github.io/project_3/` returned HTTP 404 with GitHub Pages' “Site not found” page. |
+| Public GIS requests | With `Origin: https://25matthewellis.github.io`, UGRC parcel and address queries each returned HTTP 200 with one feature and `Access-Control-Allow-Origin: *`; FEMA layer 28 and Provo zoning layer 4 metadata returned HTTP 200 and allowed that origin. |
+| Page configuration | The local `index.html` contains the UGRC, FEMA, and Provo attribution and pinned Leaflet assets; no credential-like configuration strings were found. |
+| Outcome | VP-12 remains unpassed: the GIS endpoint checks succeeded, but GitHub Pages has not served the app and its deployed browser requests could not be inspected. The HTTP responses and workflow run are the available network evidence. |
