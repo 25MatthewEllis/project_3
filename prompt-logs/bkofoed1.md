@@ -320,3 +320,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Expanded the README with the spec's intended audience, step-by-step app instructions, the two supplied screenshots, GitHub Pages and local run instructions, team contribution summaries linked to prompt logs, and clickable source links. Updated stale publication and initial-view documentation.
 **Files changed:** `README.md`, `docs/screenshots/provo-zoning-and-layers.png`, `docs/screenshots/selected-parcel-details.png`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 12:42 (local time)
+**Prompt:**
+> where are the screenshots
+
+**Summary of response:** Confirmed the screenshots are stored in `docs/screenshots/` and embedded in the README.
+**Files changed:** `prompt-logs/bkofoed1.md`
