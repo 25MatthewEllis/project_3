@@ -346,6 +346,24 @@
       background: rgba(248, 250, 251, 0.98);
     }
 
+    .parcel-map-popup .leaflet-popup-content-wrapper {
+      padding: 0;
+      border-radius: 6px;
+    }
+
+    .parcel-map-popup .leaflet-popup-content {
+      width: 340px !important;
+      max-width: calc(100vw - 56px) !important;
+      max-height: min(55vh, 520px);
+      margin: 0;
+      overflow-y: auto;
+    }
+
+    .parcel-map-popup .parcel-card {
+      border: 0;
+      background: #ffffff;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -413,7 +431,11 @@
         <fieldset>
           <legend>Parcel information position</legend>
           <label>
-            <input type="radio" name="parcel-position" value="left" checked>
+            <input type="radio" name="parcel-position" value="popup" checked>
+            In a popup next to the selected parcel
+          </label>
+          <label>
+            <input type="radio" name="parcel-position" value="left">
             In the side panel
           </label>
           <label>
@@ -602,24 +624,64 @@
       }
     }
 
-    let parcelPosition = savedPreference("parcel-position", "left");
-    if (!["left", "right"].includes(parcelPosition)) {
-      parcelPosition = "left";
+    let parcelPosition = savedPreference("parcel-position", "popup");
+    let parcelPopup = null;
+    let selectedParcelFeature = null;
+    if (parcelPosition === "left") {
+      parcelPosition = "popup";
+    }
+    if (!["popup", "left", "right"].includes(parcelPosition)) {
+      parcelPosition = "popup";
+    }
+
+    function showParcelPopup(feature) {
+      if (!feature) {
+        return;
+      }
+      const parcelBounds = L.geoJSON(feature).getBounds();
+      const location = parcelBounds.isValid()
+        ? parcelBounds.getCenter()
+        : map.getCenter();
+      if (!parcelPopup) {
+        parcelPopup = L.popup({
+          autoPan: true,
+          autoPanPadding: [16, 16],
+          closeButton: false,
+          closeOnClick: false,
+          className: "parcel-map-popup",
+          maxWidth: 360
+        });
+      }
+      parcelPopup.setLatLng(location).setContent(parcelCard).openOn(map);
     }
 
     function applyParcelPosition(position) {
-      parcelPosition = position === "right" ? "right" : "left";
+      parcelPosition = ["popup", "left", "right"].includes(position)
+        ? position
+        : "popup";
       savePreference("parcel-position", parcelPosition);
       parcelPositionInputs.forEach((input) => {
         input.checked = input.value === parcelPosition;
       });
+      const sidebar = document.querySelector(".sidebar");
       if (parcelPosition === "right") {
+        if (parcelPopup) {
+          map.closePopup(parcelPopup);
+        }
         rightCardHost.appendChild(parcelCard);
         rightCardHost.hidden = !parcelCard.dataset.selected;
-      } else {
-        const sidebar = document.querySelector(".sidebar");
-        sidebar.appendChild(parcelCard);
+      } else if (parcelPosition === "left") {
+        if (parcelPopup) {
+          map.closePopup(parcelPopup);
+        }
         rightCardHost.hidden = true;
+        sidebar.appendChild(parcelCard);
+      } else if (selectedParcelFeature) {
+        rightCardHost.hidden = true;
+        showParcelPopup(selectedParcelFeature);
+      } else {
+        rightCardHost.hidden = true;
+        sidebar.appendChild(parcelCard);
       }
       if (typeof map !== "undefined") {
         window.requestAnimationFrame(() => map.invalidateSize());
@@ -1529,6 +1591,7 @@
       const conflicts = properties._conflicts || [];
       const addressConflict = conflicts.includes("PARCEL_ADD");
       const jurisdictionConflict = conflicts.includes("PARCEL_CITY");
+      selectedParcelFeature = feature;
       parcelCard.dataset.selected = "true";
       parcelCard.replaceChildren();
       const title = document.createElement("h2");
@@ -1647,7 +1710,10 @@
       note.textContent =
         "Data are informational screening results, not official land-use or flood determinations.";
       parcelCard.appendChild(note);
-      if (parcelPosition === "right") {
+      if (parcelPosition === "popup") {
+        rightCardHost.hidden = true;
+        showParcelPopup(feature);
+      } else if (parcelPosition === "right") {
         rightCardHost.hidden = false;
       }
     }
@@ -1689,6 +1755,10 @@
       searchRequestId += 1;
       selectedRequestId += 1;
       selectedLayer.clearLayers();
+      selectedParcelFeature = null;
+      if (parcelPopup) {
+        map.closePopup(parcelPopup);
+      }
       delete parcelCard.dataset.selected;
       parcelCard.replaceChildren();
       const title = document.createElement("h2");
@@ -1697,9 +1767,8 @@
       const empty = document.createElement("p");
       empty.textContent = "Search for a property or select a location on the map.";
       parcelCard.append(title, empty);
-      if (parcelPosition === "right") {
-        rightCardHost.hidden = true;
-      }
+      rightCardHost.hidden = true;
+      document.querySelector(".sidebar").appendChild(parcelCard);
     }
 
     async function loadParcelLayers(feature, requestId, retryLayer) {

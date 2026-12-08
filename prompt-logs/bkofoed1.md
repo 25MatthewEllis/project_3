@@ -225,3 +225,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Changed zoning colors to derive deterministically from each zone code so map and legend colors stay the same across map extents. Compared recent app changes against the spec and recorded the missing zoning-description, local timeout, and local area-test additions as well as this color behavior.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 09:30 (local time)
+**Prompt:**
+> pull all recent changes. allow a popup box option for selected parcel details. make it the default. have it appear next to the selected parcel.
+
+**Summary of response:** Pulled the latest repository state, added a selected-parcel details popup anchored to the parcel geometry, and made it the default while retaining the side-panel and upper-right options. Verified the default, anchor, close control, narrow-screen scrolling, and JavaScript syntax; a browser rendering check remains unavailable here. Updated the app-change record and this prompt log.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`

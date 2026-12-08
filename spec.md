@@ -178,3 +178,7 @@ without removing or rewriting earlier entries.
   - Derived each zoning fill color from its zone code so the same code keeps its
     color across map extents and reloads; used the mapping in both the map and
     legend.
+- **2026-12-08 — selected parcel popup** _(Ben Kofoed)_
+  - Added a parcel-details popup anchored to the selected parcel and made it the
+    default display position, while retaining the side-panel and upper-right
+    options.
