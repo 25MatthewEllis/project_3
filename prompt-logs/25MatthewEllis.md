@@ -399,3 +399,10 @@
 
 **Summary of response:** Consolidated the final-spec app log into one chronological `App Changes` list. Removed the Ben, Matthew, and Michael section headings and ordered the entries from Michael's December 4 changes to later December 7 additions.
 **Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:27 (local time)
+**Prompt:**
+> change "in the left panel" in settings, to "in the side panel"
+
+**Summary of response:** Updated the Settings option from "In the left panel" to "In the side panel" and made the matching app-change documentation wording consistent.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`

@@ -149,7 +149,7 @@ without removing or rewriting earlier entries.
   - Added a draggable left-panel divider with a 220-pixel to 520-pixel width range
     and keyboard resizing using the Left and Right Arrow keys.
   - Added a top-right Settings button and an option to place parcel information in
-    a fixed upper-right box instead of the left panel.
+    a fixed upper-right box instead of the side panel.
   - Saved the panel width and parcel-information position in local browser storage.
 - **2026-12-07 — parcel property summary** _(Matthew Ellis)_
   - Added property class, subdivision, building area, year built, and housing-unit
