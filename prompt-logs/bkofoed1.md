@@ -289,3 +289,16 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Changed the opening map view to fit the complete Utah County extent with a small margin. Updated the README and append-only app-change record; checked that the county fit happens before initial data loading.
 **Files changed:** `index.html`, `README.md`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 12:22 (local time)
+**Prompt:**
+> does the readme contain all of these things:&#x20;
+>
+> - What the app does and who it is for
+> - How to use it, with at least two screenshots
+> - How to run it: the GitHub Pages address, or the packages to install and the command to start it
+> - A report of how each team member contributed
+> - Links to any outside resources and data sources you used
+
+**Summary of response:** Audited the README against each requested criterion. Found the Pages address and data-source documentation, but no screenshots, explicit step-by-step usage section, or team contribution report; the app purpose is described without a clear target-audience statement.
+**Files changed:** `prompt-logs/bkofoed1.md`
