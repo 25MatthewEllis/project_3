@@ -187,3 +187,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — retain parcel details position** _(Ben Kofoed)_
   - Kept the selected side-panel, map-popup, or corner-box position when clearing
     and rendering parcel selections.
+- **2026-12-08 — isolate popup close clicks** _(Ben Kofoed)_
+  - Prevented closing parcel details from propagating to the map's parcel-selection
+    handler.

@@ -246,3 +246,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Fixed parcel-card reparenting so clearing or rendering a selection preserves the chosen display position. Checked both selection transitions for the corner box and parsed the inline JavaScript.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 10:02 (local time)
+**Prompt:**
+> when i close the popup box it uses that click to click another parcel without me trying
+
+**Summary of response:** Stopped the parcel-details close-button click from bubbling to Leaflet's map-click parcel selector before clearing the popup. Verified that propagation is stopped before the clear action and parsed the inline JavaScript.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
