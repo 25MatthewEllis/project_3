@@ -433,3 +433,10 @@
 
 **Summary of response:** Inspected the area formatter and found no existing test files or harness. Recommended testing the pure formatter or rendering a temporary fake parcel in the browser console; both avoid changing source records or app code, and a page reload restores the real parcel card.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 19:53 (local time)
+**Prompt:**
+> Add a temporary local test option that simulates a timeout for the selected parcel’s zoning lookup while leaving the FEMA lookup working. The app should show the zoning unavailable message and retry button. Keep normal behavior unchanged when the test option is off. Tell me how to turn the simulation on and off.
+
+**Summary of response:** Added a local-only `simulateZoningTimeout=1` URL flag for selected-parcel zoning lookups. The existing zoning retry/error state is used while FEMA lookup remains independent; the flag is ignored on non-local hosts.
+**Files changed:** `index.html`, `prompt-logs/25MatthewEllis.md`

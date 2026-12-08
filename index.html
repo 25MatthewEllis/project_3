@@ -518,6 +518,10 @@
       "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28";
     const PROVO_ZONING_SERVICE =
       "https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer/4";
+    const LOCAL_ZONING_TIMEOUT_TEST =
+      (location.protocol === "file:" ||
+        ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) &&
+      new URLSearchParams(location.search).get("simulateZoningTimeout") === "1";
     const PARCEL_FIELDS =
       "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF," +
       "ASSESSOR_SRC,PROP_CLASS,SUBDIV_NAME,TAXEXEMPT_TYPE,TOTAL_MKT_VALUE," +
@@ -775,9 +779,14 @@
       return allFeatures;
     }
 
-    async function requestLayerFeatures(base, params, signal, maxFeatures) {
+    async function requestLayerFeatures(
+      base, params, signal, maxFeatures, simulateTimeout = false
+    ) {
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
+          if (simulateTimeout) {
+            throw new Error("Simulated timeout (local test option).");
+          }
           const countData = await requestFeatures(base, {
             ...params,
             f: "json",
@@ -1711,7 +1720,7 @@
               spatialRel: "esriSpatialRelIntersects",
               outFields: "ZONE,DESCRIPTION",
               returnGeometry: false
-            }, undefined, 5000);
+            }, undefined, 5000, LOCAL_ZONING_TIMEOUT_TEST);
             if (requestId === selectedRequestId) {
               const zoning = result.features || [];
               const categoriesByCode = new Map();
