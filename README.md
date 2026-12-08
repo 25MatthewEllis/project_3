@@ -1,16 +1,70 @@
 # Utah County Parcel Lookup
 
+## What the app does
+
+The Utah County Parcel Lookup is a map-based early-screening tool. It lets users search for an address or parcel ID, inspect parcel boundaries, and review available parcel, Provo zoning, and FEMA flood-zone information with source details. Results are informational and are not official land-use, engineering, or flood determinations.
+
+The intended users are land developers and site selectors, municipal planning, engineering, and permitting staff, and civil engineering and land-use consultants comparing sites. The app is designed for professional early screening before formal due diligence. Property owners and general residents are not part of the initial target audience.
+
+## How to use the app
+
+1. Open the [Utah County Parcel Lookup](https://25matthewellis.github.io/project_3/). The map opens to the full Utah County extent.
+2. To find a property, enter an address or parcel ID in **Address or parcel ID**, select **Search**, and choose the matching result. You can also zoom and pan to a parcel and select it on the map. At county scale, zoom in to load parcel boundaries.
+3. Use the **Map layers** checkboxes to show or hide parcel boundaries, Provo zoning, and FEMA flood zones. Use the legend to interpret parcel outlines, zoning fills, and the patterned flood overlay. Verified zoning coverage is limited to Provo.
+4. Select a parcel to open its details. Review its available address and parcel ID, source-reported parcel attributes, area, zoning and flood information, and source dates. Missing or unverified information is labeled; it does not mean that a hazard or zoning designation does not exist.
+5. Close the details with **close parcel details** and its X control. Use **Settings** to choose where parcel details appear.
+
+### Screenshots
+
+The first screenshot shows the map layers and legend around a Provo view. The second shows a selected parcel with its details open next to the parcel.
+
+![Provo map with parcel boundaries, zoning and flood layers, and the legend](docs/screenshots/provo-zoning-and-layers.png)
+
+*Provo map layers and legend.*
+
+![Selected parcel highlighted on the map with its details popup open](docs/screenshots/selected-parcel-details.png)
+
+*Selected parcel and parcel-details popup.*
+
+## How to run it
+
+### Open the published app
+
+Visit the [GitHub Pages app](https://25matthewellis.github.io/project_3/). No package installation is needed.
+
+### Run a local preview
+
+The app is a static page and requires no JavaScript packages or build step. With Python 3 installed, run these commands from the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open the [local preview](http://localhost:8000/) in a browser. Press **Ctrl+C** in the terminal to stop the local server. The browser needs internet access to load the public map tiles and GIS services.
+
+### Publish updates
+
+GitHub Pages publishes the static site from the `main` branch and repository root. After pushing a change to `main`, open the [published app](https://25matthewellis.github.io/project_3/) to review it.
+
+## Team contributions
+
+These summaries combine the assignments in [spec.md](spec.md) with each teammate's documented work in their prompt log.
+
+- **Michael Joras** — Wrote the Purpose, Inputs, and Calculations sections. Researched and documented public GIS sources, then implemented the initial map and major parcel-search, parcel-detail, area-calculation, zoning, and flood-overlay behavior. See [Michael's prompt log](prompt-logs/mjoras1.md).
+- **Matthew Ellis** — Wrote the Outputs and Out of scope sections and the validation plan. Contributed design refinements, parcel-detail settings and property summaries, zoning-legend improvements, local validation modes, and ongoing specification and validation updates. See [Matthew's prompt log](prompt-logs/25MatthewEllis.md).
+- **Ben Kofoed** — Wrote the Users, Screens, and Platform and structure sections. Reviewed the app and contributed interface and map behavior updates, including consistent zoning colors, parcel-popup behavior, close controls, and Utah County map bounds and opening view. See [Ben's prompt log](prompt-logs/bkofoed1.md).
+
 ## Stage 1 data-source inventory
 
-Research status: completed for the initial source candidates on December 4, 2026. This document records public sources that permit browser access and the countywide gaps that require a follow-up decision before application code is written.
+This inventory records the public data sources used by the app, their coverage and browser access notes, and remaining data gaps.
 
 ## Basemap
 
 | Provider | Use | URL or service | Spatial reference | Attribution and licensing | Browser status |
 | --- | --- | --- | --- | --- | --- |
-| OpenStreetMap contributors | Initial general-purpose basemap | `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png` | Web Mercator; Leaflet tile grid | Attribution: `&copy; OpenStreetMap contributors`; use the OpenStreetMap tile usage policy and terms | Tiles rendered in the local browser check on December 4, 2026; continuing availability remains subject to the tile usage policy |
+| OpenStreetMap contributors | Initial general-purpose basemap | [OpenStreetMap tile service](https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png) | Web Mercator; Leaflet tile grid | Attribution: `&copy; OpenStreetMap contributors`; use the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and [copyright terms](https://www.openstreetmap.org/copyright) | Tiles rendered in the local browser check on December 4, 2026; continuing availability remains subject to the tile usage policy |
 
-Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be loaded from a pinned CDN during Stage 2.
+The app uses [Leaflet 1.9.4](https://leafletjs.com/) with JavaScript and CSS loaded from the pinned [Leaflet CDN files](https://unpkg.com/leaflet@1.9.4/dist/).
 
 ### Utah County map limits
 
@@ -26,36 +80,36 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 ### Utah County parcel boundaries and tax-year attributes
 
 - Provider: Utah Geospatial Resource Center (UGRC), UtahAGRC
-- ArcGIS item: `Utah Utah County Parcels LIR`, item ID `69477c1143924bc9990cdb930b033fb5`
-- Feature service: `https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0`
+- ArcGIS item: [Utah Utah County Parcels LIR](https://www.arcgis.com/home/item.html?id=69477c1143924bc9990cdb930b033fb5)
+- Feature service: [Utah County Parcels LIR](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0)
 - Purpose: parcel polygons, parcel identifiers, addresses, and provider-reported parcel acres
 - Geometry: polygon; spatial reference `102100`/EPSG:3857
 - Important fields: `PARCEL_ID`, `SERIAL_NUM`, `PARCEL_ADD`, `PARCEL_CITY`, `PARCEL_ACRES`, `COUNTY_NAME`, `COUNTY_ID`, `ASSESSOR_SRC`, `BOUNDARY_SRC`, `CURRENT_ASOF`, `PROP_CLASS`, `SUBDIV_NAME`, `TOTAL_MKT_VALUE`, `BLDG_SQFT`, `BUILT_YR`, `PRIMARY_RES`, `HOUSE_CNT`, `TAXEXEMPT_TYPE`
 - Update information: use `CURRENT_ASOF` as the source effective date; the app must also show its retrieval date
 - Browser status: HTTPS returned HTTP 200 and `Access-Control-Allow-Origin: *`; query and metadata endpoints support JSON/geoJSON/PBF and pagination
-- License: UGRC data is provided with an informational-use and as-available disclaimer. Item metadata identifies a Creative Commons Attribution 4.0 license. Attribution and the disclaimer URL must remain visible.
+- License: UGRC data is provided with an informational-use and as-available disclaimer. Item metadata identifies a [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). Follow the [UGRC data license and disclaimer policy](https://gis.utah.gov/documentation/policy/license/) and keep attribution visible.
 - Coverage note: the statewide parcel product is not guaranteed to have complete or fully current coverage. It is an information layer, not a substitute for a county recorder or assessor record.
-- Verified sample query: `https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0/query?where=1%3D1&outFields=PARCEL_ID%2CPARCEL_ADD%2CPARCEL_ACRES%2CCURRENT_ASOF&resultRecordCount=1&returnGeometry=false&f=pjson`
+- Verified sample query: [one-feature parcel query](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0/query?where=1%3D1&outFields=PARCEL_ID%2CPARCEL_ADD%2CPARCEL_ACRES%2CCURRENT_ASOF&resultRecordCount=1&returnGeometry=false&f=pjson)
 
 ### Utah address points
 
 - Provider: Utah Geospatial Resource Center (UGRC), UtahAGRC
-- ArcGIS item: `Utah Address Points`, item ID `3f4f7a8efcd147febeca8bacaea67a14`
-- Feature service: `https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahAddressPoints/FeatureServer/0`
+- ArcGIS item: [Utah Address Points](https://www.arcgis.com/home/item.html?id=3f4f7a8efcd147febeca8bacaea67a14)
+- Feature service: [Utah Address Points](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahAddressPoints/FeatureServer/0)
 - Purpose: statewide address lookup and parcel-ID association
 - Geometry: point; spatial reference `102100`/EPSG:3857
 - Important fields: `FullAdd`, `AddNum`, `StreetName`, `City`, `ZipCode`, `CountyID`, `ParcelID`, `LoadDate`, `AddSource`
 - Update information: the source description says Utah address points are updated monthly for populous counties and less frequently for rural counties; use `LoadDate` where available
 - Browser status: HTTPS returned HTTP 200 and `Access-Control-Allow-Origin: *`; query and metadata endpoints support JSON/geoJSON/PBF
-- License: CC-BY 4.0 under the UGRC metadata; include UGRC attribution and its data disclaimer
+- License: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) under the UGRC metadata; include UGRC attribution and its data disclaimer
 - Coverage note: mapping-grade statewide framework data that may not contain every physical or mailing address
 
 ### FEMA National Flood Hazard Layer
 
 - Provider: Federal Emergency Management Agency (FEMA)
-- ArcGIS item: `National Flood Hazard Layer`, item ID `ae38b6f94eaf4abf97f986fa01921e13`
-- Map service: `https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer`
-- Flood Hazard Zones layer: `.../28`
+- ArcGIS item: [National Flood Hazard Layer](https://www.arcgis.com/home/item.html?id=ae38b6f94eaf4abf97f986fa01921e13)
+- Map service: [FEMA National Flood Hazard Layer](https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer)
+- Flood Hazard Zones layer: [layer 28](https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28)
 - Purpose: source-reported flood hazard designation
 - Geometry: polygon; source spatial reference `4269`/EPSG:4269
 - Important fields: `FLD_ZONE`, `ZONE_SUBTY`, `SFHA_TF`
@@ -68,14 +122,14 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 ### Provo zoning
 
 - Provider: Provo City
-- ArcGIS web map item: `Zoning Map`, item ID `41a8c3ca4fb54dd2b0f84c141d646a80`
-- Map service: `https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer`
-- Verified zoning layer: `.../4`
+- ArcGIS web map item: [Provo Zoning Map](https://www.arcgis.com/home/item.html?id=41a8c3ca4fb54dd2b0f84c141d646a80)
+- Map service: [Provo City Zoning](https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer)
+- Verified zoning layer: [layer 4](https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer/4)
 - Purpose: Provo zoning polygons and zone codes
 - Geometry: polygon; spatial reference `102743`/EPSG:3566
 - Important fields: `ZONE`, `DESCRIPTION`
 - Browser status: HTTPS and metadata returned HTTP 200; a request with a GitHub Pages-style origin returned `Access-Control-Allow-Origin` for that origin
-- License/attribution: no item-level license or attribution text was available in the ArcGIS metadata. Add a visible "Provo City" attribution and keep the source URL; confirm any official terms before publication.
+- License/attribution: no item-level license or attribution text was available in the ArcGIS metadata. The app shows a visible "Provo City" attribution; confirm any official terms before publication.
 - Coverage: Provo only. It is not an authority for zoning outside Provo.
 - Update information: no effective date was found in the layer metadata. Use "Unavailable" until Provo supplies a verifiable date.
 
@@ -122,7 +176,7 @@ The app must not display a zoning code outside a verified jurisdiction.
 ## Stage 3 parcel lookup and details
 
 - Address search queries UGRC Utah Address Points within county FIPS `49049`; exact parcel-ID searches use the UGRC Utah County Parcels LIR. Address search returns up to 25 choices and asks the user to refine broader matches.
-- The initial map opens at zoom level 16 so parcel boundaries are visible at a useful local scale. Parcel boundaries are queried for the current map extent only at zoom level 14 or closer. The app checks the feature count first; if more than 2,000 parcel features intersect the view, it asks the user to zoom in rather than loading an incomplete set. Requests are paginated and limited to the required parcel fields.
+- The initial map fits the full Utah County extent. Parcel boundaries are queried for the current map extent only at zoom level 14 or closer. The app checks the feature count first; if more than 2,000 parcel features intersect the view, it asks the user to zoom in rather than loading an incomplete set. Requests are paginated and limited to the required parcel fields.
 - Map clicks query parcel polygons at the clicked point. One match is selected directly; multiple matches are presented for user choice. Repeated source features with the same parcel ID are grouped into a multipart parcel before detail display.
 - Parcel details use UGRC parcel address, ID, city, area, and `CURRENT_ASOF` where available. If the parcel address is missing, a selected UGRC address-point match can supply it and its `LoadDate` is identified separately. Provider dates and app retrieval dates are shown distinctly.
 - Parcel area uses a positive provider-reported `PARCEL_ACRES` value when present. Otherwise, the app calculates spherical geodesic area from the parcel geometry in WGS 84, using a mean Earth radius of 6,371,008.8 meters, then converts square meters to square feet and acres (43,560 square feet per acre). Display values are rounded to two decimal places; positive values that round to zero display as `<0.01 acres`. Geometry-derived area is labeled as such and remains informational, not survey-grade.
@@ -153,29 +207,29 @@ Browser checks used a local Playwright session on December 4, 2026. The narrow v
 | VP-11 | Use the zoning checkbox with the keyboard and resize to the narrow viewport. | Space toggled the focused checkbox; focus remained visible, and the document had no horizontal overflow. | Pass |
 | VP-1 (wide extent) | Pan to a county-scale view with Provo zoning and FEMA overlays enabled. | An extent with 96 zoning categories and 3,848 FEMA features prompted zooming in; neither layer drew a partial result. | Pass |
 
-The shared-boundary, overlap, invalid-geometry, and multiple-zone-coverage checks remain part of the validation plan. VP-12 is pending Stage 5 publication. Formal `VAL-1` remains `TBD` in `spec.md`.
+The shared-boundary, overlap, invalid-geometry, and multiple-zone-coverage checks remain part of the validation plan. The site is published; formal VP-12 browser verification remains pending. Formal `VAL-1` remains `TBD` in `spec.md`.
 
 ## Initial source check summary
 
 | Required data | Candidate | Status | Decision |
 | --- | --- | --- | --- |
-| Parcel polygons and addresses | UGRC Utah Utah County Parcels LIR | Verified public query and CORS | Use |
-| Address search | UGRC Utah Address Points | Verified public query and CORS | Use |
-| Flood zones | FEMA NFHL Flood Hazard Zones | Verified public query and CORS; source disclaimer | Use with caveats |
+| Parcel polygons and addresses | [UGRC Utah County Parcels LIR](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0) | Verified public query and CORS | Use |
+| Address search | [UGRC Utah Address Points](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahAddressPoints/FeatureServer/0) | Verified public query and CORS | Use |
+| Flood zones | [FEMA NFHL Flood Hazard Zones](https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28) | Verified public query and CORS; source disclaimer | Use with caveats |
 | Utah County zoning | No verified countywide source found | Blocked | Continue only after local/county source is documented |
-| Provo zoning | Provo Zoning layer 4 | Verified public endpoint and CORS; coverage limited to Provo | Use only for Provo until coverage/authority is expanded |
-| Basemap | OpenStreetMap | Verified tile access and CORS | Use in initial app |
+| Provo zoning | [Provo Zoning layer 4](https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer/4) | Verified public endpoint and CORS; coverage limited to Provo | Use only for Provo until coverage/authority is expanded |
+| Basemap | [OpenStreetMap](https://www.openstreetmap.org/) | Verified tile access and CORS | Use in initial app |
 
 ## Stage 5 GitHub Pages publication
 
 ### Publishing setup
 
 - Publishing source: the `main` branch, repository root (`/(root)`). The static site entry point is `index.html`.
-- Expected project site: `https://25matthewellis.github.io/project_3/`.
-- To enable publishing, open the repository's **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages publishes updates when commits reach that source.
+- Published project site: [Utah County Parcel Lookup](https://25matthewellis.github.io/project_3/).
+- To enable publishing, open the repository's [Settings → Pages](https://github.com/25MatthewEllis/project_3/settings/pages). Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages publishes updates when commits reach that source.
 - No build step or application server is required. Keep the public service requests, attribution, and app configuration in `index.html`; do not add credentials.
 
-### VP-12 status
+### Historical VP-12 status (December 7, 2026)
 
 VP-12 is not passed yet. On December 7, 2026, after a report that the Pages problem was fixed, the repository API reported `has_pages: true`, but the Pages resource and latest-build endpoint still returned HTTP 404, the public deployments list was empty, and the expected project site returned HTTP 404 with GitHub Pages' “Site not found” page. This indicates that the app is still not being served at the expected URL.
 
@@ -189,7 +243,7 @@ VP-12 is not passed yet. On December 7, 2026, after a report that the Pages prob
 | Actual result | Pages and latest-build endpoints returned HTTP 404; no deployments were listed; the project URL returned HTTP 404 and GitHub Pages' “Site not found” page. Repository metadata reported `has_pages: true`. |
 | Outcome and evidence | Fail: VP-12 remains unpassed because no app page is published at the expected URL. HTTP responses and the empty deployments response are the network evidence. |
 
-After Pages is enabled, open the expected project site in a browser and verify that `index.html` loads, required public service requests succeed, visible attribution is present, and the shipped page contains no credentials. Record the browser, viewport, source requests, result, and screenshot or network evidence here before marking VP-12 passed.
+To complete formal VP-12, open the [published app](https://25matthewellis.github.io/project_3/) in a browser and verify that `index.html` loads, required public service requests succeed, visible attribution is present, and the shipped page contains no credentials. Record the browser, viewport, source requests, result, and screenshot or network evidence here before marking VP-12 passed.
 
 ### Recheck after publishing source was set
 
@@ -198,8 +252,8 @@ After Pages is enabled, open the expected project site in a browser and verify t
 | Date and time | December 7, 2026, 18:44 MST |
 | Browser and viewport | Browser check not run because the expected URL still returned an HTTP error. |
 | Pages build | The `pages build and deployment` run for commit `0177b35` remained queued with no runner assigned. [Run details](https://github.com/25MatthewEllis/project_3/actions/runs/47962793936). |
-| Published URL | `https://25matthewellis.github.io/project_3/` returned HTTP 404 with GitHub Pages' “Site not found” page. |
-| Public GIS requests | With `Origin: https://25matthewellis.github.io`, UGRC parcel and address queries each returned HTTP 200 with one feature and `Access-Control-Allow-Origin: *`; FEMA layer 28 and Provo zoning layer 4 metadata returned HTTP 200 and allowed that origin. |
+| Published URL | The [project site](https://25matthewellis.github.io/project_3/) returned HTTP 404 with GitHub Pages' “Site not found” page. |
+| Public GIS requests | With the [GitHub Pages origin](https://25matthewellis.github.io/), UGRC parcel and address queries each returned HTTP 200 with one feature and `Access-Control-Allow-Origin: *`; FEMA layer 28 and Provo zoning layer 4 metadata returned HTTP 200 and allowed that origin. |
 | Page configuration | The local `index.html` contains the UGRC, FEMA, and Provo attribution and pinned Leaflet assets; no credential-like configuration strings were found. |
 | Outcome | VP-12 remains unpassed: the GIS endpoint checks succeeded, but GitHub Pages has not served the app and its deployed browser requests could not be inspected. The HTTP responses and workflow run are the available network evidence. |
 
@@ -209,8 +263,8 @@ After Pages is enabled, open the expected project site in a browser and verify t
 | --- | --- |
 | Date and time | December 7, 2026, 19:03 MST |
 | Pages build | The Pages build and deployment for commit `0f7a061` completed successfully. [Run details](https://github.com/25MatthewEllis/project_3/actions/runs/47967032168). |
-| Published URL | `https://25matthewellis.github.io/project_3/` returned HTTP 200. Its 63,277-byte response matched the local `index.html` byte for byte. |
-| Public dependencies | With `Origin: https://25matthewellis.github.io`, UGRC parcel and address queries, FEMA layer 28 metadata, Provo zoning layer 4 metadata, Leaflet 1.9.4 CSS and JavaScript, and an OpenStreetMap tile each returned HTTP 200. UGRC returned `Access-Control-Allow-Origin: *`; FEMA and Provo allowed the Pages origin. |
+| Published URL | The [project site](https://25matthewellis.github.io/project_3/) returned HTTP 200. Its 63,277-byte response matched the local `index.html` byte for byte. |
+| Public dependencies | With the [GitHub Pages origin](https://25matthewellis.github.io/), UGRC parcel and address queries, FEMA layer 28 metadata, Provo zoning layer 4 metadata, Leaflet 1.9.4 CSS and JavaScript, and an OpenStreetMap tile each returned HTTP 200. UGRC returned `Access-Control-Allow-Origin: *`; FEMA and Provo allowed the Pages origin. |
 | Page configuration | The deployed page contains OpenStreetMap, UtahAGRC, FEMA, and Provo City attribution. A scan found no API-key, access-token, or password configuration strings. |
 | Browser and viewport | Browser-based interaction and browser network-panel validation were not run because this environment has no browser automation executable. |
 | Outcome | Publication is live and the static response and public dependencies passed HTTP checks. Formal VP-12 remains pending until the app is opened in a browser and its rendered map, browser requests, and visible attribution are verified. |
