@@ -21,7 +21,7 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 - Feature service: `https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0`
 - Purpose: parcel polygons, parcel identifiers, addresses, and provider-reported parcel acres
 - Geometry: polygon; spatial reference `102100`/EPSG:3857
-- Important fields: `PARCEL_ID`, `SERIAL_NUM`, `PARCEL_ADD`, `PARCEL_CITY`, `PARCEL_ACRES`, `COUNTY_NAME`, `COUNTY_ID`, `ASSESSOR_SRC`, `BOUNDARY_SRC`, `CURRENT_ASOF`, `PROP_CLASS`
+- Important fields: `PARCEL_ID`, `SERIAL_NUM`, `PARCEL_ADD`, `PARCEL_CITY`, `PARCEL_ACRES`, `COUNTY_NAME`, `COUNTY_ID`, `ASSESSOR_SRC`, `BOUNDARY_SRC`, `CURRENT_ASOF`, `PROP_CLASS`, `SUBDIV_NAME`, `TOTAL_MKT_VALUE`, `BLDG_SQFT`, `BUILT_YR`, `PRIMARY_RES`, `HOUSE_CNT`, `TAXEXEMPT_TYPE`
 - Update information: use `CURRENT_ASOF` as the source effective date; the app must also show its retrieval date
 - Browser status: HTTPS returned HTTP 200 and `Access-Control-Allow-Origin: *`; query and metadata endpoints support JSON/geoJSON/PBF and pagination
 - License: UGRC data is provided with an informational-use and as-available disclaimer. Item metadata identifies a Creative Commons Attribution 4.0 license. Attribution and the disclaimer URL must remain visible.

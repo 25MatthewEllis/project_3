@@ -364,3 +364,17 @@
 
 **Summary of response:** Explained that the app first uses the UGRC parcel `PARCEL_ACRES` field and falls back to calculating parcel polygon area from geometry using a spherical geodesic method.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:16 (local time)
+**Prompt:**
+> im looking at this website and when i click on a place it will tell me the owner eg. i clicked glendwood apartments near byu and its said it... i think that would be helpful to put at the top of the information too to kind of know what each place is: https://maps.utahcounty.gov/ParcelMap/ParcelMap.html
+
+**Summary of response:** Investigated the public parcel service fields and added a top property summary for property class, subdivision, building area, year built, housing units, and assessor-record access. Owner names are not exposed by the verified UGRC parcel feed, so the card explicitly reports owner names as unavailable.
+**Files changed:** `index.html`, `README.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:16 (local time)
+**Prompt:**
+> add a note to each of the zoning colors about what each is CG - XXXX
+
+**Summary of response:** Updated the Provo zoning legend to include source-provided `DESCRIPTION` values alongside each zoning code in `CG - XXXX` form.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`

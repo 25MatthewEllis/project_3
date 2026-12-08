@@ -519,7 +519,9 @@
     const PROVO_ZONING_SERVICE =
       "https://gispublicweb.provo.gov/arcgis/rest/services/ComDev/Zoning/MapServer/4";
     const PARCEL_FIELDS =
-      "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF";
+      "OBJECTID,PARCEL_ID,PARCEL_ADD,PARCEL_CITY,PARCEL_ACRES,CURRENT_ASOF," +
+      "ASSESSOR_SRC,PROP_CLASS,SUBDIV_NAME,TAXEXEMPT_TYPE,TOTAL_MKT_VALUE," +
+      "BLDG_SQFT,BUILT_YR,PRIMARY_RES,HOUSE_CNT";
     const COUNTY_WHERE = "COUNTY_NAME='Utah County'";
     const OVERLAY_FEATURE_LIMIT = 1500;
     const OVERLAY_MIN_ZOOM = 10;
@@ -866,14 +868,19 @@
     function updateZoningLegend(features) {
       zoningColors.clear();
       zoningLegendItems.replaceChildren();
-      const categories = new Set();
+      const categories = new Map();
       features.forEach((feature) => {
         const properties = feature.properties || {};
         const code = String(properties.ZONE || "Unavailable");
-        categories.add(code);
+        const description = String(properties.DESCRIPTION || "").trim();
+        if (!categories.has(code) && description) {
+          categories.set(code, description);
+        } else if (!categories.has(code)) {
+          categories.set(code, "");
+        }
       });
-      [...categories].sort((left, right) => left.localeCompare(right))
-        .forEach((code, index) => {
+      [...categories.entries()].sort(([left], [right]) => left.localeCompare(right))
+        .forEach(([code, description], index) => {
           const color = ZONING_COLORS[index];
           zoningColors.set(code, color);
           const item = document.createElement("div");
@@ -884,7 +891,7 @@
           swatch.style.backgroundColor = color;
           swatch.style.borderStyle = "solid";
           const label = document.createElement("span");
-          label.textContent = code;
+          label.textContent = description ? `${code} - ${description}` : code;
           item.append(swatch, label);
           zoningLegendItems.appendChild(item);
         });
@@ -1504,6 +1511,48 @@
         "UGRC Utah County Parcels LIR (parcel attributes and geometry)",
         formatDate(properties.CURRENT_ASOF, conflicts.includes("CURRENT_ASOF"))
       );
+      appendDetail(
+        parcelSection,
+        "Property class",
+        properties.PROP_CLASS || "Unavailable"
+      );
+      appendDetail(
+        parcelSection,
+        "Subdivision",
+        properties.SUBDIV_NAME || "Unavailable"
+      );
+      appendDetail(
+        parcelSection,
+        "Building area",
+        Number.isFinite(Number(properties.BLDG_SQFT)) && Number(properties.BLDG_SQFT) > 0
+          ? `${Number(properties.BLDG_SQFT).toLocaleString("en-US")} square feet`
+          : "Unavailable"
+      );
+      appendDetail(
+        parcelSection,
+        "Year built",
+        Number.isInteger(Number(properties.BUILT_YR)) && Number(properties.BUILT_YR) > 0
+          ? String(properties.BUILT_YR)
+          : "Unavailable"
+      );
+      appendDetail(
+        parcelSection,
+        "Housing units",
+        properties.HOUSE_CNT || "Unavailable"
+      );
+      appendDetail(parcelSection, "Owner name", "Unavailable from this parcel service");
+      if (properties.ASSESSOR_SRC) {
+        const assessorRow = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = "Assessor record: ";
+        const link = document.createElement("a");
+        link.href = properties.ASSESSOR_SRC;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open Utah County Assessor";
+        assessorRow.append(strong, link);
+        parcelSection.appendChild(assessorRow);
+      }
       appendDetail(
         parcelSection,
         "Address",
