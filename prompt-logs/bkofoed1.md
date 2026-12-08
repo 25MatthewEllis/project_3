@@ -181,3 +181,12 @@ The removal of the User experience section was a local commit already on the bra
 
 **Summary of response:** Added Stage 5 GitHub Pages setup instructions for publishing `main` from the repository root and recorded the VP-12 verification steps. The Pages API and expected site return not found, so a repository maintainer must enable Pages before live publication and browser validation can complete.
 **Files changed:** `README.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-07 18:14 (local time)
+**Prompt:**
+> build stage 5 now, the problem should be fixed
+
+**Summary of response:** Pulled the latest app and spec updates and reran the Stage 5 deployment check. GitHub reports Pages enabled, but the Pages endpoints returned 404, no deployments were listed, and the expected site still showed “Site not found”; recorded the failed VP-12 recheck in the README.
+**Files changed:** `README.md`, `prompt-logs/bkofoed1.md`
+
+Timestamp correction for the preceding entry: it was appended at 18:18 local time; the entry header's 18:14 time was an estimate. The original entry remains unchanged to preserve the append-only log.

@@ -168,6 +168,16 @@ The shared-boundary, overlap, invalid-geometry, and multiple-zone-coverage check
 
 ### VP-12 status
 
-VP-12 is not passed yet. On December 7, 2026, the GitHub Pages API returned HTTP 404 for this repository's Pages resource, and the expected project site returned GitHub Pages' “Site not found” page. A repository maintainer must enable the publishing source above before the live browser check can run.
+VP-12 is not passed yet. On December 7, 2026, after a report that the Pages problem was fixed, the repository API reported `has_pages: true`, but the Pages resource and latest-build endpoint still returned HTTP 404, the public deployments list was empty, and the expected project site returned HTTP 404 with GitHub Pages' “Site not found” page. This indicates that the app is still not being served at the expected URL.
+
+### VP-12 recheck record
+
+| Field | Result |
+| --- | --- |
+| Date | December 7, 2026 |
+| Browser and viewport | Browser validation not run; the expected URL returned an HTTP error before the app could load. |
+| Source and action | Requested the repository Pages and latest-build API endpoints and the expected project URL over HTTPS. |
+| Actual result | Pages and latest-build endpoints returned HTTP 404; no deployments were listed; the project URL returned HTTP 404 and GitHub Pages' “Site not found” page. Repository metadata reported `has_pages: true`. |
+| Outcome and evidence | Fail: VP-12 remains unpassed because no app page is published at the expected URL. HTTP responses and the empty deployments response are the network evidence. |
 
 After Pages is enabled, open the expected project site in a browser and verify that `index.html` loads, required public service requests succeed, visible attribution is present, and the shipped page contains no credentials. Record the browser, viewport, source requests, result, and screenshot or network evidence here before marking VP-12 passed.
