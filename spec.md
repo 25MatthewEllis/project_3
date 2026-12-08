@@ -108,90 +108,38 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 
 ## Final Spec / Additional Changes
 
-This section records implemented behavior and decisions that were added beyond or
-refined from the original draft specification. It is append-only: future work must
-add a dated entry and must not remove or rewrite earlier entries.
+This section records specific app changes that are not already covered by the
+original specification. It is append-only: add a dated, concise implementation entry
+without removing or rewriting earlier entries.
 
 ### Ben Kofoed (`bkofoed1`)
 
-- **2026-12-01 through 2026-12-03 — specification contributions**
-  - Added and refined the Users section, including professional audiences and the
-    early-screening purpose.
-  - Added detailed Screens requirements for the first map view, property search,
-    parcel details, missing-data states, keyboard interaction, visible focus,
-    narrow-screen behavior, and WCAG 2.1 Level AA accessibility.
-  - Added static GitHub Pages structure, countywide scope, queryable GIS service,
-    browser/CORS, secret-free deployment, and project-file requirements.
-- **2026-12-07 — Stage 5 publication documentation**
-  - Documented the `main` branch and repository-root publishing source in
-    `README.md`.
-  - Added the expected project site URL and the repository settings steps required
-    to enable GitHub Pages.
-  - Added a Stage 5 status section recording that the live GitHub Pages validation
-    (`VP-12`) remains unpassed because Pages has not been enabled and the live
-    site currently returns not found.
+- No app-specific changes were identified in the implemented app beyond the
+  requirements already described in the original specification.
 
 ### Matthew Ellis (`25MatthewEllis`)
 
-- **2026-12-03 — specification contributions**
-  - Replaced lot-area terminology with the consistently used "parcel area."
-  - Clarified that displayed parcel area is informational rather than surveyed or
-    legally definitive.
-  - Added the selected-parcel source note, unavailable-value behavior,
-    source-provider/layer attribution, source dates, and retrieval-date distinction.
-  - Limited advanced GIS scope, including interactive measuring and exporting.
-- **2026-12-03 — validation and workflow contributions**
-  - Created the break-test validation plan, including missing data, unavailable
-    services, malformed or failed requests, boundary/overlap cases, accessibility,
-    narrow screens, and GitHub Pages deployment.
-  - Added and maintained the Team Workflow responsibilities and UI/design
-    touch-up responsibility.
+- No app-specific changes were identified in the implemented app beyond the
+  requirements already described in the original specification.
 
 ### Michael Joras (`mjoras1`)
 
-- **2026-12-04 — Stage 1 GIS implementation preparation**
-  - Documented the UGRC Utah County parcel, UGRC address-point, FEMA NFHL,
-    OpenStreetMap, and Provo zoning sources in `README.md`.
-  - Added source fields, spatial references, coverage, CORS, attribution, licensing,
-    update-date findings, and known countywide-zoning gaps.
-- **2026-12-04 — Stage 2 app shell**
-  - Pinned Leaflet 1.9.4 and built the static `index.html` map shell.
-  - Added the Utah County default extent, OpenStreetMap basemap, responsive sidebar,
-    layer legend, status messaging, and accessible control structure.
-- **2026-12-04 — Stage 3 parcel lookup and details**
-  - Added address search, exact parcel-ID search, broad-result selection, and
-    no-result handling.
-  - Added current-extent parcel loading at zoom level 14 or closer, a 2,000-feature
-    count cap, pagination, required-field limits, and zoom-in guidance.
-  - Added map-click parcel lookup, direct selection for one match, and user choice
-    for multiple matches.
-  - Grouped repeated source records from a multipart parcel before showing details.
-  - Added source-reported parcel area, spherical geodesic geometry fallback using
-    an Earth radius of 6,371,008.8 meters, acre conversion by 43,560 square feet,
-    two-decimal display rounding, and `<0.01 acres` display for positive rounded-zero
-    values.
-  - Added a 1% maximum relative-error area target and a 20-parcel sample check.
-  - Added retrieved/source date separation, jurisdiction identification, address
-    fallback from address points, and unavailable values.
-- **2026-12-04 — Stage 4 overlays and state handling**
-  - Added parcel, Provo zoning, and FEMA flood overlays with independent controls.
-  - Limited parcel/overlay requests to the current map extent and enforced
-    1,500-feature overlay caps.
-  - Added distinct zoning category colors and a dynamic legend, while limiting
-    unreadable legends to 32 zoning categories.
-  - Added FEMA translucent blue hatch patterns and dashed flood outlines.
-  - Added separate loading, unavailable, coverage-gap, retry, and success states for
-    parcel, zoning, and flood layers.
-  - Added one automatic retry plus a manual retry control for failed or timed-out
-    zoning and flood requests.
-  - Added live assistive-technology announcements, keyboard-operable controls, and
-    visible focus.
-  - Added mixed-result handling for intersecting flood categories and cautioned
-    against interpreting missing flood matches as no flood risk.
-- **2026-12-04 — validation additions**
-  - Recorded desktop and 390 × 844 CSS-pixel narrow-viewport checks.
-  - Checked address and parcel-ID searches, no-result and broad-result states,
-    parcel-area fallback, service-failure/retry behavior, keyboard operation,
-    attribution, unavailable source dates, and overflow.
-  - Left shared-boundary, parcel-overlap, invalid-geometry, formal `VAL-1`, and
-    live GitHub Pages validation as pending or incomplete items.
+- **2026-12-04 — interface styling**
+  - Added Arial/Helvetica typography, a light gray page background, navy header,
+    white sidebar, blue controls, 4-pixel control corners, and orange/yellow map
+    selection colors.
+- **2026-12-04 — map and search implementation**
+  - Set the initial map to approximately 40.1 degrees north, 111.66 degrees west,
+    at zoom level 16 with zoom levels 7 through 18.
+  - Limited address-result lists to 25 choices and parcel-extent loading to
+    2,000 features.
+  - Limited overlay loading to 1,500 features and added a 32-category zoning legend
+    limit.
+- **2026-12-04 — marker and overlay styling**
+  - Styled selected parcels with a 4-pixel orange outline and translucent yellow
+    fill.
+  - Styled flood features with translucent blue fill, dashed boundaries, and a
+    45-degree hatch pattern.
+- **2026-12-04 — parcel area calculation**
+  - Used a spherical geodesic fallback with a 6,371,008.8 meter Earth radius and
+    43,560 square feet per acre.

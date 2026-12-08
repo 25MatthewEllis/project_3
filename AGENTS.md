@@ -3,14 +3,13 @@
 - Units are US customary; label every number shown to the user.
 - Rerun the validation cases in `spec.md` after every change.
 - Maintain the `Final Spec / Additional Changes` section in `spec.md` as an append-only
-  record of implemented behavior or project decisions that were not present in the
-  original specification.
-- For every teammate, identify whether the change was made to the app, documentation,
-  specification, validation, deployment, or team workflow. Attribute changes to the
-  teammate who made or requested them and add a dated entry instead of replacing an
-  older entry.
-- Before implementation or handoff, compare `index.html`, `README.md`, prompt logs,
-  and committed changes against `spec.md`; add missing team contributions to
+  record of specific app changes that are not already covered by the original
+  specification. Keep entries concise and implementation-focused.
+- Attribute each app change to the teammate who made or requested it, and add a dated
+  entry rather than replacing an older entry. Do not use this section for documentation,
+  team workflow, validation, deployment, or specification-only work.
+- Before implementation or handoff, compare `index.html`, prompt logs, and committed
+  changes against `spec.md`; add missing app additions to
   `Final Spec / Additional Changes` and do not rewrite or delete existing entries.
 
 ## Prompt Logging (REQUIRED)

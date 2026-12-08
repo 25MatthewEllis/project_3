@@ -343,3 +343,10 @@
 
 **Summary of response:** Updated `AGENTS.md` with an append-only final-spec maintenance rule and added a dated `Final Spec / Additional Changes` section to `spec.md` covering Ben, Matthew, and Michael's specification, app, documentation, validation, and deployment contributions.
 **Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 17:47 (local time)
+**Prompt:**
+> im looking at what you added and its too specific. i meant changes to the actual app that arent already outlined in the spec. for example: someone might want to change the background or the font or add a df maker
+
+**Summary of response:** Narrowed the team logging rule and `Final Spec / Additional Changes` section to concise app-only additions not already in the original specification, removing documentation and workflow details. Recorded the user request in the prompt log.
+**Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`
