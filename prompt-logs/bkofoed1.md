@@ -232,3 +232,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Pulled the latest repository state, added a selected-parcel details popup anchored to the parcel geometry, and made it the default while retaining the side-panel and upper-right options. Verified the default, anchor, close control, narrow-screen scrolling, and JavaScript syntax; a browser rendering check remains unavailable here. Updated the app-change record and this prompt log.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 09:50 (local time)
+**Prompt:**
+> when the app opens, have the default location be provo
+
+**Summary of response:** Changed the initial map center to downtown Provo while preserving the existing zoom level. Recorded the app change and checked the startup center and inline JavaScript syntax.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`

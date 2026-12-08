@@ -182,3 +182,5 @@ without removing or rewriting earlier entries.
   - Added a parcel-details popup anchored to the selected parcel and made it the
     default display position, while retaining the side-panel and upper-right
     options.
+- **2026-12-08 — Provo initial map view** _(Ben Kofoed)_
+  - Centered the app's initial map view on Provo while keeping the existing zoom.
