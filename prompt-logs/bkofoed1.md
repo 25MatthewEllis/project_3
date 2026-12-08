@@ -239,3 +239,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Changed the initial map center to downtown Provo while preserving the existing zoom level. Recorded the app change and checked the startup center and inline JavaScript syntax.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 09:54 (local time)
+**Prompt:**
+> when im on the setting for parcel info in the bottom right corner it works at first but then reverts to the side panel
+
+**Summary of response:** Fixed parcel-card reparenting so clearing or rendering a selection preserves the chosen display position. Checked both selection transitions for the corner box and parsed the inline JavaScript.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`

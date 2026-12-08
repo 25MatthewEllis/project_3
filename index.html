@@ -1714,7 +1714,11 @@
         rightCardHost.hidden = true;
         showParcelPopup(feature);
       } else if (parcelPosition === "right") {
+        rightCardHost.appendChild(parcelCard);
         rightCardHost.hidden = false;
+      } else {
+        rightCardHost.hidden = true;
+        document.querySelector(".sidebar").appendChild(parcelCard);
       }
     }
 
@@ -1768,7 +1772,11 @@
       empty.textContent = "Search for a property or select a location on the map.";
       parcelCard.append(title, empty);
       rightCardHost.hidden = true;
-      document.querySelector(".sidebar").appendChild(parcelCard);
+      if (parcelPosition === "right") {
+        rightCardHost.appendChild(parcelCard);
+      } else {
+        document.querySelector(".sidebar").appendChild(parcelCard);
+      }
     }
 
     async function loadParcelLayers(feature, requestId, retryLayer) {

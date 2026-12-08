@@ -184,3 +184,6 @@ without removing or rewriting earlier entries.
     options.
 - **2026-12-08 — Provo initial map view** _(Ben Kofoed)_
   - Centered the app's initial map view on Provo while keeping the existing zoom.
+- **2026-12-08 — retain parcel details position** _(Ben Kofoed)_
+  - Kept the selected side-panel, map-popup, or corner-box position when clearing
+    and rendering parcel selections.
