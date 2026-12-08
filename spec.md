@@ -99,7 +99,7 @@ Run normal-flow checks against the public GIS sources using known parcels and re
 ## Team Workflow
 - Michael: I wrote and planned out the purpose, inputs, and calculations of the specs as well as ran the AI over any suggestions it had for those suggestions of the specs. I will physically tell the AI to make the code from the specs and make minor edits to it
 
-- Matthew
+- Matthew:
   - I wrote the outputs and out of scope parts of the spec, I created the validation plan and I
  will ensure the Final Spec stays up to date - make sure the ai updates the spec according the our changes and what we want
   - design touch ups and UI suggestions
@@ -143,3 +143,10 @@ without removing or rewriting earlier entries.
 - **2026-12-04 — parcel area calculation**
   - Used a spherical geodesic fallback with a 6,371,008.8 meter Earth radius and
     43,560 square feet per acre.
+
+- **2026-12-07 — left panel and parcel information position**
+  - Added a draggable left-panel divider with a 220-pixel to 520-pixel width range
+    and keyboard resizing using the Left and Right Arrow keys.
+  - Added a Settings button in the top-right header with a display-position option
+    for placing parcel information in the left panel or in a fixed upper-right box.
+  - Saved the panel width and parcel-information position in local browser storage.

@@ -12,6 +12,7 @@
       --panel: #ffffff;
       --border: #bcc7d1;
       --blue: #1976a3;
+      --sidebar-width: 280px;
     }
 
     * { box-sizing: border-box; }
@@ -26,6 +27,7 @@
     .app-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       min-height: 64px;
       padding: 12px 18px;
       background: var(--navy);
@@ -39,9 +41,35 @@
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      grid-template-columns: var(--sidebar-width) 8px minmax(0, 1fr);
       height: calc(100vh - 64px);
       min-height: 420px;
+    }
+
+    .sidebar-resizer {
+      position: relative;
+      z-index: 500;
+      width: 8px;
+      cursor: col-resize;
+      background: var(--border);
+      touch-action: none;
+    }
+
+    .sidebar-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 2px;
+      width: 3px;
+      height: 32px;
+      transform: translateY(-50%);
+      border-radius: 3px;
+      background: #718293;
+    }
+
+    .sidebar-resizer:hover,
+    .sidebar-resizer:focus-visible {
+      background: #97a8b7;
     }
 
     .sidebar {
@@ -246,6 +274,78 @@
       margin: 6px 0;
     }
 
+    .header-actions {
+      position: relative;
+    }
+
+    .settings-button {
+      min-height: 36px;
+      padding: 7px 10px;
+      border-color: #ffffff;
+      background: transparent;
+    }
+
+    .settings-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 1200;
+      width: 280px;
+      max-width: calc(100vw - 24px);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: #14202b;
+      box-shadow: 0 8px 24px rgba(20, 32, 43, 0.24);
+    }
+
+    .settings-popover[hidden] {
+      display: none;
+    }
+
+    .settings-popover h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .settings-popover fieldset {
+      margin: 0;
+    }
+
+    .settings-popover label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0;
+      line-height: 1.35;
+    }
+
+    .settings-popover input {
+      min-height: auto;
+    }
+
+    .right-card-host {
+      position: fixed;
+      top: 76px;
+      right: 12px;
+      z-index: 1000;
+      width: min(360px, calc(100vw - 24px));
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(20, 32, 43, 0.28);
+    }
+
+    .right-card-host[hidden] {
+      display: none;
+    }
+
+    .right-card-host .parcel-card {
+      border: 1px solid var(--border);
+      background: rgba(248, 250, 251, 0.98);
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -272,9 +372,20 @@
         border-top: 1px solid var(--border);
       }
 
+      .sidebar-resizer {
+        display: none;
+      }
+
       #map {
         grid-row: 1;
         min-height: 360px;
+      }
+
+      .right-card-host {
+        top: 72px;
+        right: 8px;
+        width: min(340px, calc(100vw - 16px));
+        max-height: calc(58vh - 84px);
       }
     }
   </style>
@@ -291,6 +402,27 @@
   </svg>
   <header class="app-header">
     <h1>Utah County Parcel Lookup</h1>
+    <div class="header-actions">
+      <button class="settings-button" id="settings-button" type="button"
+        aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-popover">
+        Settings
+      </button>
+      <div class="settings-popover" id="settings-popover" role="dialog"
+        aria-label="Display settings" hidden>
+        <h2>Display settings</h2>
+        <fieldset>
+          <legend>Parcel information position</legend>
+          <label>
+            <input type="radio" name="parcel-position" value="left" checked>
+            In the left panel
+          </label>
+          <label>
+            <input type="radio" name="parcel-position" value="right">
+            In a box in the upper-right corner
+          </label>
+        </fieldset>
+      </div>
+    </div>
   </header>
 
   <main class="layout">
@@ -367,6 +499,12 @@
       </section>
     </aside>
 
+    <div class="sidebar-resizer" id="sidebar-resizer" role="separator"
+      aria-label="Resize left panel" aria-orientation="vertical"
+      aria-valuemin="220" aria-valuemax="520" aria-valuenow="280" tabindex="0"></div>
+
+    <div class="right-card-host" id="right-card-host" hidden></div>
+
     <div id="map" role="region" aria-label="Interactive map of Utah County"></div>
   </main>
 
@@ -399,6 +537,13 @@
     const searchStatus = document.getElementById("search-status");
     const searchResultList = document.getElementById("search-result-list");
     const parcelCard = document.getElementById("parcel-card");
+    const rightCardHost = document.getElementById("right-card-host");
+    const settingsButton = document.getElementById("settings-button");
+    const settingsPopover = document.getElementById("settings-popover");
+    const sidebarResizer = document.getElementById("sidebar-resizer");
+    const parcelPositionInputs = [...document.querySelectorAll(
+      'input[name="parcel-position"]'
+    )];
     const parcelToggle = document.getElementById("parcel-toggle");
     const parcelRetry = document.getElementById("parcel-retry");
     const zoningToggle = document.getElementById("zoning-toggle");
@@ -417,6 +562,64 @@
     const zoningColors = new Map();
     let searchRequestId = 0;
     let selectedRequestId = 0;
+
+    function savedPreference(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function savePreference(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (error) {
+        console.warn("Display preference could not be saved:", error);
+      }
+    }
+
+    let sidebarWidth = Math.max(
+      220,
+      Math.min(520, Number(savedPreference("sidebar-width", "280")) || 280)
+    );
+
+    function setSidebarWidth(width) {
+      const boundedWidth = window.innerWidth <= 760
+        ? sidebarWidth
+        : Math.max(220, Math.min(520, Math.round(width)));
+      sidebarWidth = boundedWidth;
+      document.documentElement.style.setProperty("--sidebar-width", `${boundedWidth}px`);
+      sidebarResizer.setAttribute("aria-valuenow", String(boundedWidth));
+      savePreference("sidebar-width", String(boundedWidth));
+      if (typeof map !== "undefined") {
+        window.requestAnimationFrame(() => map.invalidateSize());
+      }
+    }
+
+    let parcelPosition = savedPreference("parcel-position", "left");
+    if (!["left", "right"].includes(parcelPosition)) {
+      parcelPosition = "left";
+    }
+
+    function applyParcelPosition(position) {
+      parcelPosition = position === "right" ? "right" : "left";
+      savePreference("parcel-position", parcelPosition);
+      parcelPositionInputs.forEach((input) => {
+        input.checked = input.value === parcelPosition;
+      });
+      if (parcelPosition === "right") {
+        rightCardHost.appendChild(parcelCard);
+        rightCardHost.hidden = !parcelCard.dataset.selected;
+      } else {
+        const sidebar = document.querySelector(".sidebar");
+        sidebar.appendChild(parcelCard);
+        rightCardHost.hidden = true;
+      }
+      if (typeof map !== "undefined") {
+        window.requestAnimationFrame(() => map.invalidateSize());
+      }
+    }
 
     const map = L.map("map", {
       center: [40.1, -111.66],
@@ -1283,6 +1486,7 @@
       const conflicts = properties._conflicts || [];
       const addressConflict = conflicts.includes("PARCEL_ADD");
       const jurisdictionConflict = conflicts.includes("PARCEL_CITY");
+      parcelCard.dataset.selected = "true";
       parcelCard.replaceChildren();
       const title = document.createElement("h2");
       title.id = "parcel-card-title";
@@ -1358,6 +1562,9 @@
       note.textContent =
         "Data are informational screening results, not official land-use or flood determinations.";
       parcelCard.appendChild(note);
+      if (parcelPosition === "right") {
+        rightCardHost.hidden = false;
+      }
     }
 
     function updateLayerResult(layerName, message, retryLabel, retryAction) {
@@ -1397,6 +1604,7 @@
       searchRequestId += 1;
       selectedRequestId += 1;
       selectedLayer.clearLayers();
+      delete parcelCard.dataset.selected;
       parcelCard.replaceChildren();
       const title = document.createElement("h2");
       title.id = "parcel-card-title";
@@ -1404,6 +1612,9 @@
       const empty = document.createElement("p");
       empty.textContent = "Search for a property or select a location on the map.";
       parcelCard.append(title, empty);
+      if (parcelPosition === "right") {
+        rightCardHost.hidden = true;
+      }
     }
 
     async function loadParcelLayers(feature, requestId, retryLayer) {
@@ -1542,6 +1753,89 @@
       }
     });
     parcelRetry.addEventListener("click", loadParcelsInView);
+
+    settingsButton.addEventListener("click", () => {
+      const isOpening = settingsPopover.hidden;
+      settingsPopover.hidden = !isOpening;
+      settingsButton.setAttribute("aria-expanded", String(isOpening));
+      if (isOpening) {
+        settingsPopover.querySelector('input:checked')?.focus();
+      }
+    });
+
+    parcelPositionInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        applyParcelPosition(input.value);
+      });
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!settingsPopover.hidden &&
+          !settingsPopover.contains(event.target) &&
+          !settingsButton.contains(event.target)) {
+        settingsPopover.hidden = true;
+        settingsButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !settingsPopover.hidden) {
+        settingsPopover.hidden = true;
+        settingsButton.setAttribute("aria-expanded", "false");
+        settingsButton.focus();
+      }
+    });
+
+    let resizingSidebar = false;
+    sidebarResizer.addEventListener("pointerdown", (event) => {
+      if (window.innerWidth <= 760) {
+        return;
+      }
+      resizingSidebar = true;
+      sidebarResizer.setPointerCapture(event.pointerId);
+      document.body.style.cursor = "col-resize";
+      document.body.style.userSelect = "none";
+    });
+
+    sidebarResizer.addEventListener("pointermove", (event) => {
+      if (!resizingSidebar) {
+        return;
+      }
+      setSidebarWidth(event.clientX);
+    });
+
+    function stopSidebarResize(event) {
+      if (!resizingSidebar) {
+        return;
+      }
+      resizingSidebar = false;
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      if (sidebarResizer.hasPointerCapture(event.pointerId)) {
+        sidebarResizer.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    sidebarResizer.addEventListener("pointerup", stopSidebarResize);
+    sidebarResizer.addEventListener("pointercancel", stopSidebarResize);
+
+    sidebarResizer.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) {
+        return;
+      }
+      event.preventDefault();
+      setSidebarWidth(sidebarWidth + (event.key === "ArrowRight" ? 10 : -10));
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth <= 760) {
+        setSidebarWidth(sidebarWidth);
+      }
+    });
+
+    setSidebarWidth(sidebarWidth);
+    applyParcelPosition(parcelPosition);
+
     map.on("moveend", scheduleParcelLoad);
     map.on("moveend", scheduleOverlayLoad);
     map.on("click", (event) => {

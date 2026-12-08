@@ -350,3 +350,10 @@
 
 **Summary of response:** Narrowed the team logging rule and `Final Spec / Additional Changes` section to concise app-only additions not already in the original specification, removing documentation and workflow details. Recorded the user request in the prompt log.
 **Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 17:53 (local time)
+**Prompt:**
+> [Screenshot 2026-12-07 at 5.52.13 PM.png](file:///var/folders/y5/1lp27y957dl0sbk8qzjcw5kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_Ij2BtR/Screenshot%202026-12-07%20at%205.52.13%E2%80%AFPM.png) add an option to extend width of the panel on the left (maybe just drag and extend like in this app) also a settings button in the top right. in the settings add an option to display the information in a box on the right corner instead of in the left panel
+
+**Summary of response:** Added a draggable and keyboard-resizable left panel, a top-right Settings menu, a left/right parcel-information position option, and local browser storage for both preferences. Added a dated app-only entry to `spec.md` and logged the request.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
