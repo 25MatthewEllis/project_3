@@ -426,3 +426,10 @@
 
 **Summary of response:** Updated zoning result formatting so blank descriptions are labeled unavailable, blank zoning codes display as unavailable, and a valid description is retained if duplicate records for a code include one. Queried parcel `381690004`; verified `R16` has a source description and `PF`/`R18PD` do not.
 **Files changed:** `index.html`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 19:33 (local time)
+**Prompt:**
+> Don’t change the app yet. Check whether there’s a simple way to test how parcel area is displayed when geometry or area data is missing or invalid. If not, suggest a temporary local test that won’t change the real parcel data.
+
+**Summary of response:** Inspected the area formatter and found no existing test files or harness. Recommended testing the pure formatter or rendering a temporary fake parcel in the browser console; both avoid changing source records or app code, and a page reload restores the real parcel card.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
