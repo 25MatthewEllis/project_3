@@ -357,3 +357,10 @@
 
 **Summary of response:** Added a draggable and keyboard-resizable left panel, a top-right Settings menu, a left/right parcel-information position option, and local browser storage for both preferences. Added a dated app-only entry to `spec.md` and logged the request.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:03 (local time)
+**Prompt:**
+> where are you getting the acreage of the plots
+
+**Summary of response:** Explained that the app first uses the UGRC parcel `PARCEL_ACRES` field and falls back to calculating parcel polygon area from geometry using a spherical geodesic method.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
