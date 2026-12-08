@@ -211,3 +211,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Checked the current Pages URL and Actions queue. The published URL still returns 404 while the latest Pages build is queued without a runner; advised checking repository Actions runner capacity and the branch-publishing requirements.
 **Files changed:** `prompt-logs/bkofoed1.md`
+
+## 2026-12-07 19:03 (local time)
+**Prompt:**
+> build stage 5
+
+**Summary of response:** Confirmed that GitHub Pages now serves the app and that the latest deployment succeeded. Checked the deployed HTML against the local page and verified public GIS, Leaflet, and basemap HTTP/CORS responses; browser-based VP-12 checks remain pending because no browser automation executable is available.
+**Files changed:** `README.md`, `prompt-logs/bkofoed1.md`

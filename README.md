@@ -193,3 +193,15 @@ After Pages is enabled, open the expected project site in a browser and verify t
 | Public GIS requests | With `Origin: https://25matthewellis.github.io`, UGRC parcel and address queries each returned HTTP 200 with one feature and `Access-Control-Allow-Origin: *`; FEMA layer 28 and Provo zoning layer 4 metadata returned HTTP 200 and allowed that origin. |
 | Page configuration | The local `index.html` contains the UGRC, FEMA, and Provo attribution and pinned Leaflet assets; no credential-like configuration strings were found. |
 | Outcome | VP-12 remains unpassed: the GIS endpoint checks succeeded, but GitHub Pages has not served the app and its deployed browser requests could not be inspected. The HTTP responses and workflow run are the available network evidence. |
+
+### Current publication recheck
+
+| Field | Result |
+| --- | --- |
+| Date and time | December 7, 2026, 19:03 MST |
+| Pages build | The Pages build and deployment for commit `0f7a061` completed successfully. [Run details](https://github.com/25MatthewEllis/project_3/actions/runs/47967032168). |
+| Published URL | `https://25matthewellis.github.io/project_3/` returned HTTP 200. Its 63,277-byte response matched the local `index.html` byte for byte. |
+| Public dependencies | With `Origin: https://25matthewellis.github.io`, UGRC parcel and address queries, FEMA layer 28 metadata, Provo zoning layer 4 metadata, Leaflet 1.9.4 CSS and JavaScript, and an OpenStreetMap tile each returned HTTP 200. UGRC returned `Access-Control-Allow-Origin: *`; FEMA and Provo allowed the Pages origin. |
+| Page configuration | The deployed page contains OpenStreetMap, UtahAGRC, FEMA, and Provo City attribution. A scan found no API-key, access-token, or password configuration strings. |
+| Browser and viewport | Browser-based interaction and browser network-panel validation were not run because this environment has no browser automation executable. |
+| Outcome | Publication is live and the static response and public dependencies passed HTTP checks. Formal VP-12 remains pending until the app is opened in a browser and its rendered map, browser requests, and visible attribution are verified. |
