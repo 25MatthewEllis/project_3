@@ -190,3 +190,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — isolate popup close clicks** _(Ben Kofoed)_
   - Prevented closing parcel details from propagating to the map's parcel-selection
     handler.
+- **2026-12-08 — compact parcel close control** _(Ben Kofoed)_
+  - Replaced the blue close button with an X symbol and a small lowercase label,
+    retaining its accessible name and close behavior.

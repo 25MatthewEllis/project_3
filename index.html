@@ -274,6 +274,34 @@
       margin: 6px 0;
     }
 
+    .parcel-card-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 24px;
+      margin: 0 0 8px;
+      padding: 2px 4px;
+      border: 0;
+      background: transparent;
+      color: #435260;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .parcel-card-close:hover {
+      background: #edf2f5;
+      color: #14202b;
+    }
+
+    .parcel-card-close-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .parcel-card-close-label {
+      font-size: 11px;
+    }
+
     .header-actions {
       position: relative;
     }
@@ -1600,7 +1628,16 @@
       parcelCard.appendChild(title);
       const closeButton = document.createElement("button");
       closeButton.type = "button";
-      closeButton.textContent = "Close parcel details";
+      closeButton.className = "parcel-card-close";
+      closeButton.setAttribute("aria-label", "Close parcel details");
+      const closeIcon = document.createElement("span");
+      closeIcon.className = "parcel-card-close-icon";
+      closeIcon.setAttribute("aria-hidden", "true");
+      closeIcon.textContent = "×";
+      const closeLabel = document.createElement("span");
+      closeLabel.className = "parcel-card-close-label";
+      closeLabel.textContent = "close parcel details";
+      closeButton.append(closeIcon, closeLabel);
       closeButton.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();

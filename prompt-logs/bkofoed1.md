@@ -253,3 +253,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Stopped the parcel-details close-button click from bubbling to Leaflet's map-click parcel selector before clearing the popup. Verified that propagation is stopped before the clear action and parsed the inline JavaScript.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 10:26 (local time)
+**Prompt:**
+> instead of a blue button saying "close parcel details", add an x symbol and "close parcel details" in small letters
+
+**Summary of response:** Restyled the parcel-details close control with an X symbol and small lowercase label, retaining its accessible name and propagation guard. Checked the control markup, styling, and inline JavaScript syntax.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
