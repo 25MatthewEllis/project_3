@@ -385,3 +385,10 @@
 
 **Summary of response:** Confirmed that the settings, panel resizing, property summary, owner availability, assessor link, and zoning descriptions were missing or split across the final-spec section. Added a team-neutral dated app-changes log with small parenthetical attribution and updated `AGENTS.md` so future entries follow that format.
 **Files changed:** `AGENTS.md`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:21 (local time)
+**Prompt:**
+> [Screenshot 2026-12-07 at 6.21.26 PM.png](file:///var/folders/y5/1lp27y957dl0sbk8qzjcw5kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_zVPm7q/Screenshot%202026-12-07%20at%206.21.26%E2%80%AFPM.png) i thnk theres too much here what do you suggest to have 1 or 2 of these headings
+
+**Summary of response:** Recommended replacing the repeated property-detail lines with one `Property summary` heading, hiding unavailable fields, and retaining only verified facts plus an optional assessor link.
+**Files changed:** `prompt-logs/25MatthewEllis.md`
