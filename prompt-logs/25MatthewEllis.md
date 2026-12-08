@@ -392,3 +392,10 @@
 
 **Summary of response:** Recommended replacing the repeated property-detail lines with one `Property summary` heading, hiding unavailable fields, and retaining only verified facts plus an optional assessor link.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:23 (local time)
+**Prompt:**
+> [Screenshot 2026-12-07 at 6.21.59 PM.png](file:///var/folders/y5/1lp27y957dl0sbk8qzjcw5kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_ZsibKG/Screenshot%202026-12-07%20at%206.21.59%E2%80%AFPM.png) with this, keep it in order, hads to start on michaels changes, you need to change whats already there and add it to app changes, the headings, ben, matthew and Michal, need to go
+
+**Summary of response:** Consolidated the final-spec app log into one chronological `App Changes` list. Removed the Ben, Matthew, and Michael section headings and ordered the entries from Michael's December 4 changes to later December 7 additions.
+**Files changed:** `spec.md`, `prompt-logs/25MatthewEllis.md`

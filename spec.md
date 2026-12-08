@@ -126,68 +126,37 @@ without removing or rewriting earlier entries.
 
 ### App Changes
 
-- **2026-12-07 — panel layout settings**
-  - Added a draggable left-panel divider with a 220-pixel to 520-pixel width range
-    and keyboard resizing. _(Matthew Ellis)_
-  - Added a top-right Settings button and an option to place parcel information in
-    a fixed upper-right box instead of the left panel. _(Matthew Ellis)_
-  - Saved panel width and parcel-information position in local browser storage.
-    _(Matthew Ellis)_
-- **2026-12-07 — parcel property summary**
-  - Added property class, subdivision, building area, year built, and housing-unit
-    fields near the top of parcel details. _(Matthew Ellis)_
-  - Added a direct Utah County Assessor link when the parcel source provides one.
-    Owner names remain labeled unavailable because the verified UGRC parcel feed
-    does not expose owner names. _(Matthew Ellis)_
-- **2026-12-07 — zoning legend descriptions**
-  - Appended each zoning color code's source-provided plain-language description,
-    formatted as `ZONE CODE - DESCRIPTION`. _(Matthew Ellis)_
-
-### Ben Kofoed (`bkofoed1`)
-
-- No app-specific changes were identified in the implemented app beyond the
-  requirements already described in the original specification.
-
-### Matthew Ellis (`25MatthewEllis`)
-
-- No app-specific changes were identified in the implemented app beyond the
-  requirements already described in the original specification.
-
-### Michael Joras (`mjoras1`)
-
-- **2026-12-04 — interface styling**
+- **2026-12-04 — interface styling** _(Michael Joras)_
   - Added Arial/Helvetica typography, a light gray page background, navy header,
     white sidebar, blue controls, 4-pixel control corners, and orange/yellow map
     selection colors.
-- **2026-12-04 — map and search implementation**
+- **2026-12-04 — map and search implementation** _(Michael Joras)_
   - Set the initial map to approximately 40.1 degrees north, 111.66 degrees west,
     at zoom level 16 with zoom levels 7 through 18.
   - Limited address-result lists to 25 choices and parcel-extent loading to
     2,000 features.
   - Limited overlay loading to 1,500 features and added a 32-category zoning legend
     limit.
-- **2026-12-04 — marker and overlay styling**
+- **2026-12-04 — marker and overlay styling** _(Michael Joras)_
   - Styled selected parcels with a 4-pixel orange outline and translucent yellow
     fill.
   - Styled flood features with translucent blue fill, dashed boundaries, and a
     45-degree hatch pattern.
-- **2026-12-04 — parcel area calculation**
+- **2026-12-04 — parcel area calculation** _(Michael Joras)_
   - Used a spherical geodesic fallback with a 6,371,008.8 meter Earth radius and
     43,560 square feet per acre.
-
-- **2026-12-07 — left panel and parcel information position**
+- **2026-12-07 — panel layout settings** _(Matthew Ellis)_
   - Added a draggable left-panel divider with a 220-pixel to 520-pixel width range
     and keyboard resizing using the Left and Right Arrow keys.
-  - Added a Settings button in the top-right header with a display-position option
-    for placing parcel information in the left panel or in a fixed upper-right box.
+  - Added a top-right Settings button and an option to place parcel information in
+    a fixed upper-right box instead of the left panel.
   - Saved the panel width and parcel-information position in local browser storage.
-
-- **2026-12-07 — parcel property summary and zoning legend descriptions**
-  - Added a property summary near the top of parcel details for property class,
-    subdivision, building area in square feet, year built, housing units, and
-    owner-name availability.
+- **2026-12-07 — parcel property summary** _(Matthew Ellis)_
+  - Added property class, subdivision, building area, year built, and housing-unit
+    fields near the top of parcel details.
   - Added an assessor-record link when the parcel service provides it. The UGRC
     parcel feed does not expose an owner name, so owner-name values remain
     unavailable rather than inferred.
-  - Added source-provided zoning descriptions to legend entries as
-    `ZONE CODE - DESCRIPTION`.
+- **2026-12-07 — zoning legend descriptions** _(Matthew Ellis)_
+  - Appended each zoning color code's source-provided plain-language description,
+    formatted as `ZONE CODE - DESCRIPTION`.
