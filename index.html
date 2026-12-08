@@ -865,6 +865,18 @@
       parcelRetry.hidden = !showRetry;
     }
 
+    function shortZoningDescription(description) {
+      const heading = description
+        .split(":", 1)[0]
+        .replace(/\s*\(Chapter[^)]*\)/i, "")
+        .trim()
+        .replace(/[.;:,]+$/, "");
+      if (heading.length <= 56) {
+        return heading;
+      }
+      return `${heading.slice(0, 53).trimEnd()}...`;
+    }
+
     function updateZoningLegend(features) {
       zoningColors.clear();
       zoningLegendItems.replaceChildren();
@@ -891,7 +903,12 @@
           swatch.style.backgroundColor = color;
           swatch.style.borderStyle = "solid";
           const label = document.createElement("span");
-          label.textContent = description ? `${code} - ${description}` : code;
+          label.textContent = description
+            ? `${code} - ${shortZoningDescription(description)}`
+            : code;
+          if (description) {
+            label.title = `${code} - ${description}`;
+          }
           item.append(swatch, label);
           zoningLegendItems.appendChild(item);
         });

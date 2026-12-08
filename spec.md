@@ -160,3 +160,6 @@ without removing or rewriting earlier entries.
 - **2026-12-07 — zoning legend descriptions** _(Matthew Ellis)_
   - Appended each zoning color code's source-provided plain-language description,
     formatted as `ZONE CODE - DESCRIPTION`.
+- **2026-12-07 — concise zoning legend labels** _(Matthew Ellis)_
+  - Changed visible legend labels to show the zoning code and short zone name;
+    the full source description remains available on hover.

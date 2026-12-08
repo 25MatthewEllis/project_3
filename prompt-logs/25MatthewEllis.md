@@ -406,3 +406,10 @@
 
 **Summary of response:** Updated the Settings option from "In the left panel" to "In the side panel" and made the matching app-change documentation wording consistent.
 **Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-07 18:58 (local time)
+**Prompt:**
+> [Screenshot 2026-12-07 at 6.57.42 PM.png](file:///var/folders/y5/1lp27y957dl0sbk8qzjcw5kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_OiOxEE/Screenshot%202026-12-07%20at%206.57.42%E2%80%AFPM.png) the lavels for the key are too detailed!!
+
+**Summary of response:** Shortened visible zoning legend entries to the zoning code and concise zone-name heading, removing chapter citations and long explanations. Preserved the full source description in the label tooltip and added this app change to the spec.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/25MatthewEllis.md`
