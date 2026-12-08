@@ -547,3 +547,10 @@
 
 **Summary of response:** Confirmed the worktree was clean and synchronized with `origin/main`; no additional commit was needed before the prompt-log update.
 **Files changed:** `prompt-logs/25MatthewEllis.md`
+
+## 2026-12-08 12:43 (local time)
+**Prompt:**
+> change all the Michael Joras to Michael Oras
+
+**Summary of response:** Replaced the incorrect Michael Joras attribution with Michael Oras in the project spec and README.
+**Files changed:** `spec.md`, `README.md`, `prompt-logs/25MatthewEllis.md`

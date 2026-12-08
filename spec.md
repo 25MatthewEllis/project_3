@@ -126,23 +126,23 @@ without removing or rewriting earlier entries.
 
 ### App Changes
 
-- **2026-12-04 — interface styling** _(Michael Joras)_
+- **2026-12-04 — interface styling** _(Michael Oras)_
   - Added Arial/Helvetica typography, a light gray page background, navy header,
     white sidebar, blue controls, 4-pixel control corners, and orange/yellow map
     selection colors.
-- **2026-12-04 — map and search implementation** _(Michael Joras)_
+- **2026-12-04 — map and search implementation** _(Michael Oras)_
   - Set the initial map to approximately 40.1 degrees north, 111.66 degrees west,
     at zoom level 16 with zoom levels 7 through 18.
   - Limited address-result lists to 25 choices and parcel-extent loading to
     2,000 features.
   - Limited overlay loading to 1,500 features and added a 32-category zoning legend
     limit.
-- **2026-12-04 — marker and overlay styling** _(Michael Joras)_
+- **2026-12-04 — marker and overlay styling** _(Michael Oras)_
   - Styled selected parcels with a 4-pixel orange outline and translucent yellow
     fill.
   - Styled flood features with translucent blue fill, dashed boundaries, and a
     45-degree hatch pattern.
-- **2026-12-04 — parcel area calculation** _(Michael Joras)_
+- **2026-12-04 — parcel area calculation** _(Michael Oras)_
   - Used a spherical geodesic fallback with a 6,371,008.8 meter Earth radius and
     43,560 square feet per acre.
 - **2026-12-07 — panel layout settings** _(Matthew Ellis)_

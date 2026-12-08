@@ -50,7 +50,7 @@ GitHub Pages publishes the static site from the `main` branch and repository roo
 
 These summaries combine the assignments in [spec.md](spec.md) with each teammate's documented work in their prompt log.
 
-- **Michael Joras** — Wrote the Purpose, Inputs, and Calculations sections. Researched and documented public GIS sources, then implemented the initial map and major parcel-search, parcel-detail, area-calculation, zoning, and flood-overlay behavior. See [Michael's prompt log](prompt-logs/mjoras1.md).
+- **Michael Oras** — Wrote the Purpose, Inputs, and Calculations sections. Researched and documented public GIS sources, then implemented the initial map and major parcel-search, parcel-detail, area-calculation, zoning, and flood-overlay behavior. See [Michael's prompt log](prompt-logs/mjoras1.md).
 - **Matthew Ellis** — Wrote the Outputs and Out of scope sections and the validation plan. Contributed design refinements, parcel-detail settings and property summaries, zoning-legend improvements, local validation modes, and ongoing specification and validation updates. See [Matthew's prompt log](prompt-logs/25MatthewEllis.md).
 - **Ben Kofoed** — Wrote the Users, Screens, and Platform and structure sections. Reviewed the app and contributed interface and map behavior updates, including consistent zoning colors, parcel-popup behavior, close controls, and Utah County map bounds and opening view. See [Ben's prompt log](prompt-logs/bkofoed1.md).
 
