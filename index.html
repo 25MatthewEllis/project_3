@@ -274,12 +274,25 @@
       margin: 6px 0;
     }
 
+    .parcel-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-bottom: 8px;
+    }
+
+    .parcel-card-header h2 {
+      margin: 0;
+    }
+
     .parcel-card-close {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       min-height: 24px;
-      margin: 0 0 8px;
+      margin: 0 0 0 auto;
       padding: 2px 4px;
       border: 0;
       background: transparent;
@@ -294,7 +307,7 @@
     }
 
     .parcel-card-close-icon {
-      font-size: 18px;
+      font-size: 28px;
       line-height: 1;
     }
 
@@ -1622,10 +1635,12 @@
       selectedParcelFeature = feature;
       parcelCard.dataset.selected = "true";
       parcelCard.replaceChildren();
+      const header = document.createElement("div");
+      header.className = "parcel-card-header";
       const title = document.createElement("h2");
       title.id = "parcel-card-title";
       title.textContent = "Selected parcel";
-      parcelCard.appendChild(title);
+      header.appendChild(title);
       const closeButton = document.createElement("button");
       closeButton.type = "button";
       closeButton.className = "parcel-card-close";
@@ -1637,13 +1652,14 @@
       const closeLabel = document.createElement("span");
       closeLabel.className = "parcel-card-close-label";
       closeLabel.textContent = "close parcel details";
-      closeButton.append(closeIcon, closeLabel);
+      closeButton.append(closeLabel, closeIcon);
       closeButton.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
         clearSelectedParcel();
       });
-      parcelCard.appendChild(closeButton);
+      header.appendChild(closeButton);
+      parcelCard.appendChild(header);
 
       const parcelSection = addSourceSection(
         parcelCard,

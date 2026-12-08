@@ -193,3 +193,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — compact parcel close control** _(Ben Kofoed)_
   - Replaced the blue close button with an X symbol and a small lowercase label,
     retaining its accessible name and close behavior.
+- **2026-12-08 — right-aligned parcel close control** _(Ben Kofoed)_
+  - Placed the close label and enlarged X at the right edge of the parcel-card
+    header, with wrapping for narrow panels.
