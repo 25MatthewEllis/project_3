@@ -282,3 +282,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Constrained map navigation to the Utah County boundary extent and made the minimum zoom fit the county in the current map viewport, including after resizing. Added the county boundary attribution and documented the UGRC source.
 **Files changed:** `index.html`, `README.md`, `spec.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-08 12:15 (local time)
+**Prompt:**
+> have the starting map position be just big enough to show all of Utah County
+
+**Summary of response:** Changed the opening map view to fit the complete Utah County extent with a small margin. Updated the README and append-only app-change record; checked that the county fit happens before initial data loading.
+**Files changed:** `index.html`, `README.md`, `spec.md`, `prompt-logs/bkofoed1.md`

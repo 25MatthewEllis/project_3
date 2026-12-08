@@ -202,3 +202,6 @@ without removing or rewriting earlier entries.
 - **2026-12-08 — Utah County map limits** _(Ben Kofoed)_
   - Constrained map panning to the Utah County extent and recalculated the minimum
     zoom to fit the county within the available map viewport.
+- **2026-12-08 — Utah County opening view** _(Ben Kofoed)_
+  - Opened the map at a zoom level that fits the full Utah County extent in the
+    available viewport.

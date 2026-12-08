@@ -19,7 +19,7 @@ Leaflet 1.9.4 is the planned pinned library. Its JavaScript and CSS will be load
 - Utah County extent in WGS84: south `39.776252`, west `-112.214189`, north `40.577919`, east `-110.857658` (latitude and longitude in decimal degrees).
 - Update and access: UGRC maintains the administrative boundary layer; the service is public ArcGIS REST. The app does not depend on a runtime boundary request, so map bounds update only when the embedded extent is revised.
 - Attribution: State of Utah, SGID. UGRC cautions that administrative boundaries are not exact legal boundaries and provides the data as-is.
-- Display behavior: map panning is constrained to the county's rectangular extent. The smallest allowed zoom level is recalculated from the map viewport so the extent fits with a small margin, including after the viewport resizes.
+- Display behavior: the opening view fits the county's rectangular extent. Map panning is constrained to that extent, and the smallest allowed zoom level is recalculated from the map viewport so the extent fits with a small margin, including after the viewport resizes.
 
 ## Verified public GIS sources
 

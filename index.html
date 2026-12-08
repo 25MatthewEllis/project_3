@@ -753,14 +753,15 @@
     }
 
     const map = L.map("map", {
-      center: [40.2338, -111.6585],
-      zoom: 16,
+      center: utahCountyBounds.getCenter(),
+      zoom: 7,
       minZoom: 7,
       maxZoom: 18,
       maxBounds: utahCountyBounds,
       maxBoundsViscosity: 1
     });
     updateCountyZoomLimit();
+    map.fitBounds(utahCountyBounds, { padding: L.point(24, 24) });
 
     const basemap = L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
