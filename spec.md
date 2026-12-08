@@ -163,6 +163,9 @@ without removing or rewriting earlier entries.
 - **2026-12-07 — concise zoning legend labels** _(Matthew Ellis)_
   - Changed visible legend labels to show the zoning code and short zone name;
     the full source description remains available on hover.
+- **2026-12-07 — missing zoning descriptions** _(Matthew Ellis)_
+  - Displayed `Description: Unavailable` for blank Provo zoning descriptions while
+    retaining a valid description when duplicate records for a code exist.
 - **2026-12-07 — local zoning timeout test** _(Matthew Ellis)_
   - Added an opt-in `?simulateZoningTimeout=1` test for selected-parcel zoning
     lookups on local files and localhost only. It uses the existing unavailable
@@ -171,3 +174,7 @@ without removing or rewriting earlier entries.
   - Added local-only `?simulateArea=missing` and `?simulateArea=invalid` URLs that
     render a synthetic parcel with no reported acreage and missing or invalid
     geometry, without querying or changing parcel records.
+- **2026-12-07 — consistent zoning colors** _(Ben Kofoed)_
+  - Derived each zoning fill color from its zone code so the same code keeps its
+    color across map extents and reloads; used the mapping in both the map and
+    legend.

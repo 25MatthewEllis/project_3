@@ -539,15 +539,6 @@
     const OVERLAY_FEATURE_LIMIT = 1500;
     const OVERLAY_MIN_ZOOM = 10;
     const ZONING_CATEGORY_LIMIT = 32;
-    const ZONING_COLORS = [
-      "#a6cee3", "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99",
-      "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6", "#6a3d9a",
-      "#ffff99", "#b15928", "#8dd3c7", "#ffffb3", "#bebada",
-      "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5",
-      "#e6ab02", "#a6761d", "#666666", "#e7298a", "#66a61e",
-      "#1b9e77", "#d95f02", "#7570b3", "#e78ac3", "#a6d854",
-      "#ffd92f", "#e5c494"
-    ];
     const mapStatus = document.getElementById("map-status");
     const searchStatus = document.getElementById("search-status");
     const searchResultList = document.getElementById("search-result-list");
@@ -574,7 +565,6 @@
     let overlayTimer;
     const overlayControllers = { zoning: null, flood: null };
     const overlayRequestIds = { zoning: 0, flood: 0 };
-    const zoningColors = new Map();
     let searchRequestId = 0;
     let selectedRequestId = 0;
 
@@ -677,11 +667,11 @@
       className: "zoning-feature",
       interactive: false,
       style: (feature) => {
-        const zone = String((feature.properties || {}).ZONE || "Unavailable");
+        const zone = String((feature.properties || {}).ZONE || "").trim() || "Unavailable";
         return {
           color: "#34495e",
           weight: 1,
-          fillColor: zoningColors.get(zone) || "#dbe8f2",
+          fillColor: zoningColorForCode(zone),
           fillOpacity: 0.45
         };
       }
@@ -895,13 +885,25 @@
       return `${heading.slice(0, 53).trimEnd()}...`;
     }
 
+    function zoningColorForCode(code) {
+      const normalizedCode = String(code || "Unavailable").trim() || "Unavailable";
+      let hash = 2166136261;
+      for (let index = 0; index < normalizedCode.length; index += 1) {
+        hash = Math.imul(hash ^ normalizedCode.charCodeAt(index), 16777619);
+      }
+      const unsignedHash = hash >>> 0;
+      const hue = unsignedHash % 360;
+      const saturation = 66 + ((unsignedHash >>> 8) % 13);
+      const lightness = 44 + ((unsignedHash >>> 16) % 10);
+      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    }
+
     function updateZoningLegend(features) {
-      zoningColors.clear();
       zoningLegendItems.replaceChildren();
       const categories = new Map();
       features.forEach((feature) => {
         const properties = feature.properties || {};
-        const code = String(properties.ZONE || "Unavailable");
+        const code = String(properties.ZONE || "").trim() || "Unavailable";
         const description = String(properties.DESCRIPTION || "").trim();
         if (!categories.has(code) && description) {
           categories.set(code, description);
@@ -910,9 +912,8 @@
         }
       });
       [...categories.entries()].sort(([left], [right]) => left.localeCompare(right))
-        .forEach(([code, description], index) => {
-          const color = ZONING_COLORS[index];
-          zoningColors.set(code, color);
+        .forEach(([code, description]) => {
+          const color = zoningColorForCode(code);
           const item = document.createElement("div");
           item.className = "legend-category";
           const swatch = document.createElement("span");

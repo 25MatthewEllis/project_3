@@ -218,3 +218,10 @@ Timestamp correction for the preceding entry: it was appended at 18:18 local tim
 
 **Summary of response:** Confirmed that GitHub Pages now serves the app and that the latest deployment succeeded. Checked the deployed HTML against the local page and verified public GIS, Leaflet, and basemap HTTP/CORS responses; browser-based VP-12 checks remain pending because no browser automation executable is available.
 **Files changed:** `README.md`, `prompt-logs/bkofoed1.md`
+
+## 2026-12-07 23:22 (local time)
+**Prompt:**
+> the legend colors keep changing, make them consistent
+
+**Summary of response:** Changed zoning colors to derive deterministically from each zone code so map and legend colors stay the same across map extents. Compared recent app changes against the spec and recorded the missing zoning-description, local timeout, and local area-test additions as well as this color behavior.
+**Files changed:** `index.html`, `spec.md`, `prompt-logs/bkofoed1.md`
